@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>BrioFood - Ultra Vibrant Pro</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Comfortaa:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <style>
+        :root { 
+            --brio-lime: #bef264;
+            --brio-emerald: #059669;
+            --brio-orange: #f97316;
+            --brio-purple: #8b5cf6; 
+            --brio-pink: #f472b6;
+            --brio-sky: #0ea5e9;
+        }
+        
+        body { font-family: 'Inter', sans-serif; background: #0f172a; margin: 0; overflow: hidden; height: 100vh; display: flex; justify-content: center; align-items: center; }
+        h1, h2, h3 { font-family: 'Comfortaa', cursive; }
+        
+        .app-container { height: 100vh; width: 100%; max-width: 430px; background: #fff; position: relative; display: flex; flex-direction: column; overflow: hidden; }
+
+        @media (min-width: 640px) {
+            .app-container { height: 92vh; border-radius: 42px; box-shadow: 0 25px 50px -12px rgba(0,0,0,0.8); border: 8px solid #334155; }
+        }
+
+        /* HEADER E NAV CON IMMAGINI DINAMICHE */
+        .glass-header { 
+            position: absolute; top: 0; left: 0; width: 100%; height: 95px; z-index: 50; 
+            display: flex; align-items: center; justify-content: space-between; padding: 0 24px;
+            background-image: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://images.unsplash.com/photo-1490818387583-1baba5e638af?w=400&auto=format&fit=crop&q=60');
+            background-size: cover; background-position: center; border-bottom: 3px solid var(--brio-lime);
+        }
+        
+        .nav-bar { 
+            position: absolute; bottom: 0; left: 0; width: 100%; height: 95px; 
+            background-image: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://images.unsplash.com/photo-1498837167922-ddd27525d352?w=400&auto=format&fit=crop&q=60');
+            background-size: cover; background-position: center;
+            display: flex; justify-content: space-around; align-items: center;
+            padding-bottom: env(safe-area-inset-bottom); z-index: 50; border-top: 3px solid var(--brio-orange);
+        }
+
+        .view { display: none; height: 100%; flex-direction: column; animation: fadeIn 0.3s ease-out; overflow-y: auto; padding-top: 95px; padding-bottom: 95px; position: relative; }
+        .view.active { display: flex; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        .nav-item { display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 10px; font-weight: 800; color: rgba(255,255,255,0.7); flex: 1; cursor: pointer; transition: all 0.3s; }
+        .nav-item.active { color: var(--brio-lime); transform: translateY(-5px); }
+        .nav-item i { font-size: 24px; }
+
+        .plus-button {
+            width: 68px; height: 68px; background: linear-gradient(135deg, #f97316, #ea580c);
+            border-radius: 24px; display: flex; align-items: center; justify-content: center;
+            color: white; font-size: 30px; box-shadow: 0 12px 24px rgba(249, 115, 22, 0.4);
+            transform: translateY(-28px); border: 4px solid #fff; transition: 0.3s; z-index: 60;
+        }
+
+        .glass-card { background: rgba(255, 255, 255, 0.9); backdrop-filter: blur(10px); border-radius: 32px; padding: 20px; box-shadow: 0 15px 25px -5px rgba(0,0,0,0.1); border: 1px solid rgba(255,255,255,0.3); margin-bottom: 16px; }
+        
+        /* INPUT STYLE */
+        .input-group { background: #f1f5f9; border: 2px solid #e2e8f0; border-radius: 18px; padding: 10px 14px; display: flex; align-items: center; gap: 10px; transition: 0.3s; margin-bottom: 8px; }
+        .input-group:focus-within { border-color: var(--brio-emerald); background: #fff; box-shadow: 0 0 0 4px rgba(5, 150, 105, 0.1); }
+        .input-group input, .input-group select { background: transparent; border: none; outline: none; width: 100%; font-weight: 600; font-size: 15px; color: #1e293b; }
+        .input-group i { color: #64748b; width: 20px; text-align: center; }
+
+        .overlay { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.98); backdrop-filter: blur(15px); z-index: 100; display: none; align-items: center; justify-content: center; padding: 20px; color: white; overflow-y: auto; }
+        .overlay.active { display: flex; }
+
+        /* SFONDI TEMATICI */
+        #view-dashboard { background: linear-gradient(180deg, #064e3b 0%, #10b981 100%); }
+        #view-trends { background: linear-gradient(180deg, #1e3a8a 0%, #0ea5e9 100%); }
+        #view-favorites { background: linear-gradient(180deg, #881337 0%, #f472b6 100%); }
+        #view-profile { background: linear-gradient(180deg, #7c2d12 0%, #f97316 100%); }
+
+        .chart-svg { width: 100%; height: 220px; overflow: visible; background: rgba(255,255,255,0.1); border-radius: 24px; padding: 10px; }
+        .delete-btn-x { position: absolute; top: 10px; right: 10px; width: 28px; height: 28px; background: #ef4444; color: white; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 14px; cursor: pointer; z-index: 10; box-shadow: 0 4px 10px rgba(0,0,0,0.2); }
+    </style>
+</head>
+<body>
+
+    <div class="app-container">
+        
+        <!-- HEADER -->
+        <header id="app-header" class="glass-header hidden">
+            <div class="flex items-center gap-3">
+                <div class="w-12 h-12 bg-white rounded-2xl flex items-center justify-center text-emerald-600 font-bold shadow-xl overflow-hidden">
+                    <span id="score-value" class="text-lg">0</span>
+                </div>
+                <div class="text-white">
+                    <p class="text-[9px] font-bold opacity-80 uppercase tracking-tighter">BrioFood Health</p>
+                    <h1 id="user-display-name" class="text-sm font-bold leading-none">Utente</h1>
+                </div>
+            </div>
+            <button onclick="toggleNotifications()" class="w-12 h-12 rounded-2xl bg-white/20 backdrop-blur shadow-sm flex items-center justify-center text-white relative">
+                <i class="fa-solid fa-bell text-xl"></i>
+                <span id="notif-badge" class="absolute top-2 right-2 w-2 h-2 bg-red-500 rounded-full hidden"></span>
+            </button>
+        </header>
+
+        <main class="flex-1 overflow-hidden relative">
+            
+            <!-- ONBOARDING -->
+            <section id="view-onboarding" class="view active justify-center p-8 space-y-4">
+                <div class="text-center space-y-2 mb-4">
+                    <div class="w-20 h-20 bg-emerald-500 rounded-[28px] mx-auto flex items-center justify-center text-3xl text-white shadow-2xl animate-bounce"><i class="fa-solid fa-seedling"></i></div>
+                    <h2 class="text-4xl font-bold text-slate-800">BrioFood</h2>
+                    <p class="text-slate-500 font-semibold text-sm">Crea il tuo profilo nutrizionale PRO.</p>
+                </div>
+                
+                <div class="space-y-3 overflow-y-auto px-1" style="max-height: 60vh;">
+                    <div class="input-group"><i class="fa-solid fa-user"></i><input id="ob-name" type="text" placeholder="Nome Completo"></div>
+                    <div class="input-group"><i class="fa-solid fa-envelope"></i><input id="ob-email" type="email" placeholder="Email"></div>
+                    <div class="input-group"><i class="fa-solid fa-lock"></i><input id="ob-pass" type="password" placeholder="Password"></div>
+                    
+                    <div class="grid grid-cols-2 gap-3">
+                        <div class="input-group"><i class="fa-solid fa-venus-mars"></i><select id="ob-gender"><option value="male">Uomo</option><option value="female">Donna</option></select></div>
+                        <div class="input-group"><i class="fa-solid fa-calendar"></i><input id="ob-age" type="number" placeholder="Età"></div>
+                    </div>
+                    
+                    <div class="grid grid-cols-2 gap-3">
+                        <div class="input-group"><i class="fa-solid fa-weight-scale"></i><input id="ob-weight" type="number" step="0.1" placeholder="Peso (kg)"></div>
+                        <div class="input-group"><i class="fa-solid fa-ruler-vertical"></i><input id="ob-height" type="number" placeholder="Altezza (cm)"></div>
+                    </div>
+
+                    <div class="input-group">
+                        <i class="fa-solid fa-person-running"></i>
+                        <select id="ob-lifestyle">
+                            <option value="1.2">Sedentario (Ufficio)</option>
+                            <option value="1.375">Leggero (1-3 workout)</option>
+                            <option value="1.55">Moderato (3-5 workout)</option>
+                            <option value="1.725">Attivo (Tutti i giorni)</option>
+                        </select>
+                    </div>
+                </div>
+                <button onclick="finishOnboarding()" class="w-full py-5 bg-slate-900 text-white text-lg font-bold rounded-3xl shadow-2xl hover:bg-emerald-600 transition-all uppercase tracking-widest">REGISTRA</button>
+            </section>
+
+            <!-- DASHBOARD -->
+            <section id="view-dashboard" class="view px-6 space-y-4">
+                <div class="glass-card p-6 text-slate-800 mt-2">
+                    <div class="flex justify-between items-start mb-4">
+                        <div>
+                            <p class="text-[10px] text-slate-400 font-bold uppercase tracking-widest">Bilancio Oggi</p>
+                            <h2 id="dash-kcal-status" class="text-2xl font-bold">In Equilibrio</h2>
+                        </div>
+                        <div class="w-12 h-12 bg-emerald-500 rounded-2xl flex items-center justify-center text-white text-xl shadow-lg"><i class="fa-solid fa-bolt"></i></div>
+                    </div>
+                    
+                    <div class="grid grid-cols-3 gap-2 text-center mb-6">
+                        <div class="bg-slate-50 p-2 rounded-2xl border border-slate-100">
+                            <p class="text-[8px] text-slate-400 uppercase font-bold">Mangiato</p>
+                            <p id="dash-kcal-in" class="text-lg font-bold text-emerald-600">0</p>
+                        </div>
+                        <div class="bg-emerald-600 p-2 rounded-2xl text-white shadow-lg">
+                            <p class="text-[8px] text-emerald-100 uppercase font-bold">Budget</p>
+                            <p id="dash-kcal-target" class="text-lg font-bold">0</p>
+                        </div>
+                        <div class="bg-slate-50 p-2 rounded-2xl border border-slate-100">
+                            <p class="text-[8px] text-slate-400 uppercase font-bold">Libere</p>
+                            <p id="dash-kcal-remain" class="text-lg font-bold text-orange-500">0</p>
+                        </div>
+                    </div>
+
+                    <div class="bg-orange-50 p-3 rounded-2xl border border-orange-100 flex items-center justify-between mb-3">
+                        <div class="flex items-center gap-3">
+                            <i class="fa-solid fa-person-walking text-xl text-orange-500"></i>
+                            <div>
+                                <p class="text-[10px] font-extrabold text-orange-900 uppercase">Attività Passi</p>
+                                <p id="dash-steps-txt" class="text-xs font-bold text-orange-600">0 / 10.000</p>
+                            </div>
+                        </div>
+                        <button onclick="syncSteps()" class="text-[9px] bg-orange-200 px-3 py-1.5 rounded-full font-bold shadow-sm">SYNC</button>
+                    </div>
+                    <div class="h-2 bg-orange-100 rounded-full overflow-hidden">
+                        <div id="dash-steps-bar" class="h-full bg-orange-500 transition-all duration-1000" style="width: 0%"></div>
+                    </div>
+                </div>
+
+                <!-- Macro -->
+                <div class="glass-card p-5 space-y-3">
+                    <h3 class="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Macro & Fibre</h3>
+                    <div class="grid grid-cols-2 gap-x-4 gap-y-3">
+                        <div class="space-y-1"><div class="flex justify-between text-[11px] font-bold"><span>Carb</span><span id="sum-carbs">0g</span></div><div class="h-1.5 bg-blue-100 rounded-full"><div id="bar-carbs" class="h-full bg-blue-500 rounded-full" style="width:0%"></div></div></div>
+                        <div class="space-y-1"><div class="flex justify-between text-[11px] font-bold"><span>Prot</span><span id="sum-prot">0g</span></div><div class="h-1.5 bg-red-100 rounded-full"><div id="bar-prot" class="h-full bg-red-500 rounded-full" style="width:0%"></div></div></div>
+                        <div class="space-y-1"><div class="flex justify-between text-[11px] font-bold"><span>Grassi</span><span id="sum-fats">0g</span></div><div class="h-1.5 bg-amber-100 rounded-full"><div id="bar-fats" class="h-full bg-amber-500 rounded-full" style="width:0%"></div></div></div>
+                        <div class="space-y-1"><div class="flex justify-between text-[11px] font-bold"><span>Fibra</span><span id="sum-fiber">0g</span></div><div class="h-1.5 bg-emerald-100 rounded-full"><div id="bar-fiber" class="h-full bg-emerald-500 rounded-full" style="width:0%"></div></div></div>
+                    </div>
+                </div>
+
+                <div id="timeline-container" class="space-y-4 pb-12"></div>
+            </section>
+
+            <!-- TRENDS -->
+            <section id="view-trends" class="view px-6 space-y-6">
+                <div class="flex justify-between items-center text-white mt-2">
+                    <h2 class="text-2xl font-bold">Andamento</h2>
+                    <button onclick="openWeightModal()" class="px-5 py-2.5 bg-white text-blue-600 rounded-2xl text-xs font-bold shadow-xl hover:scale-105 transition-transform">+ PESO</button>
+                </div>
+
+                <div class="bg-white rounded-[32px] p-6 shadow-2xl">
+                    <div class="flex justify-between items-center mb-4">
+                        <h3 class="text-xs font-bold text-slate-400 uppercase">Interpolazione 7 Giorni</h3>
+                        <span class="text-[9px] bg-slate-100 px-2 py-1 rounded-full text-slate-500 font-bold">AUTO-SYNC ATTIVO</span>
+                    </div>
+                    <div class="relative h-56">
+                        <svg id="interpolation-chart" class="chart-svg" viewBox="0 0 300 200"></svg>
+                    </div>
+                    <div class="grid grid-cols-3 gap-2 mt-6 text-[8px] font-bold text-slate-400 text-center uppercase">
+                        <div><div class="h-1.5 w-full bg-blue-500 rounded-full mb-1"></div> PESO</div>
+                        <div><div class="h-1.5 w-full bg-red-500 rounded-full mb-1"></div> CALORIE</div>
+                        <div><div class="h-1.5 w-full bg-orange-500 rounded-full mb-1"></div> PASSI</div>
+                    </div>
+                </div>
+
+                <!-- EXPORT SECTION -->
+                <div class="bg-white/10 backdrop-blur rounded-[32px] p-6 border border-white/20 text-white">
+                    <h3 class="font-bold mb-4 text-sm">Esportazione Professionale</h3>
+                    <div class="grid grid-cols-2 gap-3">
+                        <button onclick="simulateExport('PDF')" class="p-4 bg-white/10 rounded-2xl flex flex-col items-center gap-2 border border-white/10 hover:bg-white/20 transition-all">
+                            <i class="fa-solid fa-file-pdf text-red-400 text-2xl"></i>
+                            <span class="text-[10px] font-bold">REPORT PDF</span>
+                        </button>
+                        <button onclick="simulateExport('EXCEL')" class="p-4 bg-white/10 rounded-2xl flex flex-col items-center gap-2 border border-white/10 hover:bg-white/20 transition-all">
+                            <i class="fa-solid fa-file-excel text-green-400 text-2xl"></i>
+                            <span class="text-[10px] font-bold">EXCEL PRO</span>
+                        </button>
+                    </div>
+                </div>
+                
+                <div id="weight-history-list" class="space-y-3 pb-12"></div>
+            </section>
+
+            <!-- PREFERITI -->
+            <section id="view-favorites" class="view px-6 space-y-6">
+                <div class="text-center text-white mt-4">
+                    <h2 class="text-3xl font-bold">I Tuoi Stellati</h2>
+                    <p class="text-sm opacity-80">I piatti che ami di più.</p>
+                </div>
+                <div id="favorites-container" class="grid grid-cols-2 gap-4 pb-12"></div>
+            </section>
+
+            <!-- PROFILO -->
+            <section id="view-profile" class="view px-8 space-y-8">
+                <div class="text-center mt-6">
+                    <div class="w-24 h-24 bg-white rounded-[35px] mx-auto flex items-center justify-center text-4xl text-orange-500 shadow-2xl border-4 border-orange-200"><i class="fa-solid fa-user"></i></div>
+                    <h2 class="text-2xl font-bold text-white mt-4">Impostazioni Brio</h2>
+                </div>
+                <div class="bg-white rounded-[40px] p-8 space-y-3 shadow-2xl">
+                    <div class="input-group"><i class="fa-solid fa-user"></i><input id="prof-name" type="text" placeholder="Nome"></div>
+                    <div class="input-group"><i class="fa-solid fa-envelope"></i><input id="prof-email" type="email" placeholder="Email"></div>
+                    <div class="input-group"><i class="fa-solid fa-weight-scale"></i><input id="prof-weight" type="number" step="0.1" placeholder="Peso"></div>
+                    <div class="input-group"><i class="fa-solid fa-calendar"></i><input id="prof-age" type="number" placeholder="Età"></div>
+                    <button onclick="saveProfile()" class="w-full py-5 bg-orange-600 text-white font-bold rounded-3xl shadow-xl hover:scale-95 transition-all mt-4 uppercase tracking-widest">SALVA MODIFICHE</button>
+                    <button onclick="resetApp()" class="w-full text-slate-300 font-bold text-[10px] uppercase mt-4 text-center">Cancella Dati App</button>
+                </div>
+            </section>
+        </main>
+
+        <!-- MENU AGGIUNTA -->
+        <div id="overlay-add" class="overlay flex-col">
+            <div class="w-full max-w-xs space-y-5">
+                <button onclick="startAICapture()" class="w-full p-6 bg-lime-400 rounded-[30px] flex items-center gap-6 text-slate-900 shadow-2xl transition-transform active:scale-95">
+                    <div class="w-12 h-12 bg-white/30 rounded-2xl flex items-center justify-center text-2xl"><i class="fa-solid fa-camera"></i></div>
+                    <div class="text-left font-bold"><p class="text-lg">Camera AI</p><p class="text-xs opacity-60">Scatto & Analisi</p></div>
+                </button>
+                <button onclick="openManualAdd()" class="w-full p-6 bg-orange-600 rounded-[30px] flex items-center gap-6 shadow-2xl transition-transform active:scale-95 text-white">
+                    <div class="w-12 h-12 bg-white/20 rounded-2xl flex items-center justify-center text-2xl"><i class="fa-solid fa-keyboard"></i></div>
+                    <div class="text-left font-bold"><p class="text-lg">Manuale</p><p class="text-xs opacity-60">Dati Nutrizionali</p></div>
+                </button>
+                <button onclick="showView('favorites'); closeOverlays();" class="w-full p-6 bg-pink-500 rounded-[30px] flex items-center gap-6 shadow-2xl transition-transform active:scale-95 text-white">
+                    <div class="w-12 h-12 bg-white/20 rounded-2xl flex items-center justify-center text-2xl"><i class="fa-solid fa-star"></i></div>
+                    <div class="text-left font-bold"><p class="text-lg">Stellati</p><p class="text-xs opacity-60">Inserimento Rapido</p></div>
+                </button>
+                <button onclick="closeOverlays()" class="w-full py-4 text-white/40 font-bold text-xs uppercase mt-4">Annulla</button>
+            </div>
+        </div>
+
+        <!-- MODALE CONFERMA PASTO (UNIVERSALE E COMPLETO) -->
+        <div id="overlay-meal-confirm" class="overlay">
+            <div class="bg-white w-full max-w-sm rounded-[40px] p-8 space-y-4 text-slate-800 overflow-y-auto max-h-[90vh]">
+                <h3 id="confirm-title" class="text-xl font-bold text-center mb-2">Conferma Pasto</h3>
+                
+                <div class="space-y-3">
+                    <div class="input-group"><i class="fa-solid fa-utensils"></i><input id="conf-name" type="text" placeholder="Nome Piatto"></div>
+                    
+                    <div class="grid grid-cols-2 gap-3">
+                        <div class="input-group"><i class="fa-solid fa-calendar-day"></i><input id="conf-date" type="date"></div>
+                        <div class="input-group"><i class="fa-solid fa-clock"></i><input id="conf-time" type="time"></div>
+                    </div>
+
+                    <div class="input-group">
+                        <i class="fa-solid fa-list"></i>
+                        <select id="conf-category">
+                            <option value="Colazione">Colazione</option>
+                            <option value="Spuntino Mattutino">Spuntino Mattutino</option>
+                            <option value="Pranzo">Pranzo</option>
+                            <option value="Spuntino Pomeridiano">Spuntino Pomeridiano</option>
+                            <option value="Cena">Cena</option>
+                            <option value="Spuntino Serale">Spuntino Serale</option>
+                        </select>
+                    </div>
+
+                    <!-- VALORI NUTRIZIONALI EDITABILI -->
+                    <div class="grid grid-cols-2 gap-3">
+                        <div class="space-y-1">
+                            <label class="text-[10px] font-bold text-slate-400 uppercase ml-2">Kcal</label>
+                            <div class="input-group"><input id="conf-kcal" type="number" placeholder="Kcal"></div>
+                        </div>
+                        <div class="space-y-1">
+                            <label class="text-[10px] font-bold text-slate-400 uppercase ml-2">Peso (g)</label>
+                            <div class="input-group"><input id="conf-qty" type="number" placeholder="Grammi"></div>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-2">
+                        <div class="space-y-1">
+                            <label class="text-[10px] font-bold text-slate-400 uppercase ml-2">Carboidrati (g)</label>
+                            <div class="input-group px-2"><input id="conf-carbs" type="number" placeholder="Carb"></div>
+                        </div>
+                        <div class="space-y-1">
+                            <label class="text-[10px] font-bold text-slate-400 uppercase ml-2">Proteine (g)</label>
+                            <div class="input-group px-2"><input id="conf-prot" type="number" placeholder="Prot"></div>
+                        </div>
+                        <div class="space-y-1">
+                            <label class="text-[10px] font-bold text-slate-400 uppercase ml-2">Grassi (g)</label>
+                            <div class="input-group px-2"><input id="conf-fats" type="number" placeholder="Grassi"></div>
+                        </div>
+                        <div class="space-y-1">
+                            <label class="text-[10px] font-bold text-slate-400 uppercase ml-2">Fibre (g)</label>
+                            <div class="input-group px-2"><input id="conf-fiber" type="number" placeholder="Fibre"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="pt-4 space-y-2">
+                    <button onclick="commitMeal()" class="w-full py-5 bg-slate-900 text-white font-bold rounded-3xl shadow-xl hover:scale-95 transition-all">CONFERMA E AGGIUNGI</button>
+                    <button onclick="closeOverlays()" class="w-full text-slate-400 font-bold text-[10px] uppercase text-center">Annulla</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- MODALE PESO -->
+        <div id="overlay-add-weight" class="overlay">
+            <div class="bg-white w-full max-w-sm rounded-[40px] p-8 space-y-4 text-slate-800">
+                <h3 class="text-xl font-bold text-center">Registra Peso</h3>
+                <div class="input-group"><i class="fa-solid fa-weight-scale"></i><input id="weight-input" type="number" step="0.1" placeholder="Peso in kg"></div>
+                <div class="input-group"><i class="fa-solid fa-calendar"></i><input id="weight-date" type="date"></div>
+                <button onclick="saveWeightEntry()" class="w-full py-5 bg-blue-600 text-white font-bold rounded-3xl shadow-xl">SALVA PESATA</button>
+                <button onclick="closeOverlays()" class="w-full text-slate-300 font-bold text-[10px] uppercase text-center">Annulla</button>
+            </div>
+        </div>
+
+        <!-- NAV BAR -->
+        <nav id="app-nav" class="nav-bar hidden">
+            <div onclick="showView('dashboard')" class="nav-item active"><i class="fa-solid fa-house"></i><span>HOME</span></div>
+            <div onclick="showView('favorites')" class="nav-item"><i class="fa-solid fa-star"></i><span>STELLATI</span></div>
+            <div onclick="openAddMenu()" class="plus-button"><i class="fa-solid fa-plus"></i></div>
+            <div onclick="showView('trends')" class="nav-item"><i class="fa-solid fa-chart-line"></i><span>TRENDS</span></div>
+            <div onclick="showView('profile')" class="nav-item"><i class="fa-solid fa-user"></i><span>PROFILO</span></div>
+        </nav>
+
+        <div id="toast-container" class="fixed bottom-28 left-0 w-full pointer-events-none flex flex-col items-center gap-2 z-[1000]"></div>
+    </div>
+
+    <script>
+        const STORAGE_KEY = 'briofood_ultra_pro_final';
+        let state = JSON.parse(localStorage.getItem(STORAGE_KEY)) || {
+            onboarded: false,
+            user: { name: '', weight: 0, height: 0, age: 0, gender: 'male', lifestyle: '1.2', email: '', points: 0 },
+            meals: [],
+            favorites: [],
+            weightHistory: [],
+            steps: 4230,
+            points: 100
+        };
+
+        window.onload = () => { if (state.onboarded) initApp(); };
+
+        function persist() { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
+
+        function finishOnboarding() {
+            const u = state.user;
+            u.name = document.getElementById('ob-name').value;
+            u.email = document.getElementById('ob-email').value;
+            u.weight = parseFloat(document.getElementById('ob-weight').value);
+            u.height = parseInt(document.getElementById('ob-height').value);
+            u.age = parseInt(document.getElementById('ob-age').value);
+            u.gender = document.getElementById('ob-gender').value;
+            u.lifestyle = document.getElementById('ob-lifestyle').value;
+
+            if (!u.name || isNaN(u.weight)) { alert("Inserisci i dati obbligatori!"); return; }
+            
+            state.onboarded = true;
+            state.weightHistory.push({ date: new Date().toISOString().split('T')[0], weight: u.weight });
+            persist();
+            initApp();
+        }
+
+        function initApp() {
+            document.getElementById('view-onboarding').style.display = 'none';
+            document.getElementById('app-header').classList.remove('hidden');
+            document.getElementById('app-nav').classList.remove('hidden');
+            showView('dashboard');
+            updateUI();
+        }
+
+        function showView(viewName) {
+            document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+            document.getElementById('view-' + viewName).classList.add('active');
+            
+            document.querySelectorAll('.nav-item').forEach(i => i.classList.remove('active'));
+            const indexMap = { 'dashboard': 0, 'favorites': 1, 'trends': 3, 'profile': 4 };
+            if (indexMap[viewName] !== undefined) document.querySelectorAll('.nav-item')[indexMap[viewName]].classList.add('active');
+
+            if (viewName === 'dashboard') renderTimeline();
+            if (viewName === 'trends') renderTrends();
+            if (viewName === 'favorites') renderFavorites();
+            if (viewName === 'profile') populateProfile();
+        }
+
+        function updateUI() {
+            const u = state.user;
+            const genderConst = u.gender === 'male' ? 5 : -161;
+            const bmr = (10 * u.weight) + (6.25 * u.height) - (5 * u.age) + genderConst;
+            const tdee = Math.round(bmr * parseFloat(u.lifestyle));
+            const bonusKcal = Math.round(state.steps * 0.04);
+            const dailyTarget = tdee + bonusKcal;
+
+            const today = new Date().toISOString().split('T')[0];
+            const todayMeals = state.meals.filter(m => m.date === today);
+            const totals = todayMeals.reduce((a, b) => { 
+                a.k += b.kcal; a.c += b.carbs; a.p += b.prot; a.f += b.fats; a.fib += (b.fiber || 0); return a; 
+            }, { k: 0, c: 0, p: 0, f: 0, fib: 0 });
+
+            document.getElementById('user-display-name').innerText = u.name;
+            document.getElementById('dash-kcal-target').innerText = dailyTarget;
+            document.getElementById('dash-kcal-in').innerText = totals.k;
+            document.getElementById('dash-kcal-remain').innerText = Math.max(0, dailyTarget - totals.k);
+            document.getElementById('score-value').innerText = state.points;
+            
+            document.getElementById('sum-carbs').innerText = totals.c + 'g';
+            document.getElementById('sum-prot').innerText = totals.p + 'g';
+            document.getElementById('sum-fats').innerText = totals.f + 'g';
+            document.getElementById('sum-fiber').innerText = (totals.fib || 0) + 'g';
+            
+            document.getElementById('bar-carbs').style.width = Math.min(100, (totals.c / 250) * 100) + '%';
+            document.getElementById('bar-prot').style.width = Math.min(100, (totals.p / 120) * 100) + '%';
+            document.getElementById('bar-fats').style.width = Math.min(100, (totals.f / 70) * 100) + '%';
+            document.getElementById('bar-fiber').style.width = Math.min(100, (totals.fib / 30) * 100) + '%';
+
+            document.getElementById('dash-steps-bar').style.width = Math.min(100, (state.steps / 10000) * 100) + '%';
+            document.getElementById('dash-steps-txt').innerText = state.steps.toLocaleString() + " / 10.000";
+        }
+
+        function openAddMenu() { document.getElementById('overlay-add').classList.add('active'); }
+        function closeOverlays() { document.querySelectorAll('.overlay').forEach(o => o.classList.remove('active')); }
+
+        function openMealConfirm(mealData) {
+            closeOverlays();
+            const now = new Date();
+            const today = now.toISOString().split('T')[0];
+            const time = now.toTimeString().split(' ')[0].substring(0, 5);
+
+            document.getElementById('conf-name').value = mealData.name || '';
+            document.getElementById('conf-date').value = mealData.date || today;
+            document.getElementById('conf-time').value = mealData.time || time;
+            document.getElementById('conf-kcal').value = mealData.kcal || 0;
+            document.getElementById('conf-qty').value = mealData.quantity || 100;
+            document.getElementById('conf-carbs').value = mealData.carbs || 0;
+            document.getElementById('conf-prot').value = mealData.prot || 0;
+            document.getElementById('conf-fats').value = mealData.fats || 0;
+            document.getElementById('conf-fiber').value = mealData.fiber || 0;
+            
+            // Auto-categoria se non specificata
+            if (!mealData.category) {
+                const hour = now.getHours();
+                let cat = "Spuntino";
+                if (hour >= 6 && hour < 10) cat = "Colazione";
+                else if (hour >= 12 && hour < 15) cat = "Pranzo";
+                else if (hour >= 19 && hour < 22) cat = "Cena";
+                document.getElementById('conf-category').value = cat;
+            } else {
+                document.getElementById('conf-category').value = mealData.category;
+            }
+
+            document.getElementById('overlay-meal-confirm').classList.add('active');
+        }
+
+        function commitMeal() {
+            const m = {
+                id: Date.now(),
+                name: document.getElementById('conf-name').value || 'Pasto',
+                category: document.getElementById('conf-category').value,
+                date: document.getElementById('conf-date').value,
+                time: document.getElementById('conf-time').value,
+                kcal: parseInt(document.getElementById('conf-kcal').value) || 0,
+                quantity: parseInt(document.getElementById('conf-qty').value) || 0,
+                carbs: parseInt(document.getElementById('conf-carbs').value) || 0,
+                prot: parseInt(document.getElementById('conf-prot').value) || 0,
+                fats: parseInt(document.getElementById('conf-fats').value) || 0,
+                fiber: parseInt(document.getElementById('conf-fiber').value) || 0
+            };
+            state.meals.push(m);
+            rewardPoints(20, "Pasto Registrato!");
+            persist(); updateUI(); renderTimeline(); closeOverlays();
+            showView('dashboard');
+        }
+
+        function startAICapture() { 
+            // Simulazione AI
+            openMealConfirm({ 
+                name: 'Insalata di Salmone e Avocado', 
+                kcal: 480, 
+                quantity: 350, 
+                carbs: 12, 
+                prot: 35, 
+                fats: 28, 
+                fiber: 8 
+            });
+        }
+
+        function openManualAdd() { openMealConfirm({}); }
+
+        function addFromFav(name) {
+            const f = state.favorites.find(x => x.name === name);
+            openMealConfirm(f);
+        }
+
+        function renderTimeline() {
+            const cont = document.getElementById('timeline-container');
+            const today = new Date().toISOString().split('T')[0];
+            const meals = state.meals.filter(m => m.date === today).sort((a,b) => b.id - a.id);
+            
+            cont.innerHTML = '<h3 class="text-[10px] font-bold text-white uppercase ml-2 mb-4 tracking-widest">Cronologia Oggi</h3>';
+            if (meals.length === 0) { cont.innerHTML += '<p class="text-white/50 italic text-sm text-center py-4">Nessun pasto oggi.</p>'; }
+            
+            meals.forEach(m => {
+                const isFav = state.favorites.some(f => f.name === m.name);
+                const div = document.createElement('div');
+                div.className = "glass-card flex justify-between items-center mb-3 relative";
+                div.innerHTML = `
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-12 bg-emerald-100 text-emerald-600 rounded-2xl flex items-center justify-center text-xl shadow-inner"><i class="fa-solid fa-utensils"></i></div>
+                        <div>
+                            <p class="text-[9px] font-bold text-slate-400 uppercase leading-none mb-1">${m.category} • ${m.time}</p>
+                            <p class="text-sm font-bold text-slate-800">${m.name}</p>
+                            <p class="text-[10px] text-slate-400 font-bold uppercase">${m.kcal} kcal • ${m.quantity}g</p>
+                        </div>
+                    </div>
+                    <div class="flex gap-4 pr-2">
+                        <button onclick="toggleFavorite(${m.id})" class="${isFav?'text-pink-500':'text-slate-300'} text-lg transition-colors"><i class="fa-solid fa-star"></i></button>
+                        <button onclick="deleteMeal(${m.id})" class="text-slate-300 hover:text-red-500 transition-colors"><i class="fa-solid fa-trash"></i></button>
+                    </div>
+                `;
+                cont.appendChild(div);
+            });
+        }
+
+        function deleteMeal(id) { state.meals = state.meals.filter(m => m.id !== id); persist(); updateUI(); renderTimeline(); }
+
+        function renderFavorites() {
+            const cont = document.getElementById('favorites-container');
+            if(state.favorites.length === 0) {
+                cont.innerHTML = '<div class="col-span-2 text-white/50 text-center py-10 italic">Nessun preferito salvato.</div>';
+                return;
+            }
+            cont.innerHTML = state.favorites.map(f => `
+                <div class="glass-card p-4 text-center cursor-pointer active:scale-95 transition-all relative">
+                    <div class="delete-btn-x" onclick="removeFavorite('${f.name}'); event.stopPropagation();"><i class="fa-solid fa-xmark"></i></div>
+                    <div onclick="addFromFav('${f.name}')">
+                        <div class="w-10 h-10 bg-pink-100 text-pink-500 rounded-xl mx-auto mb-2 flex items-center justify-center"><i class="fa-solid fa-star"></i></div>
+                        <p class="font-bold text-sm text-slate-800">${f.name}</p>
+                        <p class="text-[10px] text-pink-500 font-bold uppercase">${f.kcal} kcal</p>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function toggleFavorite(id) {
+            const m = state.meals.find(x => x.id === id);
+            if (state.favorites.some(f => f.name === m.name)) {
+                state.favorites = state.favorites.filter(f => f.name !== m.name);
+            } else {
+                state.favorites.push({...m});
+                rewardPoints(10, "Aggiunto ai Preferiti!");
+            }
+            persist(); renderTimeline();
+        }
+
+        function removeFavorite(name) {
+            state.favorites = state.favorites.filter(f => f.name !== name);
+            persist(); renderFavorites();
+        }
+
+        function openWeightModal() {
+            document.getElementById('weight-date').value = new Date().toISOString().split('T')[0];
+            document.getElementById('weight-input').value = state.user.weight;
+            closeOverlays();
+            document.getElementById('overlay-add-weight').classList.add('active');
+        }
+
+        function saveWeightEntry() {
+            const val = parseFloat(document.getElementById('weight-input').value);
+            const date = document.getElementById('weight-date').value;
+            if(!val || !date) return;
+            state.user.weight = val;
+            state.weightHistory.push({ date, weight: val });
+            rewardPoints(30, "Peso aggiornato!");
+            persist(); updateUI(); renderTrends(); closeOverlays();
+        }
+
+        function renderTrends() {
+            const list = document.getElementById('weight-history-list');
+            const history = [...state.weightHistory].sort((a,b) => new Date(b.date) - new Date(a.date));
+            list.innerHTML = '<h3 class="text-[10px] font-bold text-white/50 uppercase mt-8 mb-4 tracking-widest">Storico Pesate</h3>';
+            history.slice(0, 5).forEach(h => {
+                list.innerHTML += `<div class="glass-card flex justify-between p-4 mb-2"><span class="text-xs font-bold text-slate-500">${h.date}</span><span class="font-bold text-blue-600">${h.weight} kg</span></div>`;
+            });
+            drawInterpolationChart();
+        }
+
+        function drawInterpolationChart() {
+            const svg = document.getElementById('interpolation-chart');
+            svg.innerHTML = '';
+            const dates = [];
+            for(let i=6; i>=0; i--) {
+                const d = new Date(); d.setDate(d.getDate() - i);
+                dates.push(d.toISOString().split('T')[0]);
+            }
+            const getHistory = (date) => {
+                const found = state.weightHistory.find(h => h.date === date);
+                return found ? found.weight : state.user.weight;
+            };
+            const getKcal = (date) => state.meals.filter(m => m.date === date).reduce((sum, m) => sum + m.kcal, 0);
+            const getSteps = (date) => date === new Date().toISOString().split('T')[0] ? state.steps : 5000;
+            const wData = dates.map(d => getHistory(d));
+            const kData = dates.map(d => getKcal(d));
+            const sData = dates.map(d => getSteps(d));
+            const maxH = 180, maxW = 300;
+            const normalize = (val, min, max) => maxH - ((val - min) / (Math.max(1, max - min)) * (maxH - 40)) - 20;
+            const drawLine = (data, color, min, max) => {
+                const points = data.map((v, i) => `${(i/6)*maxW},${normalize(v, min, max)}`);
+                const path = `M${points.join(' L')}`;
+                svg.innerHTML += `<path d="${path}" fill="none" stroke="${color}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />`;
+                data.forEach((v, i) => {
+                    svg.innerHTML += `<circle cx="${(i/6)*maxW}" cy="${normalize(v, min, max)}" r="4" fill="${color}" />`;
+                });
+            };
+            drawLine(wData, "#3b82f6", Math.min(...wData)-1, Math.max(...wData)+1);
+            drawLine(kData, "#ef4444", 0, Math.max(...kData, 2500));
+            drawLine(sData, "#f97316", 0, 10000);
+        }
+
+        /* UTILS */
+        function rewardPoints(p, m) {
+            state.points += p;
+            const t = document.createElement('div');
+            t.className = "bg-white p-4 rounded-2xl shadow-2xl font-bold text-slate-800 border-l-4 border-emerald-500 animate-bounce";
+            t.innerHTML = `🌟 +${p} Punti: ${m}`;
+            document.getElementById('toast-container').appendChild(t);
+            setTimeout(() => t.remove(), 3000);
+            updateUI();
+        }
+
+        function toggleNotifications() { alert("Suggerimento Brio: Bevi un bicchiere d'acqua adesso!"); }
+        function simulateExport(f) { alert(`Esportazione ${f} in corso... Il file verrà inviato a ${state.user.email}`); }
+        function syncSteps() { state.steps += 1000; rewardPoints(10, "Passi sincronizzati!"); updateUI(); }
+        
+        function populateProfile() {
+            const u = state.user;
+            document.getElementById('prof-name').value = u.name;
+            document.getElementById('prof-email').value = u.email;
+            document.getElementById('prof-weight').value = u.weight;
+            document.getElementById('prof-age').value = u.age;
+        }
+
+        function saveProfile() {
+            state.user.name = document.getElementById('prof-name').value;
+            state.user.email = document.getElementById('prof-email').value;
+            state.user.weight = parseFloat(document.getElementById('prof-weight').value);
+            state.user.age = parseInt(document.getElementById('prof-age').value);
+            persist(); updateUI(); rewardPoints(10, "Profilo aggiornato!");
+        }
+
+        function resetApp() { if(confirm("Resettare tutti i dati di BrioFood?")) { localStorage.clear(); location.reload(); } }
+    </script>
+</body>
+</html>
