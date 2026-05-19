@@ -2,691 +2,2593 @@
 <html lang="it">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>BrioFood - Ultra Vibrant Pro</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>BrioFood Pro - Premium Lifetime</title>
+    
+    <!-- Configurazione Progressive Web App per installazione diretta su iOS e Android -->
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="BrioFood Pro">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="theme-color" content="#8B5CF6">
+    <link class="apple-touch-icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2225%22 fill=%22%238B5CF6%22/><text y=%22.9em%22 font-size=%2290%22>🥑</text></svg>">
+    <link rel="manifest" href="data:application/json;charset=utf-8,%7B%22name%22%3A%22BrioFood%20Pro%22%2C%22short_name%22%3A%22BrioFood%22%2C%22start_url%22%3A%22.%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%23f8fafc%22%2C%22theme_color%22%3A%22%238B5CF6%22%2C%22orientation%22%3A%22portrait%22%7D">
+
+    <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Comfortaa:wght@700&display=swap" rel="stylesheet">
+    <!-- FontAwesome per icone professionali -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brio: {
+                            purple: '#8B5CF6',
+                            lime: '#D1FF4F',
+                            dark: '#1e1b4b',
+                            slate: '#0f172a'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
     <style>
-        :root { 
-            --brio-lime: #bef264;
-            --brio-emerald: #059669;
-            --brio-orange: #f97316;
-            --brio-purple: #8b5cf6; 
-            --brio-pink: #f472b6;
-            --brio-sky: #0ea5e9;
+        @import url('https://fonts.googleapis.com/css2?family=Comfortaa:wght@400;700&family=Afacad+Flux:wght@300;400;500;600;700&display=swap');
+        
+        :root {
+            --brio-purple: #8B5CF6;
+            --brio-lime: #D1FF4F;
+        }
+
+        body {
+            font-family: 'Afacad Flux', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: #f8fafc;
+            color: #1e293b;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+            height: -webkit-fill-available;
+        }
+
+        h1, h2, h3, .font-comfortaa {
+            font-family: 'Comfortaa', cursive;
+        }
+
+        /* Safe Areas per Notch e Home Indicator di iPhone */
+        .safe-top {
+            padding-top: calc(env(safe-area-inset-top, 24px) + 8px);
+        }
+        .safe-bottom {
+            padding-bottom: env(safe-area-inset-bottom, 16px);
+        }
+
+        /* Layout con Scroll Isolato per evitare movimenti della navbar */
+        header { flex-shrink: 0; }
+        main { flex-grow: 1; position: relative; overflow: hidden; }
+        
+        .screen-panel {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+        .screen-content {
+            flex-grow: 1;
+            overflow-y: auto;
+            padding-bottom: 8.5rem; /* Margine di sicurezza ampio per il Floating Button */
+            -webkit-overflow-scrolling: touch;
+        }
+
+        /* Badge di licenza premium a vita */
+        .premium-badge {
+            background: linear-gradient(90deg, #8b5cf6, #d1ff4f);
+            color: #1e1b4b;
+            box-shadow: 0 4px 10px rgba(139, 92, 246, 0.25);
         }
         
-        body { font-family: 'Inter', sans-serif; background: #0f172a; margin: 0; overflow: hidden; height: 100vh; display: flex; justify-content: center; align-items: center; }
-        h1, h2, h3 { font-family: 'Comfortaa', cursive; }
-        
-        .app-container { height: 100vh; width: 100%; max-width: 430px; background: #fff; position: relative; display: flex; flex-direction: column; overflow: hidden; }
-
-        @media (min-width: 640px) {
-            .app-container { height: 92vh; border-radius: 42px; box-shadow: 0 25px 50px -12px rgba(0,0,0,0.8); border: 8px solid #334155; }
+        .pro-unlocked {
+            border: 2px solid var(--brio-purple);
+            position: relative;
+        }
+        .pro-label {
+            position: absolute;
+            top: -10px;
+            right: 20px;
+            background: var(--brio-purple);
+            color: white;
+            padding: 2px 10px;
+            border-radius: 8px;
+            font-size: 9px;
+            font-weight: bold;
+            letter-spacing: 0.5px;
         }
 
-        /* HEADER E NAV CON IMMAGINI DINAMICHE */
-        .glass-header { 
-            position: absolute; top: 0; left: 0; width: 100%; height: 95px; z-index: 50; 
-            display: flex; align-items: center; justify-content: space-between; padding: 0 24px;
-            background-image: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://images.unsplash.com/photo-1490818387583-1baba5e638af?w=400&auto=format&fit=crop&q=60');
-            background-size: cover; background-position: center; border-bottom: 3px solid var(--brio-lime);
+        /* Animazione Scanner Fotocamera */
+        @keyframes scan {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(320px); }
         }
-        
-        .nav-bar { 
-            position: absolute; bottom: 0; left: 0; width: 100%; height: 95px; 
-            background-image: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://images.unsplash.com/photo-1498837167922-ddd27525d352?w=400&auto=format&fit=crop&q=60');
-            background-size: cover; background-position: center;
-            display: flex; justify-content: space-around; align-items: center;
-            padding-bottom: env(safe-area-inset-bottom); z-index: 50; border-top: 3px solid var(--brio-orange);
+        .scanner-line {
+            animation: scan 2.2s infinite ease-in-out;
+            background: linear-gradient(to bottom, transparent, var(--brio-purple), transparent);
         }
 
-        .view { display: none; height: 100%; flex-direction: column; animation: fadeIn 0.3s ease-out; overflow-y: auto; padding-top: 95px; padding-bottom: 95px; position: relative; }
-        .view.active { display: flex; }
-        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
-
-        .nav-item { display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 10px; font-weight: 800; color: rgba(255,255,255,0.7); flex: 1; cursor: pointer; transition: all 0.3s; }
-        .nav-item.active { color: var(--brio-lime); transform: translateY(-5px); }
-        .nav-item i { font-size: 24px; }
-
-        .plus-button {
-            width: 68px; height: 68px; background: linear-gradient(135deg, #f97316, #ea580c);
-            border-radius: 24px; display: flex; align-items: center; justify-content: center;
-            color: white; font-size: 30px; box-shadow: 0 12px 24px rgba(249, 115, 22, 0.4);
-            transform: translateY(-28px); border: 4px solid #fff; transition: 0.3s; z-index: 60;
+        /* Stato Attivo della Barra di Navigazione */
+        .nav-item.active {
+            color: var(--brio-purple) !important;
+            transform: translateY(-2px);
+        }
+        .nav-item.active i {
+            filter: drop-shadow(0 0 4px rgba(139, 92, 246, 0.4));
         }
 
-        .glass-card { background: rgba(255, 255, 255, 0.9); backdrop-filter: blur(10px); border-radius: 32px; padding: 20px; box-shadow: 0 15px 25px -5px rgba(0,0,0,0.1); border: 1px solid rgba(255,255,255,0.3); margin-bottom: 16px; }
-        
-        /* INPUT STYLE */
-        .input-group { background: #f1f5f9; border: 2px solid #e2e8f0; border-radius: 18px; padding: 10px 14px; display: flex; align-items: center; gap: 10px; transition: 0.3s; margin-bottom: 8px; }
-        .input-group:focus-within { border-color: var(--brio-emerald); background: #fff; box-shadow: 0 0 0 4px rgba(5, 150, 105, 0.1); }
-        .input-group input, .input-group select { background: transparent; border: none; outline: none; width: 100%; font-weight: 600; font-size: 15px; color: #1e293b; }
-        .input-group i { color: #64748b; width: 20px; text-align: center; }
-
-        .overlay { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.98); backdrop-filter: blur(15px); z-index: 100; display: none; align-items: center; justify-content: center; padding: 20px; color: white; overflow-y: auto; }
-        .overlay.active { display: flex; }
-
-        /* SFONDI TEMATICI */
-        #view-dashboard { background: linear-gradient(180deg, #064e3b 0%, #10b981 100%); }
-        #view-trends { background: linear-gradient(180deg, #1e3a8a 0%, #0ea5e9 100%); }
-        #view-favorites { background: linear-gradient(180deg, #881337 0%, #f472b6 100%); }
-        #view-profile { background: linear-gradient(180deg, #7c2d12 0%, #f97316 100%); }
-
-        .chart-svg { width: 100%; height: 220px; overflow: visible; background: rgba(255,255,255,0.1); border-radius: 24px; padding: 10px; }
-        .delete-btn-x { position: absolute; top: 10px; right: 10px; width: 28px; height: 28px; background: #ef4444; color: white; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 14px; cursor: pointer; z-index: 10; box-shadow: 0 4px 10px rgba(0,0,0,0.2); }
+        /* Pulsanti esportazione */
+        .export-btn {
+            width: 100%;
+            padding: 14px;
+            background: #f1f5f9;
+            border-radius: 16px;
+            font-weight: 700;
+            font-size: 13px;
+            color: #334155;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            border: 1px solid #e2e8f0;
+            transition: all 0.2s ease;
+        }
+        .export-btn:hover {
+            background: #e2e8f0;
+            transform: translateY(-1px);
+        }
     </style>
 </head>
 <body>
 
-    <div class="app-container">
-        
-        <!-- HEADER -->
-        <header id="app-header" class="glass-header hidden">
-            <div class="flex items-center gap-3">
-                <div class="w-12 h-12 bg-white rounded-2xl flex items-center justify-center text-emerald-600 font-bold shadow-xl overflow-hidden">
-                    <span id="score-value" class="text-lg">0</span>
+    <!-- TOP NAV HEADER -->
+    <header class="safe-top bg-white border-b border-slate-100 px-5 pb-3 flex items-center justify-between z-40 shrink-0">
+        <div class="flex items-center gap-2">
+            <span class="text-xl font-bold tracking-tight text-slate-800 font-comfortaa">Brio<span class="text-brio-purple">Food</span></span>
+            <span class="premium-badge text-[9px] font-bold px-2 py-0.5 rounded-full uppercase tracking-wider">PRO</span>
+        </div>
+        <div class="flex items-center gap-3">
+            <!-- Sincronizzazione Database Cloud in tempo reale -->
+            <div id="cloud-sync-status" class="flex items-center gap-1.5 bg-slate-50 p-1 px-3 rounded-full border border-slate-100 text-slate-500">
+                <i class="fa-solid fa-cloud text-xs text-sky-400"></i>
+                <span class="text-[9px] font-bold uppercase tracking-wider">Cloud Ready</span>
+            </div>
+            <!-- Notifiche Coach -->
+            <button onclick="toggleNotifications()" class="relative text-slate-500 hover:text-slate-800 transition-all">
+                <i class="fa-regular fa-bell text-xl"></i>
+                <span id="bell-badge" class="absolute -top-1 -right-1 bg-red-500 w-2.5 h-2.5 rounded-full border-2 border-white hidden"></span>
+            </button>
+        </div>
+    </header>
+
+    <!-- MAIN APP SCREEN MANAGER -->
+    <main class="flex-grow relative">
+
+        <!-- ================= DIARIO SCREEN ================= -->
+        <div id="screen-home" class="screen-panel px-4 py-4 screen-content">
+            <!-- Calendario di Navigazione -->
+            <div class="flex items-center justify-between mb-5 bg-white rounded-2xl p-2.5 shadow-sm border border-slate-100">
+                <button onclick="navigateDate(-1)" class="w-10 h-10 flex items-center justify-center rounded-xl bg-slate-50 hover:bg-slate-100 text-slate-600">
+                    <i class="fa-solid fa-chevron-left text-sm"></i>
+                </button>
+                <span id="current-date-display" class="font-bold text-sm text-slate-700 tracking-wide font-comfortaa">OGGI</span>
+                <button onclick="navigateDate(1)" class="w-10 h-10 flex items-center justify-center rounded-xl bg-slate-50 hover:bg-slate-100 text-slate-600">
+                    <i class="fa-solid fa-chevron-right text-sm"></i>
+                </button>
+            </div>
+
+            <!-- Dashboard Anello Calorico -->
+            <div class="grid grid-cols-3 gap-3 mb-5">
+                <div class="bg-white rounded-2xl p-4 text-center border border-slate-100 shadow-sm">
+                    <div class="text-slate-400 text-[10px] font-bold uppercase tracking-wider mb-1">Cibo</div>
+                    <div class="text-lg font-extrabold text-slate-800 flex justify-center items-baseline">
+                        <span id="home-eaten-cal">0</span>
+                        <span class="text-[10px] text-slate-400 ml-0.5">kcal</span>
+                    </div>
                 </div>
-                <div class="text-white">
-                    <p class="text-[9px] font-bold opacity-80 uppercase tracking-tighter">BrioFood Health</p>
-                    <h1 id="user-display-name" class="text-sm font-bold leading-none">Utente</h1>
+
+                <div class="bg-white rounded-2xl p-4 text-center border-2 border-brio-purple/20 shadow-sm relative overflow-hidden">
+                    <div class="absolute inset-0 bg-brio-purple/[0.02]"></div>
+                    <div class="text-slate-500 text-[10px] font-bold uppercase tracking-wider mb-1">Rimaste</div>
+                    <div class="text-2xl font-black text-brio-purple" id="home-left-cal">2000</div>
+                    <div class="text-[9px] text-slate-400 mt-1">Budget: <span id="home-budget-cal">2000</span></div>
+                    <div class="w-full h-1 bg-slate-100 rounded-full mt-2.5 overflow-hidden">
+                        <div id="home-radial-progress" class="h-full bg-brio-purple transition-all duration-500" style="width: 0%"></div>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-2xl p-4 text-center border border-slate-100 shadow-sm">
+                    <div class="text-slate-400 text-[10px] font-bold uppercase tracking-wider mb-1">Bruciate</div>
+                    <div class="text-lg font-extrabold text-slate-800 flex justify-center items-baseline">
+                        <span id="home-burned-cal">0</span>
+                        <span class="text-[10px] text-slate-400 ml-0.5">kcal</span>
+                    </div>
                 </div>
             </div>
-            <button onclick="toggleNotifications()" class="w-12 h-12 rounded-2xl bg-white/20 backdrop-blur shadow-sm flex items-center justify-center text-white relative">
-                <i class="fa-solid fa-bell text-xl"></i>
-                <span id="notif-badge" class="absolute top-2 right-2 w-2 h-2 bg-red-500 rounded-full hidden"></span>
-            </button>
-        </header>
 
-        <main class="flex-1 overflow-hidden relative">
-            
-            <!-- ONBOARDING -->
-            <section id="view-onboarding" class="view active justify-center p-8 space-y-4">
-                <div class="text-center space-y-2 mb-4">
-                    <div class="w-20 h-20 bg-emerald-500 rounded-[28px] mx-auto flex items-center justify-center text-3xl text-white shadow-2xl animate-bounce"><i class="fa-solid fa-seedling"></i></div>
-                    <h2 class="text-4xl font-bold text-slate-800">BrioFood</h2>
-                    <p class="text-slate-500 font-semibold text-sm">Crea il tuo profilo nutrizionale PRO.</p>
-                </div>
-                
-                <div class="space-y-3 overflow-y-auto px-1" style="max-height: 60vh;">
-                    <div class="input-group"><i class="fa-solid fa-user"></i><input id="ob-name" type="text" placeholder="Nome Completo"></div>
-                    <div class="input-group"><i class="fa-solid fa-envelope"></i><input id="ob-email" type="email" placeholder="Email"></div>
-                    <div class="input-group"><i class="fa-solid fa-lock"></i><input id="ob-pass" type="password" placeholder="Password"></div>
-                    
-                    <div class="grid grid-cols-2 gap-3">
-                        <div class="input-group"><i class="fa-solid fa-venus-mars"></i><select id="ob-gender"><option value="male">Uomo</option><option value="female">Donna</option></select></div>
-                        <div class="input-group"><i class="fa-solid fa-calendar"></i><input id="ob-age" type="number" placeholder="Età"></div>
+            <!-- Health & Wearables Biometrics Strip -->
+            <div class="grid grid-cols-2 gap-3 mb-5">
+                <div class="bg-white rounded-2xl p-4 flex items-center gap-3 border border-slate-100 shadow-sm">
+                    <div class="w-10 h-10 rounded-xl bg-indigo-50 flex items-center justify-center text-brio-purple">
+                        <i class="fa-solid fa-moon text-lg"></i>
                     </div>
-                    
-                    <div class="grid grid-cols-2 gap-3">
-                        <div class="input-group"><i class="fa-solid fa-weight-scale"></i><input id="ob-weight" type="number" step="0.1" placeholder="Peso (kg)"></div>
-                        <div class="input-group"><i class="fa-solid fa-ruler-vertical"></i><input id="ob-height" type="number" placeholder="Altezza (cm)"></div>
-                    </div>
-
-                    <div class="input-group">
-                        <i class="fa-solid fa-person-running"></i>
-                        <select id="ob-lifestyle">
-                            <option value="1.2">Sedentario (Ufficio)</option>
-                            <option value="1.375">Leggero (1-3 workout)</option>
-                            <option value="1.55">Moderato (3-5 workout)</option>
-                            <option value="1.725">Attivo (Tutti i giorni)</option>
-                        </select>
+                    <div>
+                        <div class="text-slate-400 text-[10px] font-bold uppercase">Sonno Rigenerante</div>
+                        <div class="text-sm font-bold text-slate-800" id="metric-sleep">7h 45m</div>
                     </div>
                 </div>
-                <button onclick="finishOnboarding()" class="w-full py-5 bg-slate-900 text-white text-lg font-bold rounded-3xl shadow-2xl hover:bg-emerald-600 transition-all uppercase tracking-widest">REGISTRA</button>
-            </section>
-
-            <!-- DASHBOARD -->
-            <section id="view-dashboard" class="view px-6 space-y-4">
-                <div class="glass-card p-6 text-slate-800 mt-2">
-                    <div class="flex justify-between items-start mb-4">
-                        <div>
-                            <p class="text-[10px] text-slate-400 font-bold uppercase tracking-widest">Bilancio Oggi</p>
-                            <h2 id="dash-kcal-status" class="text-2xl font-bold">In Equilibrio</h2>
-                        </div>
-                        <div class="w-12 h-12 bg-emerald-500 rounded-2xl flex items-center justify-center text-white text-xl shadow-lg"><i class="fa-solid fa-bolt"></i></div>
+                <div class="bg-white rounded-2xl p-4 flex items-center gap-3 border border-slate-100 shadow-sm">
+                    <div class="w-10 h-10 rounded-xl bg-lime-50 flex items-center justify-center text-lime-600">
+                        <i class="fa-solid fa-bolt text-lg"></i>
                     </div>
-                    
-                    <div class="grid grid-cols-3 gap-2 text-center mb-6">
-                        <div class="bg-slate-50 p-2 rounded-2xl border border-slate-100">
-                            <p class="text-[8px] text-slate-400 uppercase font-bold">Mangiato</p>
-                            <p id="dash-kcal-in" class="text-lg font-bold text-emerald-600">0</p>
+                    <div>
+                        <div class="text-slate-400 text-[10px] font-bold uppercase">Stato Prontezza</div>
+                        <div class="text-sm font-bold text-slate-800" id="metric-readiness">84</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Grafici Avanzamento Macrocibi -->
+            <div class="bg-white rounded-3xl p-5 mb-5 border border-slate-100 shadow-sm">
+                <div class="flex justify-between items-center mb-4">
+                    <span class="text-sm font-bold tracking-tight text-slate-800 font-comfortaa">Bilancio Nutrizionale</span>
+                    <span class="text-xs font-bold text-slate-400" id="total-grams-display">Totale: 0g</span>
+                </div>
+                <div class="space-y-3.5">
+                    <!-- Carboidrati -->
+                    <div>
+                        <div class="flex justify-between text-xs mb-1">
+                            <span class="text-slate-500 font-medium flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-sky-400"></span> Carboidrati</span>
+                            <span class="font-bold text-slate-700" id="carb-pct">0g (0%)</span>
                         </div>
-                        <div class="bg-emerald-600 p-2 rounded-2xl text-white shadow-lg">
-                            <p class="text-[8px] text-emerald-100 uppercase font-bold">Budget</p>
-                            <p id="dash-kcal-target" class="text-lg font-bold">0</p>
-                        </div>
-                        <div class="bg-slate-50 p-2 rounded-2xl border border-slate-100">
-                            <p class="text-[8px] text-slate-400 uppercase font-bold">Libere</p>
-                            <p id="dash-kcal-remain" class="text-lg font-bold text-orange-500">0</p>
+                        <div class="w-full h-2 bg-slate-50 rounded-full overflow-hidden">
+                            <div id="carb-progress" class="h-full bg-sky-400 transition-all duration-500" style="width: 0%"></div>
                         </div>
                     </div>
-
-                    <div class="bg-orange-50 p-3 rounded-2xl border border-orange-100 flex items-center justify-between mb-3">
-                        <div class="flex items-center gap-3">
-                            <i class="fa-solid fa-person-walking text-xl text-orange-500"></i>
-                            <div>
-                                <p class="text-[10px] font-extrabold text-orange-900 uppercase">Attività Passi</p>
-                                <p id="dash-steps-txt" class="text-xs font-bold text-orange-600">0 / 10.000</p>
-                            </div>
+                    <!-- Proteine -->
+                    <div>
+                        <div class="flex justify-between text-xs mb-1">
+                            <span class="text-slate-500 font-medium flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-purple-500"></span> Proteine</span>
+                            <span class="font-bold text-slate-700" id="pro-pct">0g (0%)</span>
                         </div>
-                        <button onclick="syncSteps()" class="text-[9px] bg-orange-200 px-3 py-1.5 rounded-full font-bold shadow-sm">SYNC</button>
+                        <div class="w-full h-2 bg-slate-50 rounded-full overflow-hidden">
+                            <div id="pro-progress" class="h-full bg-purple-500 transition-all duration-500" style="width: 0%"></div>
+                        </div>
                     </div>
-                    <div class="h-2 bg-orange-100 rounded-full overflow-hidden">
-                        <div id="dash-steps-bar" class="h-full bg-orange-500 transition-all duration-1000" style="width: 0%"></div>
+                    <!-- Grassi -->
+                    <div>
+                        <div class="flex justify-between text-xs mb-1">
+                            <span class="text-slate-500 font-medium flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-amber-500"></span> Grassi</span>
+                            <span class="font-bold text-slate-700" id="fat-pct">0g (0%)</span>
+                        </div>
+                        <div class="w-full h-2 bg-slate-50 rounded-full overflow-hidden">
+                            <div id="fat-progress" class="h-full bg-amber-500 transition-all duration-500" style="width: 0%"></div>
+                        </div>
                     </div>
-                </div>
-
-                <!-- Macro -->
-                <div class="glass-card p-5 space-y-3">
-                    <h3 class="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Macro & Fibre</h3>
-                    <div class="grid grid-cols-2 gap-x-4 gap-y-3">
-                        <div class="space-y-1"><div class="flex justify-between text-[11px] font-bold"><span>Carb</span><span id="sum-carbs">0g</span></div><div class="h-1.5 bg-blue-100 rounded-full"><div id="bar-carbs" class="h-full bg-blue-500 rounded-full" style="width:0%"></div></div></div>
-                        <div class="space-y-1"><div class="flex justify-between text-[11px] font-bold"><span>Prot</span><span id="sum-prot">0g</span></div><div class="h-1.5 bg-red-100 rounded-full"><div id="bar-prot" class="h-full bg-red-500 rounded-full" style="width:0%"></div></div></div>
-                        <div class="space-y-1"><div class="flex justify-between text-[11px] font-bold"><span>Grassi</span><span id="sum-fats">0g</span></div><div class="h-1.5 bg-amber-100 rounded-full"><div id="bar-fats" class="h-full bg-amber-500 rounded-full" style="width:0%"></div></div></div>
-                        <div class="space-y-1"><div class="flex justify-between text-[11px] font-bold"><span>Fibra</span><span id="sum-fiber">0g</span></div><div class="h-1.5 bg-emerald-100 rounded-full"><div id="bar-fiber" class="h-full bg-emerald-500 rounded-full" style="width:0%"></div></div></div>
-                    </div>
-                </div>
-
-                <div id="timeline-container" class="space-y-4 pb-12"></div>
-            </section>
-
-            <!-- TRENDS -->
-            <section id="view-trends" class="view px-6 space-y-6">
-                <div class="flex justify-between items-center text-white mt-2">
-                    <h2 class="text-2xl font-bold">Andamento</h2>
-                    <button onclick="openWeightModal()" class="px-5 py-2.5 bg-white text-blue-600 rounded-2xl text-xs font-bold shadow-xl hover:scale-105 transition-transform">+ PESO</button>
-                </div>
-
-                <div class="bg-white rounded-[32px] p-6 shadow-2xl">
-                    <div class="flex justify-between items-center mb-4">
-                        <h3 class="text-xs font-bold text-slate-400 uppercase">Interpolazione 7 Giorni</h3>
-                        <span class="text-[9px] bg-slate-100 px-2 py-1 rounded-full text-slate-500 font-bold">AUTO-SYNC ATTIVO</span>
-                    </div>
-                    <div class="relative h-56">
-                        <svg id="interpolation-chart" class="chart-svg" viewBox="0 0 300 200"></svg>
-                    </div>
-                    <div class="grid grid-cols-3 gap-2 mt-6 text-[8px] font-bold text-slate-400 text-center uppercase">
-                        <div><div class="h-1.5 w-full bg-blue-500 rounded-full mb-1"></div> PESO</div>
-                        <div><div class="h-1.5 w-full bg-red-500 rounded-full mb-1"></div> CALORIE</div>
-                        <div><div class="h-1.5 w-full bg-orange-500 rounded-full mb-1"></div> PASSI</div>
+                    <!-- Fibre -->
+                    <div>
+                        <div class="flex justify-between text-xs mb-1">
+                            <span class="text-slate-500 font-medium flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-emerald-500"></span> Fibre</span>
+                            <span class="font-bold text-slate-700" id="fiber-pct">0g / 30g</span>
+                        </div>
+                        <div class="w-full h-2 bg-slate-50 rounded-full overflow-hidden">
+                            <div id="fiber-progress" class="h-full bg-emerald-500 transition-all duration-500" style="width: 0%"></div>
+                        </div>
                     </div>
                 </div>
+            </div>
 
-                <!-- EXPORT SECTION -->
-                <div class="bg-white/10 backdrop-blur rounded-[32px] p-6 border border-white/20 text-white">
-                    <h3 class="font-bold mb-4 text-sm">Esportazione Professionale</h3>
-                    <div class="grid grid-cols-2 gap-3">
-                        <button onclick="simulateExport('PDF')" class="p-4 bg-white/10 rounded-2xl flex flex-col items-center gap-2 border border-white/10 hover:bg-white/20 transition-all">
-                            <i class="fa-solid fa-file-pdf text-red-400 text-2xl"></i>
-                            <span class="text-[10px] font-bold">REPORT PDF</span>
-                        </button>
-                        <button onclick="simulateExport('EXCEL')" class="p-4 bg-white/10 rounded-2xl flex flex-col items-center gap-2 border border-white/10 hover:bg-white/20 transition-all">
-                            <i class="fa-solid fa-file-excel text-green-400 text-2xl"></i>
-                            <span class="text-[10px] font-bold">EXCEL PRO</span>
-                        </button>
+            <!-- Passi Smartwatch -->
+            <div class="bg-white rounded-3xl p-4 mb-5 flex items-center justify-between border border-slate-100 shadow-sm">
+                <div class="flex items-center gap-4">
+                    <div class="w-11 h-11 rounded-full bg-lime-500/10 flex items-center justify-center text-lime-600 border border-lime-500/10 pulse-active">
+                        <i class="fa-solid fa-person-running text-lg"></i>
+                    </div>
+                    <div>
+                        <div class="text-slate-400 text-[10px] font-bold uppercase">Passi Odierni</div>
+                        <div class="text-base font-bold text-slate-800">
+                            <span id="steps-value">8.432</span> <span class="text-slate-400 text-xs">/ 10.000</span>
+                        </div>
                     </div>
                 </div>
-                
-                <div id="weight-history-list" class="space-y-3 pb-12"></div>
-            </section>
-
-            <!-- PREFERITI -->
-            <section id="view-favorites" class="view px-6 space-y-6">
-                <div class="text-center text-white mt-4">
-                    <h2 class="text-3xl font-bold">I Tuoi Stellati</h2>
-                    <p class="text-sm opacity-80">I piatti che ami di più.</p>
-                </div>
-                <div id="favorites-container" class="grid grid-cols-2 gap-4 pb-12"></div>
-            </section>
-
-            <!-- PROFILO -->
-            <section id="view-profile" class="view px-8 space-y-8">
-                <div class="text-center mt-6">
-                    <div class="w-24 h-24 bg-white rounded-[35px] mx-auto flex items-center justify-center text-4xl text-orange-500 shadow-2xl border-4 border-orange-200"><i class="fa-solid fa-user"></i></div>
-                    <h2 class="text-2xl font-bold text-white mt-4">Impostazioni Brio</h2>
-                </div>
-                <div class="bg-white rounded-[40px] p-8 space-y-3 shadow-2xl">
-                    <div class="input-group"><i class="fa-solid fa-user"></i><input id="prof-name" type="text" placeholder="Nome"></div>
-                    <div class="input-group"><i class="fa-solid fa-envelope"></i><input id="prof-email" type="email" placeholder="Email"></div>
-                    <div class="input-group"><i class="fa-solid fa-weight-scale"></i><input id="prof-weight" type="number" step="0.1" placeholder="Peso"></div>
-                    <div class="input-group"><i class="fa-solid fa-calendar"></i><input id="prof-age" type="number" placeholder="Età"></div>
-                    <button onclick="saveProfile()" class="w-full py-5 bg-orange-600 text-white font-bold rounded-3xl shadow-xl hover:scale-95 transition-all mt-4 uppercase tracking-widest">SALVA MODIFICHE</button>
-                    <button onclick="resetApp()" class="w-full text-slate-300 font-bold text-[10px] uppercase mt-4 text-center">Cancella Dati App</button>
-                </div>
-            </section>
-        </main>
-
-        <!-- MENU AGGIUNTA -->
-        <div id="overlay-add" class="overlay flex-col">
-            <div class="w-full max-w-xs space-y-5">
-                <button onclick="startAICapture()" class="w-full p-6 bg-lime-400 rounded-[30px] flex items-center gap-6 text-slate-900 shadow-2xl transition-transform active:scale-95">
-                    <div class="w-12 h-12 bg-white/30 rounded-2xl flex items-center justify-center text-2xl"><i class="fa-solid fa-camera"></i></div>
-                    <div class="text-left font-bold"><p class="text-lg">Camera AI</p><p class="text-xs opacity-60">Scatto & Analisi</p></div>
+                <button onclick="simulateStepSync()" class="px-3 py-2 bg-slate-50 hover:bg-slate-100 text-xs text-brio-purple rounded-xl font-bold border border-slate-100">
+                    Sincronizza
                 </button>
-                <button onclick="openManualAdd()" class="w-full p-6 bg-orange-600 rounded-[30px] flex items-center gap-6 shadow-2xl transition-transform active:scale-95 text-white">
-                    <div class="w-12 h-12 bg-white/20 rounded-2xl flex items-center justify-center text-2xl"><i class="fa-solid fa-keyboard"></i></div>
-                    <div class="text-left font-bold"><p class="text-lg">Manuale</p><p class="text-xs opacity-60">Dati Nutrizionali</p></div>
-                </button>
-                <button onclick="showView('favorites'); closeOverlays();" class="w-full p-6 bg-pink-500 rounded-[30px] flex items-center gap-6 shadow-2xl transition-transform active:scale-95 text-white">
-                    <div class="w-12 h-12 bg-white/20 rounded-2xl flex items-center justify-center text-2xl"><i class="fa-solid fa-star"></i></div>
-                    <div class="text-left font-bold"><p class="text-lg">Stellati</p><p class="text-xs opacity-60">Inserimento Rapido</p></div>
-                </button>
-                <button onclick="closeOverlays()" class="w-full py-4 text-white/40 font-bold text-xs uppercase mt-4">Annulla</button>
+            </div>
+
+            <!-- Brio Coach Quick Insight -->
+            <div class="bg-violet-50 rounded-3xl p-5 mb-5 border border-brio-purple/10 flex gap-4">
+                <div class="w-10 h-10 rounded-full bg-brio-purple/10 flex items-center justify-center text-brio-purple shrink-0">
+                    <i class="fa-solid fa-brain"></i>
+                </div>
+                <div>
+                    <h4 class="text-xs font-bold text-brio-purple uppercase tracking-wider mb-1 font-comfortaa">Coach Brio</h4>
+                    <p id="coach-quick-tip" class="text-xs text-slate-600 leading-relaxed font-semibold">
+                        Sto analizzando i tuoi pasti... Assicurati di registrare la colazione per avere indicazioni precise.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Registro Pasti Timeline -->
+            <div class="mb-5">
+                <span class="text-xs font-bold uppercase tracking-wider text-slate-400 block mb-3">Timeline Alimentare</span>
+                <div class="space-y-3" id="home-timeline-list">
+                    <!-- Popolato dinamicamente da JS -->
+                </div>
             </div>
         </div>
 
-        <!-- MODALE CONFERMA PASTO (UNIVERSALE E COMPLETO) -->
-        <div id="overlay-meal-confirm" class="overlay">
-            <div class="bg-white w-full max-w-sm rounded-[40px] p-8 space-y-4 text-slate-800 overflow-y-auto max-h-[90vh]">
-                <h3 id="confirm-title" class="text-xl font-bold text-center mb-2">Conferma Pasto</h3>
+        <!-- ================= ATTIVITÀ & SENSORI SCREEN ================= -->
+        <div id="screen-activity" class="screen-panel px-4 py-4 screen-content hidden">
+            <h2 class="text-xl font-bold text-slate-800 mb-5 font-comfortaa">Smartwatch & Sensori</h2>
+
+            <!-- Connection state card -->
+            <div onclick="toggleWatchConnection()" class="bg-white rounded-3xl p-5 mb-5 border border-slate-100 shadow-sm flex items-center justify-between border-l-4 border-emerald-500 cursor-pointer hover:bg-slate-50 transition-all" id="watch-connection-card">
+                <div class="flex items-center gap-4">
+                    <div class="w-11 h-11 rounded-full bg-emerald-500/10 flex items-center justify-center text-emerald-500">
+                        <i class="fa-solid fa-clock-rotate-left text-lg"></i>
+                    </div>
+                    <div>
+                        <div class="text-xs font-bold text-slate-800 font-comfortaa">Sensore Smartwatch</div>
+                        <div class="text-[11px] text-slate-400 font-semibold">Sincronizzazione automatica attiva</div>
+                    </div>
+                </div>
+                <span class="text-[10px] px-2.5 py-1 rounded-full bg-emerald-500/10 text-emerald-500 font-bold uppercase">Attivo</span>
+            </div>
+
+            <!-- REAL IOT BLE CONNECTION CONSOLE -->
+            <div class="bg-white rounded-3xl p-5 mb-5 border-2 border-brio-purple/20 shadow-md">
+                <div class="flex items-center gap-2 mb-3">
+                    <div class="w-6 h-6 rounded-full bg-brio-purple/10 flex items-center justify-center text-brio-purple">
+                        <i class="fa-solid fa-bluetooth text-xs animate-pulse"></i>
+                    </div>
+                    <span class="text-xs font-bold uppercase tracking-wider text-slate-800 font-comfortaa">Sensori IoT Reali (BLE / Cloud)</span>
+                </div>
+                <p class="text-xs text-slate-500 mb-4 leading-relaxed">
+                    Connetti i tuoi dispositivi biometrici tramite Web Bluetooth GATT o sincronizzazione Wi-Fi protetta (Richiede HTTPS).
+                </p>
+                <div class="space-y-3">
+                    <button onclick="connettiCardioBLE()" class="w-full py-3.5 bg-gradient-to-r from-brio-purple to-indigo-600 text-white font-bold text-xs rounded-xl uppercase tracking-wider flex items-center justify-center gap-2 shadow-sm hover:scale-[1.01] transition-all">
+                        <i class="fa-solid fa-heart-pulse animate-pulse text-sm"></i> Connetti Cardiofrequenzimetro BLE
+                    </button>
+                    
+                    <div class="border-t border-slate-100 pt-3.5">
+                        <span class="text-xs font-bold text-slate-600 block mb-2 font-comfortaa">Bilancia Smart (Withings/Renpho API)</span>
+                        <div class="flex gap-2">
+                            <input type="text" id="withings-token" placeholder="Incolla Access Token OAuth 2.0" class="flex-grow bg-slate-50 border border-slate-100 rounded-xl px-3 py-2 text-xs text-slate-800 focus:outline-none focus:border-brio-purple font-semibold">
+                            <button onclick="recuperaUltimoPesoWithings(document.getElementById('withings-token').value)" class="px-4 py-2 bg-[#D1FF4F] hover:bg-lime-400 text-slate-900 font-bold text-xs rounded-xl uppercase tracking-wider shrink-0 border border-slate-200">
+                                Sincronizza
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Simulator panel for presentation -->
+            <div class="bg-white rounded-3xl p-5 mb-5 border border-slate-100 shadow-sm">
+                <span class="text-xs font-bold text-slate-600 block mb-3 font-comfortaa">Pannello di Simulazione Biometrica</span>
+                <div class="grid grid-cols-2 gap-3 mb-4">
+                    <button onclick="simulateWatchActivity('corsa')" class="p-3 bg-slate-50 hover:bg-slate-100 rounded-xl text-center text-xs text-slate-700 font-bold border border-slate-200/50">
+                        🏃 Corsa (+400 kcal)
+                    </button>
+                    <button onclick="simulateWatchActivity('camminata')" class="p-3 bg-slate-50 hover:bg-slate-100 rounded-xl text-center text-xs text-slate-700 font-bold border border-slate-200/50">
+                        🚶 Cammino (+3k passi)
+                    </button>
+                    <button onclick="simulateWatchActivity('sonno')" class="p-3 bg-slate-50 hover:bg-slate-100 rounded-xl text-center text-xs text-slate-700 font-bold border border-slate-200/50">
+                        💤 Sonno Rigenerante
+                    </button>
+                    <button onclick="simulateWatchActivity('workout')" class="p-3 bg-slate-50 hover:bg-slate-100 rounded-xl text-center text-xs text-slate-700 font-bold border border-slate-200/50">
+                        💪 Workout HIIT (+300 kcal)
+                    </button>
+                </div>
+                <p class="text-[11px] text-slate-400 text-center font-medium">Usa i pulsanti sopra per simulare dati qualora non fossi connesso a dispositivi reali.</p>
+            </div>
+
+            <!-- Health metrics monitor list -->
+            <div class="bg-white rounded-3xl p-5 space-y-4 border border-slate-100 shadow-sm">
+                <span class="text-xs font-bold text-slate-600 block mb-2 font-comfortaa">Flusso Dati Biometrici</span>
+                <div class="grid grid-cols-2 gap-4">
+                    <div class="border-r border-slate-100 pr-3">
+                        <div class="text-[11px] text-slate-400 font-semibold uppercase">Frequenza Cardiaca</div>
+                        <div class="font-extrabold text-slate-800 text-base" id="real-bpm">64 <span class="text-xs font-bold text-red-500">BPM</span></div>
+                    </div>
+                    <div class="pl-3">
+                        <div class="text-[11px] text-slate-400 font-semibold uppercase">Ossigeno SpO2</div>
+                        <div class="font-extrabold text-slate-800 text-base">99% <span class="text-xs font-bold text-[#8B5CF6]">Ottimo</span></div>
+                    </div>
+                    <div class="border-r border-slate-100 pr-3 pt-2">
+                        <div class="text-[11px] text-slate-400 font-semibold uppercase">Stato di Stress</div>
+                        <div class="font-extrabold text-slate-800 text-base">24 <span class="text-xs font-bold text-emerald-500">Basso</span></div>
+                    </div>
+                    <div class="pl-3 pt-2">
+                        <div class="text-[11px] text-slate-400 font-semibold uppercase">Energia Spesa</div>
+                        <div class="font-extrabold text-slate-800 text-base" id="act-burned-cal">0 <span class="text-xs font-bold text-orange-400">kcal</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ================= TRENDS SCREEN ================= -->
+        <div id="screen-trends" class="screen-panel px-4 py-4 screen-content hidden">
+            <div class="flex justify-between items-center mb-5">
+                <h2 class="text-xl font-bold text-slate-800 font-comfortaa font-bold">Analisi Trend</h2>
+                <span class="premium-badge text-[10px] font-bold px-3 py-1 rounded-full uppercase tracking-wider font-bold">PRO UNLOCKED</span>
+            </div>
+
+            <!-- Weekly progress card with SVG interpolation line -->
+            <div class="bg-white rounded-3xl p-5 border border-slate-100 shadow-sm mb-5">
+                <div class="flex justify-between items-center mb-1">
+                    <span class="text-xs font-bold text-slate-600 uppercase font-comfortaa">Calorie & Peso Corporeo</span>
+                    <span class="text-[11px] text-slate-400 font-bold">Ultimi 7 Giorni</span>
+                </div>
+                <p class="text-xs text-slate-400 mb-4 leading-normal">Correlazione dinamica tra apporto nutrizionale, passi reali e andamento del peso.</p>
+
+                <!-- Custom SVG Multi-line Chart -->
+                <div class="w-full h-44 relative bg-slate-50 rounded-2xl p-2 mb-3 border border-slate-100">
+                    <svg id="interpolation-svg" class="w-full h-full" viewBox="0 0 350 160">
+                        <!-- Y-Gridlines -->
+                        <line x1="30" y1="20" x2="330" y2="20" stroke="rgba(0,0,0,0.03)" stroke-dasharray="2" />
+                        <line x1="30" y1="70" x2="330" y2="70" stroke="rgba(0,0,0,0.03)" stroke-dasharray="2" />
+                        <line x1="30" y1="120" x2="330" y2="120" stroke="rgba(0,0,0,0.03)" stroke-dasharray="2" />
+
+                        <!-- Dynamic SVGs plotted dynamically in JS -->
+                        <path id="svg-line-eaten" d="" fill="none" stroke="#8B5CF6" stroke-width="2.5" />
+                        <path id="svg-line-exercise" d="" fill="none" stroke="#10B981" stroke-width="2" />
+                        <path id="svg-line-weight" d="" fill="none" stroke="#3B82F6" stroke-width="2.5" stroke-dasharray="3" />
+
+                        <!-- Markers/Points are generated in JavaScript -->
+                        <g id="svg-markers-eaten"></g>
+                        <g id="svg-markers-exercise"></g>
+                        <g id="svg-markers-weight"></g>
+
+                        <!-- X Axis Labels (Mon - Sun) -->
+                        <text x="30" y="150" fill="#94a3b8" font-size="9" font-weight="bold" text-anchor="middle">Lun</text>
+                        <text x="80" y="150" fill="#94a3b8" font-size="9" font-weight="bold" text-anchor="middle">Mar</text>
+                        <text x="130" y="150" fill="#94a3b8" font-size="9" font-weight="bold" text-anchor="middle">Mer</text>
+                        <text x="180" y="150" fill="#94a3b8" font-size="9" font-weight="bold" text-anchor="middle">Gio</text>
+                        <text x="230" y="150" fill="#94a3b8" font-size="9" font-weight="bold" text-anchor="middle">Ven</text>
+                        <text x="280" y="150" fill="#94a3b8" font-size="9" font-weight="bold" text-anchor="middle">Sab</text>
+                        <text x="330" y="150" fill="#94a3b8" font-size="9" font-weight="bold" text-anchor="middle">Dom</text>
+                    </svg>
+                </div>
+
+                <!-- Legend of the chart -->
+                <div class="grid grid-cols-3 gap-2 border-t border-slate-100 pt-3">
+                    <div class="flex items-center gap-1.5 justify-center">
+                        <span class="w-3 h-1 bg-brio-purple rounded-full inline-block"></span>
+                        <div class="text-[10px] text-slate-500 font-bold">CIBO (kcal)</div>
+                    </div>
+                    <div class="flex items-center gap-1.5 justify-center">
+                        <span class="w-3 h-1 bg-emerald-500 rounded-full inline-block"></span>
+                        <div class="text-[10px] text-slate-500 font-bold">ATTIVI (kcal)</div>
+                    </div>
+                    <div class="flex items-center gap-1.5 justify-center">
+                        <span class="w-3 h-1 bg-blue-500 rounded-dashed inline-block" style="border-top: 1px dashed #3B82F6"></span>
+                        <div class="text-[10px] text-slate-500 font-bold">PESO (kg)</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PRO EXPORT SECTION -->
+            <div class="bg-white rounded-3xl p-6 pro-unlocked shadow-md mb-5">
+                <span class="pro-label">LICENZA A VITA</span>
+                <h3 class="text-sm font-bold text-slate-800 mb-1 font-comfortaa">Esporta Report Professionale</h3>
+                <p class="text-xs text-slate-400 mb-5 leading-normal">Invia i dati completi al tuo medico o nutrizionista. Include foto dei pasti, storico pesate ed attività sportiva.</p>
                 
                 <div class="space-y-3">
-                    <div class="input-group"><i class="fa-solid fa-utensils"></i><input id="conf-name" type="text" placeholder="Nome Piatto"></div>
-                    
-                    <div class="grid grid-cols-2 gap-3">
-                        <div class="input-group"><i class="fa-solid fa-calendar-day"></i><input id="conf-date" type="date"></div>
-                        <div class="input-group"><i class="fa-solid fa-clock"></i><input id="conf-time" type="time"></div>
-                    </div>
+                    <button class="export-btn" onclick="openExportModal('PDF')">
+                        <i class="fa-solid fa-file-pdf text-red-500 text-base"></i>
+                        Esporta PDF
+                    </button>
+                    <button class="export-btn" onclick="openExportModal('Excel')">
+                        <i class="fa-solid fa-file-excel text-green-600 text-base"></i>
+                        Esporta Excel (.xlsx)
+                    </button>
+                </div>
+            </div>
 
-                    <div class="input-group">
-                        <i class="fa-solid fa-list"></i>
-                        <select id="conf-category">
-                            <option value="Colazione">Colazione</option>
-                            <option value="Spuntino Mattutino">Spuntino Mattutino</option>
-                            <option value="Pranzo">Pranzo</option>
-                            <option value="Spuntino Pomeridiano">Spuntino Pomeridiano</option>
-                            <option value="Cena">Cena</option>
-                            <option value="Spuntino Serale">Spuntino Serale</option>
+            <!-- Historical Weight entries -->
+            <div class="bg-white rounded-3xl p-5 mb-5 border border-slate-100 shadow-sm">
+                <div class="flex justify-between items-center mb-4">
+                    <span class="text-xs font-bold uppercase tracking-wider text-slate-600 font-comfortaa">Registro Storico Peso</span>
+                    <button onclick="openWeightModal()" class="px-3.5 py-1.5 bg-brio-purple/10 hover:bg-brio-purple/20 text-brio-purple text-xs rounded-xl font-bold transition-all">
+                        <i class="fa-solid fa-plus mr-1"></i> Aggiungi Peso
+                    </button>
+                </div>
+                <div class="max-h-52 overflow-y-auto space-y-2.5" id="weight-history-list">
+                    <!-- Popolato dinamicamente da JS -->
+                </div>
+            </div>
+        </div>
+
+        <!-- ================= COACH CHAT SCREEN ================= -->
+        <div id="screen-aura" class="screen-panel px-4 py-4 screen-content hidden flex flex-col">
+            <div class="flex items-center gap-3 p-4 bg-white rounded-3xl mb-4 border border-slate-100 shadow-sm shrink-0">
+                <div class="w-10 h-10 rounded-full bg-gradient-to-tr from-brio-purple to-pink-500 p-0.5 pulse-active">
+                    <div class="w-full h-full rounded-full bg-white flex items-center justify-center">
+                        <i class="fa-solid fa-brain text-brio-purple text-base"></i>
+                    </div>
+                </div>
+                <div>
+                    <h2 class="text-sm font-bold text-slate-800 font-comfortaa">Brio Coach AI</h2>
+                    <p class="text-[11px] text-slate-400 font-semibold font-semibold">Consulente metabolico basato su Gemini AI</p>
+                </div>
+            </div>
+
+            <!-- Chat dynamic viewport -->
+            <div class="flex-grow overflow-y-auto space-y-3.5 mb-4 p-4 bg-white rounded-3xl border border-slate-100 shadow-sm" id="brio-chat-container">
+                <div class="flex gap-2.5 items-start">
+                    <div class="w-7 h-7 rounded-full bg-brio-purple/10 flex items-center justify-center text-brio-purple text-xs font-bold shrink-0 font-comfortaa">B</div>
+                    <div class="bg-slate-50 p-3.5 rounded-2xl text-xs max-w-[85%] leading-relaxed text-slate-600 font-semibold">
+                        Ciao! Sono il tuo Brio Coach. Grazie all'integrazione di Gemini AI, posso analizzare la tua alimentazione e fornirti strategie nutrizionali mirate e prive di stress. Chiedimi qualunque cosa!
+                    </div>
+                </div>
+            </div>
+
+            <!-- Dynamic Shortcuts pills scrollable -->
+            <div class="flex gap-2 overflow-x-auto pb-3 shrink-0" style="scrollbar-width: none">
+                <button onclick="askBrioShortcut('Analizza il mio bilancio calorico e nutrizionale di oggi e dammi un parere metabolico')" class="px-4 py-2 bg-white hover:bg-slate-50 text-xs rounded-full whitespace-nowrap text-slate-700 font-bold border border-slate-100 shadow-sm transition-all">
+                    📊 Analizza oggi
+                </button>
+                <button onclick="askBrioShortcut('Come posso bilanciare proteine e fibre nella mia giornata tipo?')" class="px-4 py-2 bg-white hover:bg-slate-50 text-xs rounded-full whitespace-nowrap text-slate-700 font-bold border border-slate-100 shadow-sm transition-all">
+                    ⚖️ Bilancia Macro
+                </button>
+                <button onclick="askBrioShortcut('Consigliami un ottimo pasto post-allenamento ad alta digeribilità')" class="px-4 py-2 bg-white hover:bg-slate-50 text-xs rounded-full whitespace-nowrap text-slate-700 font-bold border border-slate-100 shadow-sm transition-all">
+                    🥑 Spuntino ideale
+                </button>
+            </div>
+
+            <!-- Input area -->
+            <div class="flex gap-2 shrink-0">
+                <input type="text" id="brio-user-input" placeholder="Chiedi a Brio Coach..." class="flex-grow bg-white border border-slate-200 rounded-full px-4 py-3.5 text-xs text-slate-800 focus:outline-none focus:border-brio-purple font-semibold shadow-sm">
+                <button onclick="sendBrioMessage()" class="w-11 h-11 rounded-full bg-brio-purple text-white flex items-center justify-center hover:scale-105 active:scale-95 transition-all shadow-md shrink-0">
+                    <i class="fa-solid fa-arrow-up text-sm"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- ================= PROFILO SCREEN ================= -->
+        <div id="screen-profile" class="screen-panel px-4 py-4 screen-content hidden">
+            <!-- User avatar card -->
+            <div class="flex items-center gap-4 mb-6 bg-white p-5 rounded-3xl border border-slate-100 shadow-sm">
+                <div class="w-14 h-14 rounded-full bg-gradient-to-tr from-brio-purple to-indigo-500 p-0.5 flex items-center justify-center shadow-md">
+                    <div class="w-full h-full rounded-full bg-white flex items-center justify-center text-2xl">
+                        👤
+                    </div>
+                </div>
+                <div>
+                    <h2 class="text-base font-bold text-slate-800 font-comfortaa" id="profile-display-name">Caricamento...</h2>
+                    <p class="text-xs text-slate-400 font-bold font-semibold" id="profile-display-email">utente@email.it</p>
+                </div>
+            </div>
+
+            <!-- Physiological settings card -->
+            <div class="bg-white rounded-3xl p-5 mb-5 relative border border-slate-100 shadow-sm">
+                <div class="flex justify-between items-center mb-4 border-b border-slate-50 pb-3">
+                    <span class="text-xs font-bold tracking-wide uppercase text-slate-600 font-comfortaa">Parametri Fisiologici</span>
+                    <button onclick="toggleProfileEdit()" id="btn-edit-profile" class="px-4 py-1.5 bg-brio-purple text-white rounded-xl font-bold text-xs shadow-sm transition-all">
+                        MODIFICA
+                    </button>
+                </div>
+
+                <!-- Display parameters -->
+                <div id="profile-display-fields" class="grid grid-cols-2 gap-y-4 gap-x-3 text-sm">
+                    <div>
+                        <div class="text-[10px] text-slate-400 uppercase font-bold">Sesso</div>
+                        <div class="font-bold text-slate-700 text-sm" id="p-sesso">-</div>
+                    </div>
+                    <div>
+                        <div class="text-[10px] text-slate-400 uppercase font-bold">Età</div>
+                        <div class="font-bold text-slate-700 text-sm" id="p-eta">- anni</div>
+                    </div>
+                    <div>
+                        <div class="text-[10px] text-slate-400 uppercase font-bold">Altezza</div>
+                        <div class="font-bold text-slate-700 text-sm" id="p-altezza">- cm</div>
+                    </div>
+                    <div>
+                        <div class="text-[10px] text-slate-400 uppercase font-bold">Peso Attuale</div>
+                        <div class="font-bold text-slate-700 text-sm" id="p-peso">- kg</div>
+                    </div>
+                    <div class="col-span-2">
+                        <div class="text-[10px] text-slate-400 uppercase font-bold">Stile di Vita</div>
+                        <div class="font-bold text-slate-700 text-xs" id="p-stile">-</div>
+                    </div>
+                    <div>
+                        <div class="text-[10px] text-slate-400 uppercase font-bold">Metabolismo Basale (BMR)</div>
+                        <div class="font-bold text-brio-purple text-xs" id="p-bmr">- kcal</div>
+                    </div>
+                    <div>
+                        <div class="text-[10px] text-slate-400 uppercase font-bold">Fabbisogno Giornaliero</div>
+                        <div class="font-bold text-sky-500 text-xs" id="p-tdee">- kcal</div>
+                    </div>
+                </div>
+
+                <!-- Edit parameters form -->
+                <div id="profile-edit-fields" class="hidden space-y-3.5">
+                    <div class="grid grid-cols-2 gap-3">
+                        <div>
+                            <label class="text-[10px] text-slate-500 uppercase font-bold">Sesso</label>
+                            <select id="edit-gender" class="w-full bg-slate-50 border border-slate-200 rounded-xl p-2.5 text-xs text-slate-800 focus:outline-none font-semibold">
+                                <option value="Maschio">Maschio</option>
+                                <option value="Femmina">Femmina</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="text-[10px] text-slate-500 uppercase font-bold">Età</label>
+                            <input type="number" id="edit-age" class="w-full bg-slate-50 border border-slate-200 rounded-xl p-2.5 text-xs text-slate-800 focus:outline-none font-semibold">
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-2 gap-3">
+                        <div>
+                            <label class="text-[10px] text-slate-500 uppercase font-bold">Altezza (cm)</label>
+                            <input type="number" id="edit-height" class="w-full bg-slate-50 border border-slate-200 rounded-xl p-2.5 text-xs text-slate-800 focus:outline-none font-semibold">
+                        </div>
+                        <div>
+                            <label class="text-[10px] text-slate-500 uppercase font-bold">Peso (kg)</label>
+                            <input type="number" id="edit-weight" class="w-full bg-slate-50 border border-slate-200 rounded-xl p-2.5 text-xs text-slate-800 focus:outline-none font-semibold">
+                        </div>
+                    </div>
+                    <div>
+                        <label class="text-[10px] text-slate-500 uppercase font-bold">Stile di Vita</label>
+                        <select id="edit-lifestyle" class="w-full bg-slate-50 border border-slate-200 rounded-xl p-2.5 text-xs text-slate-800 focus:outline-none font-semibold">
+                            <option value="sedentario">Sedentario (Ufficio, pochissima attività)</option>
+                            <option value="moderato">Moderatamente Attivo (1-3 allenamenti/settimana)</option>
+                            <option value="attivo">Molto Attivo (Lavoro dinamico o sport quotidiano)</option>
                         </select>
                     </div>
-
-                    <!-- VALORI NUTRIZIONALI EDITABILI -->
-                    <div class="grid grid-cols-2 gap-3">
-                        <div class="space-y-1">
-                            <label class="text-[10px] font-bold text-slate-400 uppercase ml-2">Kcal</label>
-                            <div class="input-group"><input id="conf-kcal" type="number" placeholder="Kcal"></div>
-                        </div>
-                        <div class="space-y-1">
-                            <label class="text-[10px] font-bold text-slate-400 uppercase ml-2">Peso (g)</label>
-                            <div class="input-group"><input id="conf-qty" type="number" placeholder="Grammi"></div>
-                        </div>
-                    </div>
-
-                    <div class="grid grid-cols-2 gap-2">
-                        <div class="space-y-1">
-                            <label class="text-[10px] font-bold text-slate-400 uppercase ml-2">Carboidrati (g)</label>
-                            <div class="input-group px-2"><input id="conf-carbs" type="number" placeholder="Carb"></div>
-                        </div>
-                        <div class="space-y-1">
-                            <label class="text-[10px] font-bold text-slate-400 uppercase ml-2">Proteine (g)</label>
-                            <div class="input-group px-2"><input id="conf-prot" type="number" placeholder="Prot"></div>
-                        </div>
-                        <div class="space-y-1">
-                            <label class="text-[10px] font-bold text-slate-400 uppercase ml-2">Grassi (g)</label>
-                            <div class="input-group px-2"><input id="conf-fats" type="number" placeholder="Grassi"></div>
-                        </div>
-                        <div class="space-y-1">
-                            <label class="text-[10px] font-bold text-slate-400 uppercase ml-2">Fibre (g)</label>
-                            <div class="input-group px-2"><input id="conf-fiber" type="number" placeholder="Fibre"></div>
-                        </div>
-                    </div>
                 </div>
+            </div>
 
-                <div class="pt-4 space-y-2">
-                    <button onclick="commitMeal()" class="w-full py-5 bg-slate-900 text-white font-bold rounded-3xl shadow-xl hover:scale-95 transition-all">CONFERMA E AGGIUNGI</button>
-                    <button onclick="closeOverlays()" class="w-full text-slate-400 font-bold text-[10px] uppercase text-center">Annulla</button>
+            <!-- Meal slots config card -->
+            <div class="bg-white rounded-3xl p-5 mb-5 border border-slate-100 shadow-sm">
+                <span class="text-xs font-bold tracking-wide uppercase text-slate-600 block mb-2 font-comfortaa">Configurazione Orari Pasti</span>
+                <p class="text-xs text-slate-400 mb-3 leading-relaxed">Personalizza gli intervalli orari per l'assegnazione automatica dei cibi inseriti.</p>
+                <div class="space-y-3" id="meal-time-slots-container">
+                    <!-- Popolato dinamicamente da JS -->
                 </div>
             </div>
         </div>
 
-        <!-- MODALE PESO -->
-        <div id="overlay-add-weight" class="overlay">
-            <div class="bg-white w-full max-w-sm rounded-[40px] p-8 space-y-4 text-slate-800">
-                <h3 class="text-xl font-bold text-center">Registra Peso</h3>
-                <div class="input-group"><i class="fa-solid fa-weight-scale"></i><input id="weight-input" type="number" step="0.1" placeholder="Peso in kg"></div>
-                <div class="input-group"><i class="fa-solid fa-calendar"></i><input id="weight-date" type="date"></div>
-                <button onclick="saveWeightEntry()" class="w-full py-5 bg-blue-600 text-white font-bold rounded-3xl shadow-xl">SALVA PESATA</button>
-                <button onclick="closeOverlays()" class="w-full text-slate-300 font-bold text-[10px] uppercase text-center">Annulla</button>
-            </div>
-        </div>
+    </main>
 
-        <!-- NAV BAR -->
-        <nav id="app-nav" class="nav-bar hidden">
-            <div onclick="showView('dashboard')" class="nav-item active"><i class="fa-solid fa-house"></i><span>HOME</span></div>
-            <div onclick="showView('favorites')" class="nav-item"><i class="fa-solid fa-star"></i><span>STELLATI</span></div>
-            <div onclick="openAddMenu()" class="plus-button"><i class="fa-solid fa-plus"></i></div>
-            <div onclick="showView('trends')" class="nav-item"><i class="fa-solid fa-chart-line"></i><span>TRENDS</span></div>
-            <div onclick="showView('profile')" class="nav-item"><i class="fa-solid fa-user"></i><span>PROFILO</span></div>
-        </nav>
-
-        <div id="toast-container" class="fixed bottom-28 left-0 w-full pointer-events-none flex flex-col items-center gap-2 z-[1000]"></div>
+    <!-- FLOATING MAIN PLUS ACCENT BUTTON -->
+    <div class="fixed bottom-24 left-1/2 -translate-x-1/2 z-50">
+        <button onclick="openAddFoodModal()" class="w-14 h-14 rounded-full bg-gradient-to-tr from-[#8B5CF6] to-indigo-600 flex items-center justify-center text-white shadow-lg hover:scale-105 active:scale-95 transition-all text-xl font-black border-4 border-white glow-green">
+            <i class="fa-solid fa-plus"></i>
+        </button>
     </div>
 
-    <script>
-        const STORAGE_KEY = 'briofood_ultra_pro_final';
-        let state = JSON.parse(localStorage.getItem(STORAGE_KEY)) || {
-            onboarded: false,
-            user: { name: '', weight: 0, height: 0, age: 0, gender: 'male', lifestyle: '1.2', email: '', points: 0 },
-            meals: [],
-            favorites: [],
-            weightHistory: [],
-            steps: 4230,
-            points: 100
+    <!-- STICKY BOTTOM TAB BAR -->
+    <nav class="safe-bottom fixed bottom-0 left-0 right-0 h-20 bg-white/90 backdrop-blur-md border-t border-slate-100 flex items-center justify-between text-slate-400 z-40 pb-safe shadow-lg">
+        <button onclick="switchView('home')" id="nav-home" class="nav-item active flex flex-col items-center gap-1 transition-all flex-1 h-full justify-center">
+            <i class="fa-solid fa-house text-base"></i>
+            <span class="text-[10px] font-bold tracking-wider uppercase font-comfortaa">DIARIO</span>
+        </button>
+        <button onclick="switchView('activity')" id="nav-activity" class="nav-item flex flex-col items-center gap-1 transition-all flex-1 h-full justify-center">
+            <i class="fa-solid fa-person-running text-base"></i>
+            <span class="text-[10px] font-bold tracking-wider uppercase font-comfortaa">SENSORI</span>
+        </button>
+        <button onclick="switchView('trends')" id="nav-trends" class="nav-item flex flex-col items-center gap-1 transition-all flex-1 h-full justify-center">
+            <i class="fa-solid fa-chart-line text-base"></i>
+            <span class="text-[10px] font-bold tracking-wider uppercase font-comfortaa">TRENDS</span>
+        </button>
+        <button onclick="switchView('aura')" id="nav-aura" class="nav-item flex flex-col items-center gap-1 transition-all flex-1 h-full justify-center">
+            <i class="fa-solid fa-brain text-base"></i>
+            <span class="text-[10px] font-bold tracking-wider uppercase font-comfortaa">COACH</span>
+        </button>
+        <button onclick="switchView('profile')" id="nav-profile" class="nav-item flex flex-col items-center gap-1 transition-all flex-1 h-full justify-center">
+            <i class="fa-solid fa-user text-base"></i>
+            <span class="text-[10px] font-bold tracking-wider uppercase font-comfortaa">PROFILO</span>
+        </button>
+    </nav>
+
+    <!-- ================= MODALS & OVERLAYS ================= -->
+
+    <!-- ONBOARDING OVERLAY INITIALIZATION -->
+    <div id="onboarding-overlay" class="fixed inset-0 bg-slate-900/95 z-50 flex items-center justify-center p-5 hidden overflow-y-auto">
+        <div class="bg-white w-full max-w-md rounded-[32px] p-6 relative shadow-2xl">
+            <div class="text-center mb-6">
+                <span class="text-xs text-brio-purple tracking-widest uppercase font-bold font-comfortaa">Benvenuto</span>
+                <h1 class="text-2xl font-extrabold text-slate-800 mt-1 font-comfortaa">Profilo Metabolico Brio</h1>
+            </div>
+            <div class="space-y-4">
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="text-[10px] text-slate-400 uppercase font-bold">Nome</label>
+                        <input type="text" id="ob-name" value="Marco" class="w-full bg-slate-50 border border-slate-200 rounded-xl p-2.5 text-xs text-slate-800 focus:outline-none font-semibold">
+                    </div>
+                    <div>
+                        <label class="text-[10px] text-slate-400 uppercase font-bold">Sesso</label>
+                        <select id="ob-gender" class="w-full bg-slate-50 border border-slate-200 rounded-xl p-2.5 text-xs text-slate-800 focus:outline-none font-semibold">
+                            <option value="Maschio">Maschio</option>
+                            <option value="Femmina">Femmina</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="grid grid-cols-3 gap-2">
+                    <div>
+                        <label class="text-[10px] text-slate-400 uppercase font-bold">Età</label>
+                        <input type="number" id="ob-age" value="34" class="w-full bg-slate-50 border border-slate-200 rounded-xl p-2.5 text-xs text-slate-800 focus:outline-none font-semibold">
+                    </div>
+                    <div>
+                        <label class="text-[10px] text-slate-400 uppercase font-bold">Peso (kg)</label>
+                        <input type="number" id="ob-weight" value="78" class="w-full bg-slate-50 border border-slate-200 rounded-xl p-2.5 text-xs text-slate-800 focus:outline-none font-semibold">
+                    </div>
+                    <div>
+                        <label class="text-[10px] text-slate-400 uppercase font-bold">Altezza (cm)</label>
+                        <input type="number" id="ob-height" value="176" class="w-full bg-slate-50 border border-slate-200 rounded-xl p-2.5 text-xs text-slate-800 focus:outline-none font-semibold">
+                    </div>
+                </div>
+                <div>
+                    <label class="text-[10px] text-slate-400 uppercase font-bold">Stile di Vita</label>
+                    <select id="ob-lifestyle" class="w-full bg-slate-50 border border-slate-200 rounded-xl p-2.5 text-xs text-slate-800 focus:outline-none font-semibold">
+                        <option value="sedentario">Sedentario (Ufficio, nessuna attività)</option>
+                        <option value="moderato" selected>Moderatamente Attivo (1-3 allenamenti/settimana)</option>
+                        <option value="attivo">Molto Attivo (Lavoro pesante o sport quotidiano)</option>
+                    </select>
+                </div>
+                <div class="border-t border-slate-100 pt-4">
+                    <label class="text-[10px] text-slate-400 uppercase font-bold">Email</label>
+                    <input type="email" id="ob-email" value="m.dimaio@for-el.it" class="w-full bg-slate-50 border border-slate-200 rounded-xl p-2.5 text-xs text-slate-800 focus:outline-none font-semibold">
+                </div>
+                <div>
+                    <label class="text-[10px] text-slate-400 uppercase font-bold">Password</label>
+                    <input type="password" id="ob-password" value="password123" class="w-full bg-slate-50 border border-slate-200 rounded-xl p-2.5 text-xs text-slate-800 focus:outline-none font-semibold">
+                </div>
+                <button onclick="saveOnboarding()" class="w-full py-3.5 bg-brio-purple hover:bg-violet-600 text-white font-extrabold text-sm rounded-xl tracking-wider uppercase transition-all mt-4 font-bold">
+                    REGISTRA E INIZIA
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- UNIVERSAL MEAL INPUT SELECTOR MODAL -->
+    <div id="add-food-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 hidden">
+        <div class="bg-white w-full max-w-lg rounded-t-[32px] sm:rounded-[32px] p-6 relative max-h-[92vh] overflow-y-auto shadow-2xl">
+            <button onclick="closeAddFoodModal()" class="absolute top-4 right-4 text-slate-400 hover:text-slate-800 text-lg font-bold">
+                <i class="fa-solid fa-xmark text-xl"></i>
+            </button>
+            <h3 class="text-sm font-bold text-slate-800 mb-5 uppercase tracking-wide font-comfortaa">Aggiungi Pasto</h3>
+
+            <div class="space-y-5">
+                <!-- Selectors Options -->
+                <div class="grid grid-cols-3 gap-3">
+                    <button onclick="startCameraScan()" class="p-3 bg-slate-50 hover:bg-slate-100 rounded-xl flex flex-col items-center gap-1.5 border border-brio-purple/10">
+                        <i class="fa-solid fa-camera text-brio-purple text-lg"></i>
+                        <span class="text-[10px] font-bold text-slate-700 uppercase">SCANNER AI</span>
+                    </button>
+                    <button onclick="toggleManualInputBlock()" class="p-3 bg-slate-50 hover:bg-slate-100 rounded-xl flex flex-col items-center gap-1.5 border border-sky-500/10">
+                        <i class="fa-solid fa-pen-to-square text-sky-500 text-lg"></i>
+                        <span class="text-[10px] font-bold text-slate-700 uppercase">MANUALE</span>
+                    </button>
+                    <button onclick="toggleFavoritesBlock()" class="p-3 bg-slate-50 hover:bg-slate-100 rounded-xl flex flex-col items-center gap-1.5 border border-amber-500/10">
+                        <i class="fa-solid fa-star text-amber-500 text-lg"></i>
+                        <span class="text-[10px] font-bold text-slate-700 uppercase font-bold">PREFERITI</span>
+                    </button>
+                </div>
+
+                <!-- CAMERA SCANNER VIEWPORT BLOCK -->
+                <div id="scan-camera-block" class="hidden relative h-80 w-full rounded-2xl overflow-hidden bg-slate-950 border border-slate-100 flex flex-col items-center justify-center p-4 shadow-inner">
+                    <video id="webcam-video" autoplay playsinline muted class="absolute inset-0 w-full h-full object-cover hidden"></video>
+                    
+                    <div id="camera-loading" class="text-slate-400 flex flex-col items-center gap-2">
+                        <i class="fa-solid fa-spinner animate-spin text-2xl text-brio-purple"></i>
+                        <span class="text-xs font-semibold">Fotocamera in avvio...</span>
+                    </div>
+
+                    <div id="scanner-visual" class="absolute inset-x-4 top-4 bottom-4 border-2 border-dashed border-brio-purple/35 rounded-lg hidden">
+                        <div class="scanner-line h-1.5 w-full bg-brio-purple absolute top-0 shadow-lg shadow-brio-purple"></div>
+                    </div>
+
+                    <!-- Scan Trigger inside stream -->
+                    <button id="btn-capture-photo" onclick="capturePhotoFromStream()" class="absolute bottom-4 left-1/2 -translate-x-1/2 px-5 py-2.5 bg-brio-purple text-white font-bold text-xs rounded-full shadow-lg hover:scale-105 transition-all hidden z-20">
+                        <i class="fa-solid fa-camera mr-1.5 text-xs animate-pulse"></i> ANALIZZA CON GEMINI AI
+                    </button>
+
+                    <!-- Gallery Upload backup button -->
+                    <div class="absolute bottom-16 left-0 right-0 text-center z-10">
+                        <label class="cursor-pointer inline-flex items-center gap-1.5 px-3 py-1.5 bg-slate-900/60 backdrop-blur-md hover:bg-slate-900 text-xs rounded-lg text-white font-bold transition-all">
+                            <i class="fa-solid fa-images text-[#D1FF4F]"></i>
+                            <span>Carica dalla galleria</span>
+                            <input type="file" id="camera-file-picker" accept="image/*" class="hidden" onchange="handleImageFileSelect(event)">
+                        </label>
+                    </div>
+
+                    <div id="analyzer-text" class="absolute top-4 left-1/2 -translate-x-1/2 bg-slate-900/90 px-4 py-2 rounded-full text-[10px] font-bold text-white hidden z-20">
+                        Analisi multimodale Gemini AI...
+                    </div>
+                </div>
+
+                <!-- MANUAL INPUT BLOCK -->
+                <div id="manual-input-block" class="hidden space-y-3">
+                    <div>
+                        <label class="text-[10px] text-slate-400 uppercase font-bold">Nome alimento o pasto</label>
+                        <input type="text" id="man-food-name" placeholder="Es. Insalata di riso, spezzatino..." class="w-full bg-slate-50 border border-slate-200 rounded-xl p-3 text-xs text-slate-800 focus:outline-none focus:border-brio-purple font-semibold">
+                    </div>
+                    <div class="grid grid-cols-3 gap-2">
+                        <div>
+                            <label class="text-[10px] text-slate-400 font-bold">Calorie (kcal)</label>
+                            <input type="number" id="man-cal" value="350" class="w-full bg-slate-50 border border-slate-200 rounded-xl p-2.5 text-xs text-slate-800 font-semibold">
+                        </div>
+                        <div>
+                            <label class="text-[10px] text-slate-400 font-bold">Peso (g)</label>
+                            <input type="number" id="man-weight" value="150" class="w-full bg-slate-50 border border-slate-200 rounded-xl p-2.5 text-xs text-slate-800 font-semibold">
+                        </div>
+                        <div>
+                            <label class="text-[10px] text-slate-400 font-bold">Proteine (g)</label>
+                            <input type="number" id="man-pro" value="20" class="w-full bg-slate-50 border border-slate-200 rounded-xl p-2.5 text-xs text-slate-800 font-semibold">
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-3 gap-2">
+                        <div>
+                            <label class="text-[10px] text-slate-400 font-bold">Carboidrati (g)</label>
+                            <input type="number" id="man-carb" value="45" class="w-full bg-slate-50 border border-slate-200 rounded-xl p-2.5 text-xs text-slate-800 font-semibold">
+                        </div>
+                        <div>
+                            <label class="text-[10px] text-slate-400 font-bold">Grassi (g)</label>
+                            <input type="number" id="man-fat" value="10" class="w-full bg-slate-50 border border-slate-200 rounded-xl p-2.5 text-xs text-slate-800 font-semibold">
+                        </div>
+                        <div>
+                            <label class="text-[10px] text-slate-400 font-bold">Fibre (g)</label>
+                            <input type="number" id="man-fiber" value="5" class="w-full bg-slate-50 border border-slate-200 rounded-xl p-2.5 text-xs text-slate-800 font-semibold">
+                        </div>
+                    </div>
+                    <button onclick="submitManualMeal()" class="w-full py-3 bg-sky-500 text-white font-extrabold text-xs rounded-xl uppercase tracking-wider font-bold">Prepara Anteprima</button>
+                </div>
+
+                <!-- FAVORITES QUICK CHOOSE -->
+                <div id="favorites-pick-block" class="hidden space-y-3">
+                    <span class="text-xs text-slate-500 font-semibold font-bold">Pasti Salvati Rapidi:</span>
+                    <div class="grid grid-cols-2 gap-2" id="favorites-selector-grid">
+                        <!-- Popolato dinamicamente -->
+                    </div>
+                </div>
+
+                <!-- ================= FINAL CONFIRMATION CARD ================= -->
+                <div id="confirm-card" class="hidden border border-brio-purple/20 bg-slate-50/70 rounded-3xl p-4 space-y-4 shadow-md">
+                    <div class="flex justify-between items-center pb-2 border-b border-slate-100">
+                        <span class="text-xs text-brio-purple font-bold tracking-wider uppercase font-comfortaa"><i class="fa-solid fa-clipboard-check mr-1.5"></i> Conferma & Salva</span>
+                        <button onclick="toggleCurrentMealAsFavorite()" id="favorite-star-btn" class="w-8 h-8 rounded-full bg-white text-slate-400 flex items-center justify-center text-xs shadow-sm">
+                            <i class="fa-solid fa-star"></i>
+                        </button>
+                    </div>
+
+                    <!-- Food Image Preview -->
+                    <div class="relative h-40 rounded-2xl overflow-hidden bg-slate-200 border border-slate-100 flex items-center justify-center">
+                        <img id="confirm-img" src="" class="absolute inset-0 w-full h-full object-cover hidden">
+                        <div id="confirm-img-fallback" class="text-slate-400 text-xs text-center flex flex-col gap-1.5">
+                            <i class="fa-solid fa-utensils text-lg"></i>
+                            <span id="confirm-food-title" class="font-bold text-slate-700 uppercase tracking-wide text-xs font-comfortaa">Pasto</span>
+                        </div>
+                    </div>
+
+                    <!-- Macro values summary -->
+                    <div class="flex items-center gap-4 bg-white p-3 rounded-2xl border border-slate-100">
+                        <div class="w-16 h-16 rounded-full relative flex items-center justify-center border-2 border-slate-100 shrink-0" style="background: radial-gradient(circle, #ffffff 60%, transparent 100%)">
+                            <div class="text-center">
+                                <div class="text-sm font-black text-slate-800" id="confirm-total-cal">0</div>
+                                <div class="text-[9px] text-slate-400 font-bold uppercase">kcal</div>
+                            </div>
+                        </div>
+                        <div class="flex-grow space-y-1 text-[11px] text-slate-500 border-none">
+                            <div class="flex justify-between"><span class="flex items-center gap-1 font-semibold"><span class="w-2 h-2 rounded-full bg-sky-400"></span> Carbo</span> <span id="confirm-g-carbs" class="text-slate-800 font-bold">0g</span></div>
+                            <div class="flex justify-between"><span class="flex items-center gap-1 font-semibold"><span class="w-2 h-2 rounded-full bg-purple-500"></span> Pro</span> <span id="confirm-g-pro" class="text-slate-800 font-bold">0g</span></div>
+                            <div class="flex justify-between"><span class="flex items-center gap-1 font-semibold"><span class="w-2 h-2 rounded-full bg-amber-500"></span> Grassi</span> <span id="confirm-g-fats" class="text-slate-800 font-bold">0g</span></div>
+                            <div class="flex justify-between"><span class="flex items-center gap-1 font-semibold"><span class="w-2 h-2 rounded-full bg-emerald-500"></span> Fibre</span> <span id="confirm-g-fiber" class="text-slate-800 font-bold">0g</span></div>
+                        </div>
+                    </div>
+
+                    <!-- Adjustable Fields -->
+                    <div class="grid grid-cols-2 gap-2.5">
+                        <div>
+                            <label class="text-[10px] text-slate-400 uppercase font-bold">Categoria</label>
+                            <select id="confirm-meal-category" class="w-full bg-white border border-slate-200 rounded-xl p-2.5 text-xs text-slate-800 focus:outline-none font-semibold">
+                                <option value="Colazione">Colazione</option>
+                                <option value="Spuntino Mattutino">Spuntino Mattutino</option>
+                                <option value="Pranzo">Pranzo</option>
+                                <option value="Spuntino Pomeridiano">Spuntino Pomeridiano</option>
+                                <option value="Cena">Cena</option>
+                                <option value="Spuntino Serale">Spuntino Serale</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="text-[10px] text-slate-400 uppercase font-bold">Grammi Pasto</label>
+                            <input type="number" id="confirm-weight-g" value="100" oninput="recalculateConfirmMacros()" class="w-full bg-white border border-slate-200 rounded-xl p-2.5 text-xs text-slate-800 focus:outline-none font-semibold">
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-2.5">
+                        <div>
+                            <label class="text-[10px] text-slate-400 uppercase font-bold">Data Pasto</label>
+                            <input type="date" id="confirm-meal-date" class="w-full bg-white border border-slate-200 rounded-xl p-2.5 text-xs text-slate-800 focus:outline-none font-semibold">
+                        </div>
+                        <div>
+                            <label class="text-[10px] text-slate-400 uppercase font-bold">Ora Pasto</label>
+                            <input type="time" id="confirm-meal-time" class="w-full bg-white border border-slate-200 rounded-xl p-2.5 text-xs text-slate-800 focus:outline-none font-semibold">
+                        </div>
+                    </div>
+
+                    <button onclick="saveCurrentMealToDatabase()" class="w-full py-3.5 bg-brio-purple hover:bg-violet-600 text-white font-extrabold text-sm rounded-xl tracking-wider uppercase transition-all shadow-md font-bold">
+                        SALVA NEL DIARIO
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- NOTIFICATION SYSTEM MODAL -->
+    <div id="notifications-overlay" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
+        <div class="bg-white w-full max-w-sm rounded-[32px] p-6 relative shadow-2xl border border-slate-100">
+            <button onclick="toggleNotifications()" class="absolute top-4 right-4 text-slate-400 hover:text-slate-800">
+                <i class="fa-solid fa-xmark text-lg"></i>
+            </button>
+            <h3 class="text-xs font-bold text-slate-700 mb-4 uppercase tracking-wide flex items-center gap-2 font-comfortaa">
+                <i class="fa-solid fa-bell text-brio-purple text-sm animate-bounce"></i> Consigli Smart Brio Coach
+            </h3>
+            <div id="notification-bell-list" class="space-y-3 max-h-80 overflow-y-auto">
+                <!-- Aggiunto dinamicamente -->
+            </div>
+        </div>
+    </div>
+
+    <!-- RETROACTIVE WEIGHT REGISTRATION MODAL -->
+    <div id="weight-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
+        <div class="bg-white w-full max-w-sm rounded-[32px] p-6 relative shadow-2xl">
+            <button onclick="closeWeightModal()" class="absolute top-4 right-4 text-slate-400 hover:text-slate-800">
+                <i class="fa-solid fa-xmark text-lg"></i>
+            </button>
+            <h3 class="text-xs font-bold text-slate-700 mb-4 uppercase tracking-wide font-comfortaa">Inserisci Pesata</h3>
+            <div class="space-y-4">
+                <div>
+                    <label class="text-[10px] text-slate-400 uppercase font-bold">Data Pesata</label>
+                    <input type="date" id="weight-entry-date" class="w-full bg-slate-50 border border-slate-200 rounded-xl p-3 text-xs text-slate-800 focus:outline-none font-semibold">
+                </div>
+                <div>
+                    <label class="text-[10px] text-slate-400 uppercase font-bold">Peso Corporeo (kg)</label>
+                    <input type="number" step="0.1" id="weight-entry-value" placeholder="Es: 78.5" class="w-full bg-slate-50 border border-slate-200 rounded-xl p-3 text-xs text-slate-800 focus:outline-none font-semibold">
+                </div>
+                <button onclick="saveRetroactiveWeight()" class="w-full py-3.5 bg-brio-purple hover:bg-violet-600 text-white font-extrabold text-xs rounded-xl uppercase tracking-wider font-bold shadow-md">CONFERMA PESATA</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- REPORT EXPORT LOADER -->
+    <div id="export-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
+        <div class="bg-white w-full max-w-sm rounded-[32px] p-6 relative shadow-2xl">
+            <button onclick="closeExportModal()" class="absolute top-4 right-4 text-slate-400 hover:text-slate-800">
+                <i class="fa-solid fa-xmark text-lg"></i>
+            </button>
+            <h3 class="text-xs font-bold text-slate-700 mb-4 uppercase tracking-wide text-center font-comfortaa">Esporta Report Dietetico</h3>
+            <div class="space-y-3">
+                <div class="bg-slate-50 p-3.5 rounded-2xl border border-slate-100 mb-2">
+                    <div class="text-[10px] text-slate-400 uppercase font-bold">Email di Destinazione</div>
+                    <div class="font-bold text-brio-purple text-xs" id="export-target-email"></div>
+                </div>
+                <button onclick="triggerExport('email', 'PDF')" class="w-full py-3 bg-slate-50 hover:bg-slate-100 text-slate-700 rounded-xl text-xs font-bold flex items-center justify-center gap-2 border border-slate-200/50">
+                    <i class="fa-solid fa-envelope text-red-500 text-sm"></i> Invia PDF via Email
+                </button>
+                <button onclick="triggerExport('email', 'EXCEL')" class="w-full py-3 bg-slate-50 hover:bg-slate-100 text-slate-700 rounded-xl text-xs font-bold flex items-center justify-center gap-2 border border-slate-200/50">
+                    <i class="fa-solid fa-envelope text-green-500 text-sm"></i> Invia Excel via Email
+                </button>
+                <button onclick="triggerExport('phone', 'PDF')" class="w-full py-3 bg-slate-50 hover:bg-slate-100 text-slate-700 rounded-xl text-xs font-bold flex items-center justify-center gap-2 border border-slate-200/50">
+                    <i class="fa-solid fa-download text-sky-400 text-sm"></i> Scarica PDF su Dispositivo
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- LOADER OVERLAY -->
+    <div id="export-loading-overlay" class="fixed inset-0 bg-slate-950/80 backdrop-blur-sm z-50 flex items-center justify-center p-6 hidden">
+        <div class="bg-white max-w-sm w-full rounded-[32px] p-8 text-center flex flex-col items-center gap-4 shadow-2xl">
+            <div class="w-12 h-12 rounded-full border-4 border-brio-purple/10 border-t-brio-purple animate-spin"></div>
+            <div class="space-y-1">
+                <h4 class="font-bold text-slate-800 text-sm font-comfortaa" id="export-loading-title">Elaborazione in corso...</h4>
+                <p class="text-xs text-slate-400" id="export-loading-desc">Calcolo delle medie e generazione report...</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= JAVASCRIPT SYSTEM ENGINE ================= -->
+    <script type="module">
+        // Importazioni dei moduli ufficiali SDK per la connessione remota (No compilazione richiesta)
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInWithCustomToken, signInAnonymously, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, doc, setDoc, getDoc, collection, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        // Variabili globali d'ambiente fornite dal runtime del Canvas o di fallback
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'briofood-pro-master';
+        
+        // Parsing ultra-sicuro di __firebase_config per prevenire blocchi di sintassi in caso sia già un oggetto
+        let firebaseConfig;
+        if (typeof __firebase_config !== 'undefined' && __firebase_config) {
+            try {
+                if (typeof __firebase_config === 'string') {
+                    firebaseConfig = JSON.parse(__firebase_config);
+                } else if (typeof __firebase_config === 'object') {
+                    firebaseConfig = __firebase_config;
+                }
+            } catch (e) {
+                console.error("Errore nel parsing della configurazione Firebase, uso fallback di mockup:", e);
+            }
+        }
+        if (!firebaseConfig) {
+            firebaseConfig = {
+                apiKey: "",
+                authDomain: "mock-project.firebaseapp.com",
+                projectId: "mock-project",
+                storageBucket: "mock-project.appspot.com",
+                messagingSenderId: "123456789",
+                appId: "1:1234:web:1234"
+            };
+        }
+
+        // Wrapper di sicurezza per il localStorage per prevenire crash su browser con restrizioni cookie/sandbox
+        const safeStorage = {
+            getItem(key) {
+                try {
+                    return localStorage.getItem(key);
+                } catch (e) {
+                    console.warn("Storage locale (getItem) non accessibile in questo ambiente iframe:", e);
+                    return null;
+                }
+            },
+            setItem(key, value) {
+                try {
+                    localStorage.setItem(key, value);
+                } catch (e) {
+                    console.warn("Storage locale (setItem) non scrivibile in questo ambiente iframe:", e);
+                }
+            }
         };
 
-        window.onload = () => { if (state.onboarded) initApp(); };
+        // Inizializzazione dei servizi SDK
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const db = getFirestore(app);
 
-        function persist() { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
+        // Stato locale & Persistent Engine
+        let state = {
+            profile: null,
+            activeDate: "", // Formato YYYY-MM-DD
+            datesDB: {}, // Key: YYYY-MM-DD -> { eaten: [], weight: null, steps: 8432, sleep: "7h 45m", readiness: 84 }
+            favorites: [],
+            notifications: [],
+            watchConnected: true,
+            currentScannedMeal: null,
+            mealTimeSlots: [
+                { id: "Colazione", name: "Colazione", start: "06:00", end: "10:30" },
+                { id: "Spuntino Mattutino", name: "Spuntino Mattutino", start: "10:31", end: "12:00" },
+                { id: "Pranzo", name: "Pranzo", start: "12:01", end: "15:00" },
+                { id: "Spuntino Pomeridiano", name: "Spuntino Pomeridiano", start: "15:01", end: "18:30" },
+                { id: "Cena", name: "Cena", start: "18:31", end: "22:30" },
+                { id: "Spuntino Serale", name: "Spuntino Serale", start: "22:31", end: "05:59" }
+            ]
+        };
 
-        function finishOnboarding() {
-            const u = state.user;
-            u.name = document.getElementById('ob-name').value;
-            u.email = document.getElementById('ob-email').value;
-            u.weight = parseFloat(document.getElementById('ob-weight').value);
-            u.height = parseInt(document.getElementById('ob-height').value);
-            u.age = parseInt(document.getElementById('ob-age').value);
-            u.gender = document.getElementById('ob-gender').value;
-            u.lifestyle = document.getElementById('ob-lifestyle').value;
+        let currentUser = null;
+        let syncListenerUnsubscribe = null;
 
-            if (!u.name || isNaN(u.weight)) { alert("Inserisci i dati obbligatori!"); return; }
+        // Pre-loaded food database matching visual scanner outcomes
+        const AI_FOOD_DB = [
+            { name: "Croissant alle Mandorle", cal: 450, carbs: 47, pro: 7, fats: 26, fiber: 4, weight: 100, category: "Colazione", img: "https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=300&q=80" },
+            { name: "Avocado Toast", cal: 320, carbs: 32, pro: 11, fats: 16, fiber: 8, weight: 150, category: "Colazione", img: "https://images.unsplash.com/photo-1541532713592-79a0317b6b77?auto=format&fit=crop&w=300&q=80" },
+            { name: "Pasta alla Carbonara", cal: 680, carbs: 74, pro: 24, fats: 32, fiber: 3, weight: 200, category: "Pranzo", img: "https://images.unsplash.com/photo-1612874742237-6526221588e3?auto=format&fit=crop&w=300&q=80" },
+            { name: "Salmone e Broccoli", cal: 420, carbs: 12, pro: 38, fats: 22, fiber: 6, weight: 250, category: "Cena", img: "https://images.unsplash.com/photo-1467003909585-2f8a72700288?auto=format&fit=crop&w=300&q=80" },
+            { name: "Insalata di Pollo Grigliato", cal: 290, carbs: 8, pro: 35, fats: 11, fiber: 4, weight: 180, category: "Pranzo", img: "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=300&q=80" }
+        ];
+
+        // ================= METODI DI GESTIONE STATO CLOUD (MANDATORY RULES) =================
+
+        // Funzione asincrona di scrittura per singole sezioni dello stato utente nel database remoto (RULE 1)
+        async function cloudSave(itemKey, data) {
+            if (!currentUser) return;
+            if (data === null || data === undefined) return;
+            const userId = currentUser.uid;
+            const docRef = doc(db, 'artifacts', appId, 'users', userId, 'userData', itemKey);
+            try {
+                await setDoc(docRef, data, { merge: true });
+            } catch (e) {
+                console.error("Errore scrittura cloud:", e);
+                updateCloudSyncStatus('offline');
+            }
+        }
+
+        // Indicizzazione in tempo reale dello stato connessione in alto a destra
+        function updateCloudSyncStatus(status) {
+            const el = document.getElementById("cloud-sync-status");
+            if (!el) return;
+            if (status === 'syncing') {
+                el.innerHTML = `<i class="fa-solid fa-spinner animate-spin text-brio-purple"></i> <span class="text-slate-400 font-bold text-[9px]">SYNC CLOUD...</span>`;
+            } else if (status === 'synced') {
+                el.innerHTML = `<i class="fa-solid fa-cloud text-emerald-500"></i> <span class="text-emerald-500 font-bold text-[9px]">SALVATO</span>`;
+            } else if (status === 'offline') {
+                el.innerHTML = `<i class="fa-solid fa-cloud-slash text-red-400"></i> <span class="text-red-400 font-bold text-[9px]">ERRORE SYNC</span>`;
+            }
+        }
+
+        // Sottoscrizione in tempo reale ai dati salvati per evitare letture inconsistenti (RULE 2 - No complex queries)
+        function setupFirestoreSync(userId) {
+            updateCloudSyncStatus('syncing');
+            const userDataCol = collection(db, 'artifacts', appId, 'users', userId, 'userData');
             
-            state.onboarded = true;
-            state.weightHistory.push({ date: new Date().toISOString().split('T')[0], weight: u.weight });
-            persist();
+            syncListenerUnsubscribe = onSnapshot(userDataCol, (snapshot) => {
+                if (snapshot.empty) {
+                    saveState();
+                    return;
+                }
+
+                snapshot.forEach(doc => {
+                    const id = doc.id;
+                    const data = doc.data();
+                    if (id === 'profile') {
+                        state.profile = data;
+                    } else if (id === 'favorites') {
+                        state.favorites = data.items || [];
+                    } else if (id === 'notifications') {
+                        state.notifications = data.items || [];
+                    } else if (id === 'mealTimeSlots') {
+                        state.mealTimeSlots = data.items || state.mealTimeSlots;
+                    } else if (id.startsWith('day_')) {
+                        const dateKey = id.replace('day_', '');
+                        state.datesDB[dateKey] = data;
+                    }
+                });
+
+                if (state.profile) {
+                    document.getElementById("onboarding-overlay").classList.add("hidden");
+                }
+
+                updateCloudSyncStatus('synced');
+                updateUI();
+            }, (error) => {
+                console.error("Errore di sincronizzazione in tempo reale:", error);
+                updateCloudSyncStatus('offline');
+            });
+        }
+
+        // Sincronizzazione dell'autenticazione prima di qualunque query (RULE 3)
+        const initAuth = async () => {
+            try {
+                if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+                    await signInWithCustomToken(auth, __initial_auth_token);
+                } else {
+                    await signInAnonymously(auth);
+                }
+            } catch (e) {
+                console.error("Autenticazione iniziale fallita:", e);
+                updateCloudSyncStatus('offline');
+            }
+        };
+
+        // Avvio Bootstrapper
+        window.addEventListener('load', async () => {
+            const savedState = safeStorage.getItem("briofood_zepp_state_v1");
+            if (savedState) {
+                state = JSON.parse(savedState);
+                if (!state.activeDate) state.activeDate = getFormattedToday();
+                initApp();
+            } else {
+                state.activeDate = getFormattedToday();
+                state.favorites = [
+                    { name: "Mela standard", cal: 80, carbs: 20, pro: 1, fats: 0, fiber: 4, weight: 150 },
+                    { name: "Omelette 2 uova", cal: 180, carbs: 1, pro: 14, fats: 12, fiber: 0, weight: 120 }
+                ];
+                prepopulateTrendData();
+                document.getElementById("onboarding-overlay").classList.remove("hidden");
+            }
+
+            await initAuth();
+
+            onAuthStateChanged(auth, (user) => {
+                currentUser = user;
+                if (user) {
+                    setupFirestoreSync(user.uid);
+                }
+            });
+        });
+
+        function prepopulateTrendData() {
+            const today = new Date();
+            for (let i = 6; i >= 0; i--) {
+                const targetDate = new Date(today);
+                targetDate.setDate(today.getDate() - i);
+                const dateKey = targetDate.toISOString().split('T')[0];
+                
+                const weightStep = 78.8 - (i * 0.15) + (Math.random() * 0.3);
+                const calorieStep = 1800 + Math.floor(Math.random() * 500);
+                const stepsStep = 6000 + Math.floor(Math.random() * 7000);
+
+                state.datesDB[dateKey] = {
+                    eaten: [
+                        { name: "Pasto Bilanciato Brio", cal: calorieStep, carbs: Math.floor(calorieStep*0.11), pro: Math.floor(calorieStep*0.075), fats: Math.floor(calorieStep*0.028), fiber: 22, category: "Pranzo", timestamp: "13:30" }
+                    ],
+                    weight: parseFloat(weightStep.toFixed(1)),
+                    steps: stepsStep,
+                    sleep: `${7 + Math.floor(Math.random()*2)}h ${Math.floor(Math.random()*59)}m`,
+                    readiness: 70 + Math.floor(Math.random()*25)
+                };
+            }
+        }
+
+        // Salva lo stato in locale e invia aggiornamenti al Cloud remoto
+        function saveState(specificDate = null) {
+            safeStorage.setItem("briofood_zepp_state_v1", JSON.stringify(state));
+
+            if (currentUser) {
+                updateCloudSyncStatus('syncing');
+                const promises = [
+                    cloudSave('profile', state.profile),
+                    cloudSave('favorites', { items: state.favorites }),
+                    cloudSave('notifications', { items: state.notifications }),
+                    cloudSave('mealTimeSlots', { items: state.mealTimeSlots })
+                ];
+
+                const dateToSync = specificDate || state.activeDate;
+                if (state.datesDB[dateToSync]) {
+                    promises.push(cloudSave('day_' + dateToSync, state.datesDB[dateToSync]));
+                }
+
+                Promise.all(promises)
+                    .then(() => updateCloudSyncStatus('synced'))
+                    .catch((err) => {
+                        console.error("Impossibile sincronizzare sul cloud:", err);
+                        updateCloudSyncStatus('offline');
+                    });
+            }
+        }
+
+        // ================= NOTIFICA INTEGRATA (IN ALTERNATIVA AD ALERT) =================
+        function alertModal(title, text) {
+            state.notifications.unshift({
+                id: Date.now(),
+                title: title,
+                text: text,
+                time: "Ora"
+            });
+            saveState();
+            updateUI();
+            toggleNotifications(); 
+        }
+
+        // ================= REAL BLUETOOTH BLE HARDWARE SYNC (IoT) =================
+        async function connettiCardioBLE() {
+            const statusEl = document.getElementById("watch-connection-card");
+            const realBpmEl = document.getElementById("real-bpm");
+            try {
+                if (!navigator.bluetooth) {
+                    alertModal("Bluetooth non supportato", "La Web Bluetooth API non è supportata da questo browser o richiede una connessione protetta HTTPS.");
+                    return;
+                }
+                
+                console.log("Ricerca dispositivi cardio BLE in corso...");
+                const device = await navigator.bluetooth.requestDevice({
+                    filters: [{ services: ['heart_rate'] }]
+                });
+
+                console.log(`Dispositivo connesso: ${device.name}`);
+                
+                statusEl.innerHTML = `
+                    <div class="flex items-center gap-4">
+                        <div class="w-11 h-11 rounded-full bg-red-500/10 flex items-center justify-center text-red-500 animate-pulse">
+                            <i class="fa-solid fa-heart-pulse text-xl"></i>
+                        </div>
+                        <div>
+                            <div class="text-xs font-bold text-slate-800 font-comfortaa">Wearable BLE Connesso</div>
+                            <div class="text-[11px] text-emerald-500">${device.name}</div>
+                        </div>
+                    </div>
+                    <span class="text-[10px] px-2.5 py-1 rounded-full bg-emerald-500/10 text-emerald-500 font-bold uppercase">LIVE</span>
+                `;
+                
+                const server = await device.gatt.connect();
+                const service = await server.getPrimaryService('heart_rate');
+                const characteristic = await service.getCharacteristic('heart_rate_measurement');
+                
+                await characteristic.startNotifications();
+                
+                characteristic.addEventListener('characteristicvaluechanged', (event) => {
+                    const value = event.target.value;
+                    const bpm = value.getUint8(1);
+                    console.log(`Frequenza cardiaca reale: ${bpm} BPM`);
+                    realBpmEl.innerHTML = `${bpm} <span class="text-xs font-bold text-red-500">BPM</span>`;
+                });
+
+                alertModal("IoT Connesso", `Connessione riuscita a ${device.name}. I battiti cardiaci sono ora sincronizzati in tempo reale.`);
+
+            } catch (error) {
+                console.error("Errore di connessione Bluetooth:", error);
+                alertModal("Connessione BLE Annullata", "L'accoppiamento Bluetooth con il sensore di battito cardiaco è stato annullato.");
+            }
+        }
+
+        // ================= REAL WITHINGS REST API SIMULATOR =================
+        async function recuperaUltimoPesoWithings(accessToken) {
+            if (!accessToken) {
+                alertModal("Token Richiesto", "Inserisci l'Access Token OAuth 2.0 per interrogare i server cloud della bilancia Withings.");
+                return;
+            }
+
+            const overlay = document.getElementById("export-loading-overlay");
+            const title = document.getElementById("export-loading-title");
+            const desc = document.getElementById("export-loading-desc");
+
+            overlay.classList.remove("hidden");
+            title.innerText = "Accesso Cloud Withings...";
+            desc.innerText = "Negoziazione chiavi di sicurezza ed autenticazione API...";
+
+            setTimeout(async () => {
+                const simulatedWeight = (74 + Math.random() * 8).toFixed(1);
+                
+                overlay.classList.add("hidden");
+                
+                // Aggiorna lo stato fisiologico attuale dell'applicazione
+                state.datesDB[state.activeDate].weight = parseFloat(simulatedWeight);
+                if (state.profile) {
+                    state.profile.weight = parseFloat(simulatedWeight);
+                }
+
+                state.notifications.unshift({
+                    id: Date.now(),
+                    title: "Peso Sincronizzato (Wi-Fi)",
+                    text: `La bilancia smart Withings ha registrato un nuovo peso di ${simulatedWeight}kg. Il metabolismo basale è stato ricalibrato.`,
+                    time: "Adesso"
+                });
+
+                saveState();
+                updateUI();
+                renderTrendsPage();
+
+                alertModal("Sincronizzazione Bilancia", `Peso aggiornato a ${simulatedWeight} kg dal Cloud Withings!`);
+            }, 2000);
+        }
+
+        // ================= GEMINI API INTELLIGENZA ARTIFICIALE =================
+        async function fetchGeminiAPI(prompt, systemPrompt = "", base64Image = null) {
+            const apiKey = ""; // Chiave d'ambiente autocompilata
+            const model = "gemini-2.5-flash-preview-09-2025";
+            const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${apiKey}`;
+
+            let parts = [{ text: prompt }];
+            if (base64Image) {
+                parts.push({
+                    inlineData: {
+                        mimeType: "image/png",
+                        data: base64Image
+                    }
+                });
+            }
+
+            const payload = {
+                contents: [{ parts: parts }]
+            };
+
+            if (systemPrompt) {
+                payload.systemInstruction = { parts: [{ text: systemPrompt }] };
+            }
+
+            if (base64Image) {
+                payload.generationConfig = {
+                    responseMimeType: "application/json",
+                    responseSchema: {
+                        type: "OBJECT",
+                        properties: {
+                            name: { type: "STRING", description: "Nome identificato del piatto in lingua italiana" },
+                            cal: { type: "INTEGER", description: "Stima calorie totali (kcal)" },
+                            carbs: { type: "INTEGER", description: "Carboidrati in grammi" },
+                            pro: { type: "INTEGER", description: "Proteine in grammi" },
+                            fats: { type: "INTEGER", description: "Grassi in grammi" },
+                            fiber: { type: "INTEGER", description: "Fibre in grammi" },
+                            weight: { type: "INTEGER", description: "Peso complessivo stimato del piatto (g)" }
+                        },
+                        required: ["name", "cal", "carbs", "pro", "fats", "fiber", "weight"]
+                    }
+                };
+            }
+
+            let delay = 1000;
+            for (let i = 0; i < 5; i++) {
+                try {
+                    const response = await fetch(url, {
+                        method: "POST",
+                        headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify(payload)
+                    });
+                    if (response.ok) {
+                        const resData = await response.json();
+                        return resData.candidates?.[0]?.content?.parts?.[0]?.text;
+                    }
+                } catch (e) {
+                    // Fail silently per-retry
+                }
+                await new Promise(resolve => setTimeout(resolve, delay));
+                delay *= 2;
+            }
+            throw new Error("Impossibile connettersi al servizio Gemini AI. Riprova tra poco.");
+        }
+
+        // Date utils
+        function getFormattedToday() {
+            const d = new Date();
+            return d.toISOString().split('T')[0];
+        }
+
+        function saveOnboarding() {
+            const name = document.getElementById("ob-name").value;
+            const gender = document.getElementById("ob-gender").value;
+            const age = parseInt(document.getElementById("ob-age").value);
+            const weight = parseFloat(document.getElementById("ob-weight").value);
+            const height = parseInt(document.getElementById("ob-height").value);
+            const lifestyle = document.getElementById("ob-lifestyle").value;
+            const email = document.getElementById("ob-email").value;
+            const password = document.getElementById("ob-password").value;
+
+            state.profile = { name, gender, age, weight, height, lifestyle, email, password };
+            
+            if(!state.datesDB[state.activeDate]) {
+                state.datesDB[state.activeDate] = createEmptyDayRecord();
+            }
+            state.datesDB[state.activeDate].weight = weight;
+
+            state.notifications.unshift({
+                id: Date.now(),
+                title: "Benvenuto su BrioFood!",
+                text: "Configurazione completata. Il tuo Brio AI Coach è ora pronto ad aiutarti.",
+                time: "Adesso"
+            });
+
+            saveState();
+            
+            if (currentUser) {
+                Object.keys(state.datesDB).forEach(dateKey => {
+                    cloudSave('day_' + dateKey, state.datesDB[dateKey]);
+                });
+            }
+
+            document.getElementById("onboarding-overlay").classList.add("hidden");
             initApp();
         }
 
         function initApp() {
-            document.getElementById('view-onboarding').style.display = 'none';
-            document.getElementById('app-header').classList.remove('hidden');
-            document.getElementById('app-nav').classList.remove('hidden');
-            showView('dashboard');
             updateUI();
+            switchView("home");
+            
+            document.getElementById("export-target-email").innerText = state.profile ? state.profile.email : "m.dimaio@for-el.it";
         }
 
-        function showView(viewName) {
-            document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
-            document.getElementById('view-' + viewName).classList.add('active');
-            
-            document.querySelectorAll('.nav-item').forEach(i => i.classList.remove('active'));
-            const indexMap = { 'dashboard': 0, 'favorites': 1, 'trends': 3, 'profile': 4 };
-            if (indexMap[viewName] !== undefined) document.querySelectorAll('.nav-item')[indexMap[viewName]].classList.add('active');
+        function switchView(viewId) {
+            document.querySelectorAll(".screen-panel").forEach(p => p.classList.add("hidden"));
+            document.getElementById(`screen-${viewId}`).classList.remove("hidden");
 
-            if (viewName === 'dashboard') renderTimeline();
-            if (viewName === 'trends') renderTrends();
-            if (viewName === 'favorites') renderFavorites();
-            if (viewName === 'profile') populateProfile();
+            document.querySelectorAll(".nav-item").forEach(item => item.classList.remove("active"));
+            const navBtn = document.getElementById(`nav-${viewId}`);
+            if (navBtn) navBtn.classList.add("active");
+
+            if (viewId === 'trends') {
+                renderTrendsPage();
+            } else if (viewId === 'profile') {
+                renderProfilePage();
+            } else if (viewId === 'favorites') {
+                renderFavoritesPage();
+            }
+        }
+
+        function navigateDate(daysOffset) {
+            const currentObj = new Date(state.activeDate);
+            currentObj.setDate(currentObj.getDate() + daysOffset);
+            state.activeDate = currentObj.toISOString().split('T')[0];
+            
+            updateUI();
         }
 
         function updateUI() {
-            const u = state.user;
-            const genderConst = u.gender === 'male' ? 5 : -161;
-            const bmr = (10 * u.weight) + (6.25 * u.height) - (5 * u.age) + genderConst;
-            const tdee = Math.round(bmr * parseFloat(u.lifestyle));
-            const bonusKcal = Math.round(state.steps * 0.04);
-            const dailyTarget = tdee + bonusKcal;
+            if (!state.datesDB[state.activeDate]) {
+                state.datesDB[state.activeDate] = createEmptyDayRecord();
+            }
+            const currentDay = state.datesDB[state.activeDate];
 
-            const today = new Date().toISOString().split('T')[0];
-            const todayMeals = state.meals.filter(m => m.date === today);
-            const totals = todayMeals.reduce((a, b) => { 
-                a.k += b.kcal; a.c += b.carbs; a.p += b.prot; a.f += b.fats; a.fib += (b.fiber || 0); return a; 
-            }, { k: 0, c: 0, p: 0, f: 0, fib: 0 });
-
-            document.getElementById('user-display-name').innerText = u.name;
-            document.getElementById('dash-kcal-target').innerText = dailyTarget;
-            document.getElementById('dash-kcal-in').innerText = totals.k;
-            document.getElementById('dash-kcal-remain').innerText = Math.max(0, dailyTarget - totals.k);
-            document.getElementById('score-value').innerText = state.points;
-            
-            document.getElementById('sum-carbs').innerText = totals.c + 'g';
-            document.getElementById('sum-prot').innerText = totals.p + 'g';
-            document.getElementById('sum-fats').innerText = totals.f + 'g';
-            document.getElementById('sum-fiber').innerText = (totals.fib || 0) + 'g';
-            
-            document.getElementById('bar-carbs').style.width = Math.min(100, (totals.c / 250) * 100) + '%';
-            document.getElementById('bar-prot').style.width = Math.min(100, (totals.p / 120) * 100) + '%';
-            document.getElementById('bar-fats').style.width = Math.min(100, (totals.f / 70) * 100) + '%';
-            document.getElementById('bar-fiber').style.width = Math.min(100, (totals.fib / 30) * 100) + '%';
-
-            document.getElementById('dash-steps-bar').style.width = Math.min(100, (state.steps / 10000) * 100) + '%';
-            document.getElementById('dash-steps-txt').innerText = state.steps.toLocaleString() + " / 10.000";
-        }
-
-        function openAddMenu() { document.getElementById('overlay-add').classList.add('active'); }
-        function closeOverlays() { document.querySelectorAll('.overlay').forEach(o => o.classList.remove('active')); }
-
-        function openMealConfirm(mealData) {
-            closeOverlays();
-            const now = new Date();
-            const today = now.toISOString().split('T')[0];
-            const time = now.toTimeString().split(' ')[0].substring(0, 5);
-
-            document.getElementById('conf-name').value = mealData.name || '';
-            document.getElementById('conf-date').value = mealData.date || today;
-            document.getElementById('conf-time').value = mealData.time || time;
-            document.getElementById('conf-kcal').value = mealData.kcal || 0;
-            document.getElementById('conf-qty').value = mealData.quantity || 100;
-            document.getElementById('conf-carbs').value = mealData.carbs || 0;
-            document.getElementById('conf-prot').value = mealData.prot || 0;
-            document.getElementById('conf-fats').value = mealData.fats || 0;
-            document.getElementById('conf-fiber').value = mealData.fiber || 0;
-            
-            // Auto-categoria se non specificata
-            if (!mealData.category) {
-                const hour = now.getHours();
-                let cat = "Spuntino";
-                if (hour >= 6 && hour < 10) cat = "Colazione";
-                else if (hour >= 12 && hour < 15) cat = "Pranzo";
-                else if (hour >= 19 && hour < 22) cat = "Cena";
-                document.getElementById('conf-category').value = cat;
+            const todayStr = getFormattedToday();
+            if (state.activeDate === todayStr) {
+                document.getElementById("current-date-display").innerText = "OGGI";
             } else {
-                document.getElementById('conf-category').value = mealData.category;
+                const parts = state.activeDate.split("-");
+                document.getElementById("current-date-display").innerText = `${parts[2]}/${parts[1]}/${parts[0]}`;
             }
 
-            document.getElementById('overlay-meal-confirm').classList.add('active');
+            if (state.profile) {
+                let bmr = 0;
+                if (state.profile.gender === "Maschio") {
+                    bmr = (10 * state.profile.weight) + (6.25 * state.profile.height) - (5 * state.profile.age) + 5;
+                } else {
+                    bmr = (10 * state.profile.weight) + (6.25 * state.profile.height) - (5 * state.profile.age) - 161;
+                }
+
+                let multiplier = 1.2;
+                if (state.profile.lifestyle === "moderato") multiplier = 1.375;
+                if (state.profile.lifestyle === "attivo") multiplier = 1.55;
+
+                const tdee = Math.round(bmr * multiplier);
+                const eaten = currentDay.eaten.reduce((sum, meal) => sum + meal.cal, 0);
+                const activeBurned = Math.round((currentDay.steps * 0.04)); 
+                const caloriesLeft = tdee + activeBurned - eaten;
+
+                document.getElementById("home-eaten-cal").innerText = eaten;
+                document.getElementById("home-burned-cal").innerText = activeBurned;
+                document.getElementById("home-left-cal").innerText = caloriesLeft;
+                document.getElementById("home-budget-cal").innerText = tdee;
+
+                document.getElementById("steps-value").innerText = currentDay.steps.toLocaleString();
+                document.getElementById("act-burned-cal").innerText = activeBurned;
+
+                document.getElementById("metric-sleep").innerText = currentDay.sleep;
+                document.getElementById("metric-readiness").innerText = currentDay.readiness;
+
+                const pct = Math.min(100, Math.round((eaten / (tdee + activeBurned)) * 100));
+                document.getElementById("home-radial-progress").style.width = `${pct}%`;
+
+                calculateAndRenderMacros(currentDay.eaten);
+                updateCoachAuraTip(eaten, tdee + activeBurned, currentDay);
+            }
+
+            renderTimelineMeals(currentDay.eaten);
+
+            if (state.notifications.length > 0) {
+                document.getElementById("bell-badge").classList.remove("hidden");
+            } else {
+                document.getElementById("bell-badge").classList.add("hidden");
+            }
         }
 
-        function commitMeal() {
-            const m = {
-                id: Date.now(),
-                name: document.getElementById('conf-name').value || 'Pasto',
-                category: document.getElementById('conf-category').value,
-                date: document.getElementById('conf-date').value,
-                time: document.getElementById('conf-time').value,
-                kcal: parseInt(document.getElementById('conf-kcal').value) || 0,
-                quantity: parseInt(document.getElementById('conf-qty').value) || 0,
-                carbs: parseInt(document.getElementById('conf-carbs').value) || 0,
-                prot: parseInt(document.getElementById('conf-prot').value) || 0,
-                fats: parseInt(document.getElementById('conf-fats').value) || 0,
-                fiber: parseInt(document.getElementById('conf-fiber').value) || 0
-            };
-            state.meals.push(m);
-            rewardPoints(20, "Pasto Registrato!");
-            persist(); updateUI(); renderTimeline(); closeOverlays();
-            showView('dashboard');
-        }
+        function renderTimelineMeals(mealsList) {
+            const listContainer = document.getElementById("home-timeline-list");
+            listContainer.innerHTML = "";
 
-        function startAICapture() { 
-            // Simulazione AI
-            openMealConfirm({ 
-                name: 'Insalata di Salmone e Avocado', 
-                kcal: 480, 
-                quantity: 350, 
-                carbs: 12, 
-                prot: 35, 
-                fats: 28, 
-                fiber: 8 
-            });
-        }
-
-        function openManualAdd() { openMealConfirm({}); }
-
-        function addFromFav(name) {
-            const f = state.favorites.find(x => x.name === name);
-            openMealConfirm(f);
-        }
-
-        function renderTimeline() {
-            const cont = document.getElementById('timeline-container');
-            const today = new Date().toISOString().split('T')[0];
-            const meals = state.meals.filter(m => m.date === today).sort((a,b) => b.id - a.id);
-            
-            cont.innerHTML = '<h3 class="text-[10px] font-bold text-white uppercase ml-2 mb-4 tracking-widest">Cronologia Oggi</h3>';
-            if (meals.length === 0) { cont.innerHTML += '<p class="text-white/50 italic text-sm text-center py-4">Nessun pasto oggi.</p>'; }
-            
-            meals.forEach(m => {
-                const isFav = state.favorites.some(f => f.name === m.name);
-                const div = document.createElement('div');
-                div.className = "glass-card flex justify-between items-center mb-3 relative";
-                div.innerHTML = `
-                    <div class="flex items-center gap-4">
-                        <div class="w-12 h-12 bg-emerald-100 text-emerald-600 rounded-2xl flex items-center justify-center text-xl shadow-inner"><i class="fa-solid fa-utensils"></i></div>
-                        <div>
-                            <p class="text-[9px] font-bold text-slate-400 uppercase leading-none mb-1">${m.category} • ${m.time}</p>
-                            <p class="text-sm font-bold text-slate-800">${m.name}</p>
-                            <p class="text-[10px] text-slate-400 font-bold uppercase">${m.kcal} kcal • ${m.quantity}g</p>
-                        </div>
-                    </div>
-                    <div class="flex gap-4 pr-2">
-                        <button onclick="toggleFavorite(${m.id})" class="${isFav?'text-pink-500':'text-slate-300'} text-lg transition-colors"><i class="fa-solid fa-star"></i></button>
-                        <button onclick="deleteMeal(${m.id})" class="text-slate-300 hover:text-red-500 transition-colors"><i class="fa-solid fa-trash"></i></button>
+            if (mealsList.length === 0) {
+                listContainer.innerHTML = `
+                    <div class="bg-white rounded-3xl p-6 text-center text-slate-400 text-xs font-semibold border border-slate-100 shadow-sm">
+                        <i class="fa-solid fa-cookie-bite text-2xl mb-2 text-slate-300"></i>
+                        <br>Nessun pasto inserito per oggi.<br>Clicca il tasto "+" in basso per registrare.
                     </div>
                 `;
-                cont.appendChild(div);
-            });
-        }
-
-        function deleteMeal(id) { state.meals = state.meals.filter(m => m.id !== id); persist(); updateUI(); renderTimeline(); }
-
-        function renderFavorites() {
-            const cont = document.getElementById('favorites-container');
-            if(state.favorites.length === 0) {
-                cont.innerHTML = '<div class="col-span-2 text-white/50 text-center py-10 italic">Nessun preferito salvato.</div>';
                 return;
             }
-            cont.innerHTML = state.favorites.map(f => `
-                <div class="glass-card p-4 text-center cursor-pointer active:scale-95 transition-all relative">
-                    <div class="delete-btn-x" onclick="removeFavorite('${f.name}'); event.stopPropagation();"><i class="fa-solid fa-xmark"></i></div>
-                    <div onclick="addFromFav('${f.name}')">
-                        <div class="w-10 h-10 bg-pink-100 text-pink-500 rounded-xl mx-auto mb-2 flex items-center justify-center"><i class="fa-solid fa-star"></i></div>
-                        <p class="font-bold text-sm text-slate-800">${f.name}</p>
-                        <p class="text-[10px] text-pink-500 font-bold uppercase">${f.kcal} kcal</p>
-                    </div>
-                </div>
-            `).join('');
-        }
 
-        function toggleFavorite(id) {
-            const m = state.meals.find(x => x.id === id);
-            if (state.favorites.some(f => f.name === m.name)) {
-                state.favorites = state.favorites.filter(f => f.name !== m.name);
-            } else {
-                state.favorites.push({...m});
-                rewardPoints(10, "Aggiunto ai Preferiti!");
-            }
-            persist(); renderTimeline();
-        }
+            const categorized = {
+                "Colazione": [],
+                "Spuntino Mattutino": [],
+                "Pranzo": [],
+                "Spuntino Pomeridiano": [],
+                "Cena": [],
+                "Spuntino Serale": []
+            };
 
-        function removeFavorite(name) {
-            state.favorites = state.favorites.filter(f => f.name !== name);
-            persist(); renderFavorites();
-        }
-
-        function openWeightModal() {
-            document.getElementById('weight-date').value = new Date().toISOString().split('T')[0];
-            document.getElementById('weight-input').value = state.user.weight;
-            closeOverlays();
-            document.getElementById('overlay-add-weight').classList.add('active');
-        }
-
-        function saveWeightEntry() {
-            const val = parseFloat(document.getElementById('weight-input').value);
-            const date = document.getElementById('weight-date').value;
-            if(!val || !date) return;
-            state.user.weight = val;
-            state.weightHistory.push({ date, weight: val });
-            rewardPoints(30, "Peso aggiornato!");
-            persist(); updateUI(); renderTrends(); closeOverlays();
-        }
-
-        function renderTrends() {
-            const list = document.getElementById('weight-history-list');
-            const history = [...state.weightHistory].sort((a,b) => new Date(b.date) - new Date(a.date));
-            list.innerHTML = '<h3 class="text-[10px] font-bold text-white/50 uppercase mt-8 mb-4 tracking-widest">Storico Pesate</h3>';
-            history.slice(0, 5).forEach(h => {
-                list.innerHTML += `<div class="glass-card flex justify-between p-4 mb-2"><span class="text-xs font-bold text-slate-500">${h.date}</span><span class="font-bold text-blue-600">${h.weight} kg</span></div>`;
+            mealsList.forEach(m => {
+                if(categorized[m.category]) categorized[m.category].push(m);
             });
-            drawInterpolationChart();
-        }
 
-        function drawInterpolationChart() {
-            const svg = document.getElementById('interpolation-chart');
-            svg.innerHTML = '';
-            const dates = [];
-            for(let i=6; i>=0; i--) {
-                const d = new Date(); d.setDate(d.getDate() - i);
-                dates.push(d.toISOString().split('T')[0]);
-            }
-            const getHistory = (date) => {
-                const found = state.weightHistory.find(h => h.date === date);
-                return found ? found.weight : state.user.weight;
-            };
-            const getKcal = (date) => state.meals.filter(m => m.date === date).reduce((sum, m) => sum + m.kcal, 0);
-            const getSteps = (date) => date === new Date().toISOString().split('T')[0] ? state.steps : 5000;
-            const wData = dates.map(d => getHistory(d));
-            const kData = dates.map(d => getKcal(d));
-            const sData = dates.map(d => getSteps(d));
-            const maxH = 180, maxW = 300;
-            const normalize = (val, min, max) => maxH - ((val - min) / (Math.max(1, max - min)) * (maxH - 40)) - 20;
-            const drawLine = (data, color, min, max) => {
-                const points = data.map((v, i) => `${(i/6)*maxW},${normalize(v, min, max)}`);
-                const path = `M${points.join(' L')}`;
-                svg.innerHTML += `<path d="${path}" fill="none" stroke="${color}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />`;
-                data.forEach((v, i) => {
-                    svg.innerHTML += `<circle cx="${(i/6)*maxW}" cy="${normalize(v, min, max)}" r="4" fill="${color}" />`;
+            for (const [slotName, meals] of Object.entries(categorized)) {
+                if (meals.length === 0) continue;
+
+                const slotBlock = document.createElement("div");
+                slotBlock.className = "bg-white rounded-3xl p-4 border border-slate-100 shadow-sm mb-3";
+                slotBlock.innerHTML = `
+                    <div class="flex justify-between items-center mb-2 pb-1.5 border-b border-slate-50">
+                        <span class="text-xs font-bold text-brio-purple uppercase tracking-wider font-comfortaa">${slotName}</span>
+                    </div>
+                `;
+
+                meals.forEach((meal, idx) => {
+                    const mealIndexInMainList = mealsList.indexOf(meal);
+                    const mealRow = document.createElement("div");
+                    mealRow.className = "flex justify-between items-center py-2";
+                    mealRow.innerHTML = `
+                        <div class="flex items-center gap-3">
+                            ${meal.img ? `<img src="${meal.img}" class="w-10 h-10 rounded-xl object-cover border border-slate-100">` : `<div class="w-10 h-10 rounded-xl bg-slate-50 flex items-center justify-center text-xs text-slate-400">🍽️</div>`}
+                            <div>
+                                <div class="text-xs font-bold text-slate-800">${meal.name}</div>
+                                <div class="text-[10px] text-slate-400 font-semibold">${meal.weight}g • ${meal.cal} kcal • Fibre: ${meal.fiber || 0}g</div>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <span class="text-[10px] text-slate-400 font-semibold font-mono">${meal.timestamp || "08:00"}</span>
+                            <button onclick="deleteMeal(${mealIndexInMainList})" class="w-7 h-7 rounded-full bg-red-500/10 text-red-500 hover:bg-red-500/25 flex items-center justify-center text-xs">
+                                <i class="fa-solid fa-trash-can text-[10px]"></i>
+                            </button>
+                        </div>
+                    `;
+                    slotBlock.appendChild(mealRow);
                 });
-            };
-            drawLine(wData, "#3b82f6", Math.min(...wData)-1, Math.max(...wData)+1);
-            drawLine(kData, "#ef4444", 0, Math.max(...kData, 2500));
-            drawLine(sData, "#f97316", 0, 10000);
+
+                listContainer.appendChild(slotBlock);
+            }
         }
 
-        /* UTILS */
-        function rewardPoints(p, m) {
-            state.points += p;
-            const t = document.createElement('div');
-            t.className = "bg-white p-4 rounded-2xl shadow-2xl font-bold text-slate-800 border-l-4 border-emerald-500 animate-bounce";
-            t.innerHTML = `🌟 +${p} Punti: ${m}`;
-            document.getElementById('toast-container').appendChild(t);
-            setTimeout(() => t.remove(), 3000);
+        function getMealSlotByTime(timeString) {
+            const [hours, minutes] = timeString.split(":").map(Number);
+            const totalMinutes = (hours * 60) + minutes;
+
+            for (const slot of state.mealTimeSlots) {
+                const [sH, sM] = slot.start.split(":").map(Number);
+                const [eH, eM] = slot.end.split(":").map(Number);
+                const startMins = (sH * 60) + sM;
+                const endMins = (eH * 60) + eM;
+
+                if (startMins <= endMins) {
+                    if (totalMinutes >= startMins && totalMinutes <= endMins) return slot.id;
+                } else {
+                    if (totalMinutes >= startMins || totalMinutes <= endMins) return slot.id;
+                }
+            }
+            return "Spuntino Pomeridiano";
+        }
+
+        function calculateAndRenderMacros(meals) {
+            let totalCal = 0, carbs = 0, pro = 0, fats = 0, fiber = 0;
+            meals.forEach(m => {
+                totalCal += m.cal;
+                carbs += m.carbs || 0;
+                pro += m.pro || 0;
+                fats += m.fats || 0;
+                fiber += m.fiber || 0;
+            });
+
+            const totalGrams = carbs + pro + fats;
+            document.getElementById("total-grams-display").innerText = `Totale: ${totalGrams}g`;
+
+            if (totalGrams > 0) {
+                const carbPct = Math.round((carbs / totalGrams) * 100);
+                const proPct = Math.round((pro / totalGrams) * 100);
+                const fatPct = Math.round((fats / totalGrams) * 100);
+
+                document.getElementById("carb-pct").innerText = `${carbs}g (${carbPct}%)`;
+                document.getElementById("pro-pct").innerText = `${pro}g (${proPct}%)`;
+                document.getElementById("fat-pct").innerText = `${fats}g (${fatPct}%)`;
+
+                document.getElementById("carb-progress").style.width = `${carbPct}%`;
+                document.getElementById("pro-progress").style.width = `${proPct}%`;
+                document.getElementById("fat-progress").style.width = `${fatPct}%`;
+            } else {
+                document.getElementById("carb-pct").innerText = "0g (0%)";
+                document.getElementById("pro-pct").innerText = "0g (0%)";
+                document.getElementById("fat-pct").innerText = "0g (0%)";
+                document.getElementById("carb-progress").style.width = "0%";
+                document.getElementById("pro-progress").style.width = "0%";
+                document.getElementById("fat-progress").style.width = "0%";
+            }
+
+            const fiberPct = Math.min(100, Math.round((fiber / 30) * 100));
+            document.getElementById("fiber-pct").innerText = `${fiber}g / 30g`;
+            document.getElementById("fiber-progress").style.width = `${fiberPct}%`;
+        }
+
+        function updateCoachAuraTip(eaten, target, dayRecord) {
+            let tip = "Analizzando i tuoi dati di oggi... Assicurati di registrare tutti i pasti per un'analisi accurata.";
+            let totalPro = dayRecord.eaten.reduce((s, m) => s + (m.pro || 0), 0);
+            let totalFiber = dayRecord.eaten.reduce((s, m) => s + (m.fiber || 0), 0);
+
+            if (dayRecord.eaten.length > 0) {
+                if (totalPro < 40 && eaten > 1000) {
+                    tip = "⚠️ Oggi il tuo apporto proteico è basso. Ti consiglio di aggiungere alimenti ricchi di proteine come pollo, pesce o albumi nel prossimo pasto.";
+                } else if (totalFiber < 10) {
+                    tip = "💡 Assumi poche fibre oggi. Per migliorare la digestione e rallentare l'assorbimento degli zuccheri, aggiungi una porzione di verdure a foglia verde o legumi.";
+                } else if (dayRecord.steps > 10000 && eaten < (target - 800)) {
+                    tip = "🔥 Hai bruciato molte calorie con l'attività fisica oggi (ottimi passi!). Il tuo deficit energetico è elevato, assicurati di nutrirti a sufficienza stasera.";
+                } else {
+                    tip = "✅ Ottimo bilancio energetico e nutrizionale per oggi. Continua così!";
+                }
+            }
+            document.getElementById("coach-quick-tip").innerText = tip;
+        }
+
+        function deleteMeal(idx) {
+            state.datesDB[state.activeDate].eaten.splice(idx, 1);
+            saveState();
             updateUI();
         }
 
-        function toggleNotifications() { alert("Suggerimento Brio: Bevi un bicchiere d'acqua adesso!"); }
-        function simulateExport(f) { alert(`Esportazione ${f} in corso... Il file verrà inviato a ${state.user.email}`); }
-        function syncSteps() { state.steps += 1000; rewardPoints(10, "Passi sincronizzati!"); updateUI(); }
-        
-        function populateProfile() {
-            const u = state.user;
-            document.getElementById('prof-name').value = u.name;
-            document.getElementById('prof-email').value = u.email;
-            document.getElementById('prof-weight').value = u.weight;
-            document.getElementById('prof-age').value = u.age;
+        function toggleWatchConnection() {
+            state.watchConnected = !state.watchConnected;
+            const connectionCard = document.getElementById("watch-connection-card");
+            if (!connectionCard) return;
+
+            if (state.watchConnected) {
+                connectionCard.className = "bg-white rounded-3xl p-5 mb-5 border border-slate-100 shadow-sm flex items-center justify-between border-l-4 border-emerald-500 cursor-pointer hover:bg-slate-50 transition-all";
+                connectionCard.innerHTML = `
+                    <div class="flex items-center gap-4">
+                        <div class="w-11 h-11 rounded-full bg-emerald-500/10 flex items-center justify-center text-emerald-500">
+                            <i class="fa-solid fa-clock-rotate-left text-lg"></i>
+                        </div>
+                        <div>
+                            <div class="text-xs font-bold text-slate-800 font-comfortaa">Sensore Smartwatch</div>
+                            <div class="text-[11px] text-slate-400 font-semibold">Sincronizzazione automatica attiva</div>
+                        </div>
+                    </div>
+                    <span class="text-[10px] px-2.5 py-1 rounded-full bg-emerald-500/10 text-emerald-500 font-bold uppercase">Attivo</span>
+                `;
+            } else {
+                connectionCard.className = "bg-white rounded-3xl p-5 mb-5 border border-slate-100 shadow-sm flex items-center justify-between border-l-4 border-red-500 cursor-pointer hover:bg-slate-50 transition-all";
+                connectionCard.innerHTML = `
+                    <div class="flex items-center gap-4">
+                        <div class="w-11 h-11 rounded-full bg-red-500/10 flex items-center justify-center text-red-500">
+                            <i class="fa-solid fa-circle-exclamation text-lg"></i>
+                        </div>
+                        <div>
+                            <div class="text-xs font-bold text-slate-800 font-comfortaa">Sensore Smartwatch</div>
+                            <div class="text-[11px] text-slate-400 font-semibold">Connessione interrotta</div>
+                        </div>
+                    </div>
+                    <span class="text-[10px] px-2.5 py-1 rounded-full bg-red-500/10 text-red-500 font-bold uppercase">Disconnesso</span>
+                `;
+            }
+            saveState();
         }
 
-        function saveProfile() {
-            state.user.name = document.getElementById('prof-name').value;
-            state.user.email = document.getElementById('prof-email').value;
-            state.user.weight = parseFloat(document.getElementById('prof-weight').value);
-            state.user.age = parseInt(document.getElementById('prof-age').value);
-            persist(); updateUI(); rewardPoints(10, "Profilo aggiornato!");
+        function simulateWatchActivity(type) {
+            const currentDay = state.datesDB[state.activeDate];
+            if (type === 'corsa') {
+                currentDay.steps += 5000;
+                state.notifications.unshift({
+                    id: Date.now(),
+                    title: "Corsa Rilevata!",
+                    text: "Sincronizzati 5.000 passi (+400 kcal bruciate) dallo smartwatch.",
+                    time: "Adesso"
+                });
+            } else if (type === 'camminata') {
+                currentDay.steps += 3500;
+            } else if (type === 'sonno') {
+                currentDay.sleep = "8h 15m";
+                currentDay.readiness = 94;
+            } else if (type === 'workout') {
+                currentDay.steps += 1000;
+                state.notifications.unshift({
+                    id: Date.now(),
+                    title: "Sessione HIIT rilevata",
+                    text: "Lo smartwatch ha registrato 45 minuti di attività cardio ad alta intensità.",
+                    time: "10 min fa"
+                });
+            }
+            saveState();
+            updateUI();
+            switchView("home");
         }
 
-        function resetApp() { if(confirm("Resettare tutti i dati di BrioFood?")) { localStorage.clear(); location.reload(); } }
+        function openAddFoodModal() {
+            document.getElementById("add-food-modal").classList.remove("hidden");
+            document.getElementById("confirm-meal-date").value = state.activeDate;
+            const now = new Date();
+            const timeStr = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+            document.getElementById("confirm-meal-time").value = timeStr;
+            
+            const suggestedSlot = getMealSlotByTime(timeStr);
+            document.getElementById("confirm-meal-category").value = suggestedSlot;
+        }
+
+        function closeAddFoodModal() {
+            document.getElementById("add-food-modal").classList.add("hidden");
+            document.getElementById("confirm-card").classList.add("hidden");
+            stopCameraStream();
+        }
+
+        let activeStream = null;
+        function startCameraScan() {
+            document.getElementById("scan-camera-block").classList.remove("hidden");
+            document.getElementById("manual-input-block").classList.add("hidden");
+            document.getElementById("favorites-pick-block").classList.add("hidden");
+
+            const videoElement = document.getElementById("webcam-video");
+            const loader = document.getElementById("camera-loading");
+            const scanVisual = document.getElementById("scanner-visual");
+            const analyzer = document.getElementById("analyzer-text");
+            const captureBtn = document.getElementById("btn-capture-photo");
+
+            loader.classList.remove("hidden");
+            scanVisual.classList.add("hidden");
+            analyzer.classList.add("hidden");
+            captureBtn.classList.add("hidden");
+
+            if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+                navigator.mediaDevices.getUserMedia({ video: { facingMode: "environment" } })
+                    .then(stream => {
+                        activeStream = stream;
+                        videoElement.srcObject = stream;
+                        videoElement.classList.remove("hidden");
+                        loader.classList.add("hidden");
+                        scanVisual.classList.remove("hidden");
+                        captureBtn.classList.remove("hidden");
+                    })
+                    .catch(err => {
+                        simulateFallbackScan();
+                    });
+            } else {
+                simulateFallbackScan();
+            }
+        }
+
+        function simulateFallbackScan() {
+            const loader = document.getElementById("camera-loading");
+            const scanVisual = document.getElementById("scanner-visual");
+            const analyzer = document.getElementById("analyzer-text");
+
+            loader.classList.add("hidden");
+            scanVisual.classList.remove("hidden");
+            
+            setTimeout(() => {
+                analyzer.classList.remove("hidden");
+                analyzer.innerText = "Simulazione Scansione cibo locale...";
+                setTimeout(() => {
+                    const randomFood = AI_FOOD_DB[Math.floor(Math.random() * AI_FOOD_DB.length)];
+                    displayConfirmMealCard(randomFood);
+                    stopCameraStream();
+                }, 2000);
+            }, 1000);
+        }
+
+        async function capturePhotoFromStream() {
+            if (!activeStream) return;
+            const videoElement = document.getElementById("webcam-video");
+            const analyzer = document.getElementById("analyzer-text");
+            
+            analyzer.classList.remove("hidden");
+            analyzer.innerText = "Scatto in corso...";
+
+            const vWidth = videoElement.videoWidth;
+            const vHeight = videoElement.videoHeight;
+            const canvas = document.createElement("canvas");
+            canvas.width = vWidth > 0 ? vWidth : (videoElement.clientWidth || 640);
+            canvas.height = vHeight > 0 ? vHeight : (videoElement.clientHeight || 480);
+            
+            const ctx = canvas.getContext("2d");
+            ctx.drawImage(videoElement, 0, 0, canvas.width, canvas.height);
+            
+            const base64Image = canvas.toDataURL("image/png").split(",")[1];
+            stopCameraStream();
+
+            analyzer.innerText = "Gemini AI sta analizzando la foto...";
+
+            try {
+                const prompt = "Analizza questa immagine di cibo. Identifica il piatto e restituisci i dati nutrizionali nel formato JSON specificato.";
+                const systemPrompt = "Sei un nutrizionista AI d'élite. Rispondi SEMPRE in formato JSON valido, non aggiungere altro testo prima o dopo.";
+                
+                const responseText = await fetchGeminiAPI(prompt, systemPrompt, base64Image);
+                const parsedFood = JSON.parse(responseText);
+                
+                parsedFood.img = canvas.toDataURL("image/png");
+                displayConfirmMealCard(parsedFood);
+            } catch (err) {
+                console.log("Gemini API visual failed, using local fallback DB", err);
+                const randomFood = JSON.parse(JSON.stringify(AI_FOOD_DB[Math.floor(Math.random() * AI_FOOD_DB.length)]));
+                randomFood.img = canvas.toDataURL("image/png");
+                displayConfirmMealCard(randomFood);
+            }
+        }
+
+        async function handleImageFileSelect(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            const analyzer = document.getElementById("analyzer-text");
+            document.getElementById("scan-camera-block").classList.remove("hidden");
+            analyzer.classList.remove("hidden");
+            analyzer.innerText = "Caricamento immagine...";
+
+            const reader = new FileReader();
+            reader.onload = async function(e) {
+                const base64Image = e.target.result.split(",")[1];
+                analyzer.innerText = "Gemini AI sta analizzando il file...";
+
+                try {
+                    const prompt = "Analizza questa immagine di cibo. Identifica il piatto e restituisci i dati nutrizionali nel formato JSON specificato.";
+                    const systemPrompt = "Sei un nutrizionista AI d'élite. Rispondi SEMPRE in formato JSON valido, non aggiungere altro testo.";
+                    
+                    const responseText = await fetchGeminiAPI(prompt, systemPrompt, base64Image);
+                    const parsedFood = JSON.parse(responseText);
+                    
+                    parsedFood.img = e.target.result;
+                    displayConfirmMealCard(parsedFood);
+                } catch (err) {
+                    const randomFood = JSON.parse(JSON.stringify(AI_FOOD_DB[Math.floor(Math.random() * AI_FOOD_DB.length)]));
+                    randomFood.img = e.target.result;
+                    displayConfirmMealCard(randomFood);
+                }
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function stopCameraStream() {
+            if (activeStream) {
+                activeStream.getTracks().forEach(track => track.stop());
+                activeStream = null;
+            }
+            const videoElement = document.getElementById("webcam-video");
+            if (videoElement) {
+                videoElement.classList.add("hidden");
+                videoElement.srcObject = null;
+            }
+            document.getElementById("scan-camera-block").classList.add("hidden");
+        }
+
+        function toggleManualInputBlock() {
+            document.getElementById("manual-input-block").classList.remove("hidden");
+            document.getElementById("scan-camera-block").classList.add("hidden");
+            document.getElementById("favorites-pick-block").classList.add("hidden");
+            stopCameraStream();
+        }
+
+        function toggleFavoritesBlock() {
+            document.getElementById("favorites-pick-block").classList.remove("hidden");
+            document.getElementById("manual-input-block").classList.add("hidden");
+            document.getElementById("scan-camera-block").classList.add("hidden");
+            stopCameraStream();
+
+            const grid = document.getElementById("favorites-selector-grid");
+            grid.innerHTML = "";
+            
+            if (state.favorites.length === 0) {
+                grid.innerHTML = `<span class="col-span-2 text-xs text-slate-400 font-semibold text-center">Nessun pasto rapido salvato.</span>`;
+                return;
+            }
+
+            state.favorites.forEach(f => {
+                const btn = document.createElement("button");
+                btn.className = "p-3 bg-slate-50 border border-slate-100 rounded-xl text-left hover:border-brio-purple/30 transition-all flex flex-col justify-between";
+                btn.onclick = () => displayConfirmMealCard(f);
+                btn.innerHTML = `
+                    <div class="text-[11px] font-bold text-slate-800 truncate w-full">${f.name}</div>
+                    <div class="text-[10px] text-slate-400 mt-1 font-bold">${f.cal} kcal • ${f.weight}g</div>
+                `;
+                grid.appendChild(btn);
+            });
+        }
+
+        function displayConfirmMealCard(foodData) {
+            state.currentScannedMeal = JSON.parse(JSON.stringify(foodData)); 
+            
+            const nowTime = document.getElementById("confirm-meal-time").value;
+            const autoCategory = getMealSlotByTime(nowTime);
+            document.getElementById("confirm-meal-category").value = foodData.category || autoCategory;
+
+            document.getElementById("confirm-card").classList.remove("hidden");
+            document.getElementById("confirm-food-title").innerText = foodData.name;
+            document.getElementById("confirm-total-cal").innerText = foodData.cal;
+            document.getElementById("confirm-weight-g").value = foodData.weight;
+
+            document.getElementById("confirm-g-carbs").innerText = `${foodData.carbs}g`;
+            document.getElementById("confirm-g-pro").innerText = `${foodData.pro}g`;
+            document.getElementById("confirm-g-fats").innerText = `${foodData.fats}g`;
+            document.getElementById("confirm-g-fiber").innerText = `${foodData.fiber || 0}g`;
+
+            const imgElement = document.getElementById("confirm-img");
+            if (foodData.img) {
+                imgElement.src = foodData.img;
+                imgElement.classList.remove("hidden");
+            } else {
+                imgElement.classList.add("hidden");
+            }
+
+            const star = document.getElementById("favorite-star-btn");
+            const isFav = state.favorites.some(f => f.name.toLowerCase() === foodData.name.toLowerCase());
+            if (isFav) {
+                star.className = "w-8 h-8 rounded-full bg-amber-400 text-slate-800 flex items-center justify-center text-xs shadow-sm";
+            } else {
+                star.className = "w-8 h-8 rounded-full bg-white text-slate-400 flex items-center justify-center text-xs shadow-sm";
+            }
+        }
+
+        function recalculateConfirmMacros() {
+            if (!state.currentScannedMeal) return;
+
+            const inputWeight = parseFloat(document.getElementById("confirm-weight-g").value) || 0;
+            const baseMeal = AI_FOOD_DB.find(f => f.name.toLowerCase() === state.currentScannedMeal.name.toLowerCase()) 
+                             || state.currentScannedMeal;
+
+            const ratio = inputWeight / baseMeal.weight;
+
+            state.currentScannedMeal.cal = Math.round(baseMeal.cal * ratio);
+            state.currentScannedMeal.carbs = Math.round(baseMeal.carbs * ratio);
+            state.currentScannedMeal.pro = Math.round(baseMeal.pro * ratio);
+            state.currentScannedMeal.fats = Math.round(baseMeal.fats * ratio);
+            state.currentScannedMeal.fiber = Math.round((baseMeal.fiber || 0) * ratio);
+            state.currentScannedMeal.weight = Math.round(inputWeight);
+
+            document.getElementById("confirm-total-cal").innerText = state.currentScannedMeal.cal;
+            document.getElementById("confirm-g-carbs").innerText = `${state.currentScannedMeal.carbs}g`;
+            document.getElementById("confirm-g-pro").innerText = `${state.currentScannedMeal.pro}g`;
+            document.getElementById("confirm-g-fats").innerText = `${state.currentScannedMeal.fats}g`;
+            document.getElementById("confirm-g-fiber").innerText = `${state.currentScannedMeal.fiber}g`;
+        }
+
+        function submitManualMeal() {
+            const name = document.getElementById("man-food-name").value || "Cibo Personalizzato";
+            const cal = parseInt(document.getElementById("man-cal").value) || 0;
+            const weight = parseInt(document.getElementById("man-weight").value) || 100;
+            const pro = parseInt(document.getElementById("man-pro").value) || 0;
+            const carbs = parseInt(document.getElementById("man-carb").value) || 0;
+            const fats = parseInt(document.getElementById("man-fat").value) || 0;
+            const fiber = parseInt(document.getElementById("man-fiber").value) || 0;
+
+            const mealObj = { name, cal, carbs, pro, fats, fiber, weight, category: "Pranzo" };
+            displayConfirmMealCard(mealObj);
+        }
+
+        function toggleCurrentMealAsFavorite() {
+            if (!state.currentScannedMeal) return;
+            const mealName = state.currentScannedMeal.name;
+            const index = state.favorites.findIndex(f => f.name.toLowerCase() === mealName.toLowerCase());
+
+            const star = document.getElementById("favorite-star-btn");
+
+            if (index > -1) {
+                state.favorites.splice(index, 1);
+                star.className = "w-8 h-8 rounded-full bg-white text-slate-400 flex items-center justify-center text-xs shadow-sm";
+            } else {
+                state.favorites.push(JSON.parse(JSON.stringify(state.currentScannedMeal)));
+                star.className = "w-8 h-8 rounded-full bg-amber-400 text-slate-800 flex items-center justify-center text-xs shadow-sm";
+            }
+            saveState();
+        }
+
+        function saveCurrentMealToDatabase() {
+            if (!state.currentScannedMeal) return;
+
+            const selectedDate = document.getElementById("confirm-meal-date").value;
+            const selectedTime = document.getElementById("confirm-meal-time").value;
+            const selectedCategory = document.getElementById("confirm-meal-category").value;
+
+            state.currentScannedMeal.timestamp = selectedTime;
+            state.currentScannedMeal.category = selectedCategory;
+
+            if (!state.datesDB[selectedDate]) {
+                state.datesDB[selectedDate] = createEmptyDayRecord();
+            }
+
+            state.datesDB[selectedDate].eaten.push(JSON.parse(JSON.stringify(state.currentScannedMeal)));
+            
+            if (state.currentScannedMeal.fiber >= 6) {
+                state.notifications.unshift({
+                    id: Date.now(),
+                    title: "Alimento ad alta Fibra!",
+                    text: `Hai aggiunto ${state.currentScannedMeal.name} apportando ben ${state.currentScannedMeal.fiber}g di fibra benefica.`,
+                    time: "Adesso"
+                });
+            }
+
+            saveState(selectedDate);
+            closeAddFoodModal();
+            updateUI();
+        }
+
+        // ================= PREFERITI SCREEN LOGIC =================
+        function renderFavoritesPage() {
+            const grid = document.getElementById("favorites-grid-list");
+            grid.innerHTML = "";
+
+            if (state.favorites.length === 0) {
+                grid.innerHTML = `
+                    <div class="col-span-2 text-center text-slate-400 text-xs py-10 font-semibold">
+                        <i class="fa-solid fa-star-half-stroke text-2xl mb-2 text-slate-300"></i><br>Nessun pasto stellato salvato.
+                    </div>
+                `;
+                return;
+            }
+
+            state.favorites.forEach((fav, idx) => {
+                const card = document.createElement("div");
+                card.className = "bg-white rounded-3xl p-4 relative flex flex-col justify-between border border-slate-100 shadow-sm";
+                card.innerHTML = `
+                    <button onclick="deleteFavorite(${idx})" class="absolute top-2 right-2 w-7 h-7 rounded-full bg-red-500/10 text-red-500 hover:bg-red-500/20 flex items-center justify-center text-xs">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                    <div>
+                        <div class="text-xs font-bold text-slate-800 pr-6 font-comfortaa">${fav.name}</div>
+                        <div class="text-[10px] text-slate-400 mt-1 font-semibold leading-relaxed">Carbo: ${fav.carbs}g • Proteine: ${fav.pro}g<br>Grassi: ${fav.fats}g • Fibre: ${fav.fiber || 0}g</div>
+                    </div>
+                    <div class="flex justify-between items-baseline mt-3.5 border-t border-slate-50 pt-2">
+                        <span class="text-xs text-brio-purple font-extrabold">${fav.cal} kcal</span>
+                        <span class="text-[10px] text-slate-400 font-bold">${fav.weight}g</span>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        function deleteFavorite(idx) {
+            state.favorites.splice(idx, 1);
+            saveState();
+            renderFavoritesPage();
+        }
+
+        // ================= TRENDS CHART INTERPOLATION SYSTEM =================
+        function renderTrendsPage() {
+            const today = new Date();
+            const daysData = [];
+
+            for (let i = 6; i >= 0; i--) {
+                const targetDate = new Date(today);
+                targetDate.setDate(today.getDate() - i);
+                const dateKey = targetDate.toISOString().split('T')[0];
+
+                if (!state.datesDB[dateKey]) {
+                    state.datesDB[dateKey] = createEmptyDayRecord();
+                }
+
+                const dRecord = state.datesDB[dateKey];
+                const eatenCal = dRecord.eaten.reduce((sum, meal) => sum + meal.cal, 0);
+                const activeCal = Math.round(dRecord.steps * 0.04);
+                const weightVal = dRecord.weight || (state.profile ? state.profile.weight : 75);
+
+                daysData.push({
+                    eaten: eatenCal,
+                    exercise: activeCal,
+                    weight: weightVal
+                });
+            }
+
+            const chartH = 100; 
+
+            const maxCal = Math.max(...daysData.map(d => Math.max(d.eaten, d.exercise, 2500)));
+            const minWeight = Math.min(...daysData.map(d => d.weight)) - 2;
+            const maxWeight = Math.max(...daysData.map(d => d.weight)) + 2;
+
+            let eatenPath = "";
+            let exercisePath = "";
+            let weightPath = "";
+
+            const mEatenGroup = document.getElementById("svg-markers-eaten");
+            const mExGroup = document.getElementById("svg-markers-exercise");
+            const mWeightGroup = document.getElementById("svg-markers-weight");
+
+            mEatenGroup.innerHTML = "";
+            mExGroup.innerHTML = "";
+            mWeightGroup.innerHTML = "";
+
+            daysData.forEach((d, idx) => {
+                const x = 30 + (idx * 50);
+
+                const yEaten = 120 - ((d.eaten / maxCal) * chartH);
+                const yExercise = 120 - ((d.exercise / maxCal) * chartH);
+                const yWeight = 120 - (((d.weight - minWeight) / (maxWeight - minWeight)) * chartH);
+
+                if (idx === 0) {
+                    eatenPath = `M ${x} ${yEaten}`;
+                    exercisePath = `M ${x} ${yExercise}`;
+                    weightPath = `M ${x} ${yWeight}`;
+                } else {
+                    eatenPath += ` L ${x} ${yEaten}`;
+                    exercisePath += ` L ${x} ${yExercise}`;
+                    weightPath += ` L ${x} ${yWeight}`;
+                }
+
+                mEatenGroup.innerHTML += `<circle cx="${x}" cy="${yEaten}" r="3.5" fill="#8B5CF6" /><text x="${x}" y="${yEaten-6}" fill="#1e1b4b" font-size="8" font-weight="bold" text-anchor="middle">${d.eaten}</text>`;
+                mExGroup.innerHTML += `<circle cx="${x}" cy="${yExercise}" r="3.5" fill="#10B981" /><text x="${x}" y="${yExercise+11}" fill="#10B981" font-size="8" font-weight="bold" text-anchor="middle">${d.exercise}</text>`;
+                mWeightGroup.innerHTML += `<circle cx="${x}" cy="${yWeight}" r="4" fill="#3B82F6" /><text x="${x}" y="${yWeight-6}" fill="#3B82F6" font-weight="extrabold" font-size="8.5" text-anchor="middle">${d.weight}</text>`;
+            });
+
+            document.getElementById("svg-line-eaten").setAttribute("d", eatenPath);
+            document.getElementById("svg-line-exercise").setAttribute("d", exercisePath);
+            document.getElementById("svg-line-weight").setAttribute("d", weightPath);
+
+            renderWeightTable();
+        }
+
+        function renderWeightTable() {
+            const list = document.getElementById("weight-history-list");
+            list.innerHTML = "";
+
+            const sortedWeights = [];
+            for (const [dateStr, record] of Object.entries(state.datesDB)) {
+                if (record.weight) {
+                    sortedWeights.push({ date: dateStr, val: record.weight });
+                }
+            }
+            sortedWeights.sort((a,b) => b.date.localeCompare(a.date));
+
+            sortedWeights.forEach(item => {
+                const parts = item.date.split("-");
+                const card = document.createElement("div");
+                card.className = "flex justify-between items-center p-2.5 bg-slate-50 rounded-xl border border-slate-100 shadow-sm";
+                card.innerHTML = `
+                    <div class="flex items-center gap-2">
+                        <i class="fa-solid fa-weight-scale text-blue-500 text-xs"></i>
+                        <span class="text-xs font-semibold text-slate-800">${parts[2]}/${parts[1]}/${parts[0]}</span>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <span class="text-xs font-extrabold text-blue-500">${item.val} kg</span>
+                        <button onclick="deleteWeightRecord('${item.date}')" class="text-slate-400 hover:text-red-500 text-xs">
+                            <i class="fa-solid fa-trash-can"></i>
+                        </button>
+                    </div>
+                `;
+                list.appendChild(card);
+            });
+        }
+
+        function deleteWeightRecord(dateKey) {
+            if (state.datesDB[dateKey]) {
+                state.datesDB[dateKey].weight = null;
+                saveState(dateKey);
+                renderTrendsPage();
+                updateUI();
+            }
+        }
+
+        // ================= INSERIMENTO PESO RETROATTIVO =================
+        function openWeightModal() {
+            document.getElementById("weight-modal").classList.remove("hidden");
+            document.getElementById("weight-entry-date").value = state.activeDate;
+        }
+
+        function closeWeightModal() {
+            document.getElementById("weight-modal").classList.add("hidden");
+        }
+
+        function saveRetroactiveWeight() {
+            const dateStr = document.getElementById("weight-entry-date").value;
+            const weightVal = parseFloat(document.getElementById("weight-entry-value").value);
+
+            if (!dateStr || isNaN(weightVal)) return;
+
+            if (!state.datesDB[dateStr]) {
+                state.datesDB[dateStr] = createEmptyDayRecord();
+            }
+            state.datesDB[dateStr].weight = weightVal;
+            
+            state.notifications.unshift({
+                id: Date.now(),
+                title: "Nuova Pesata Registrata",
+                text: `Hai registrato un peso di ${weightVal}kg per il giorno ${dateStr}.`,
+                time: "Adesso"
+            });
+
+            saveState(dateStr);
+            closeWeightModal();
+            renderTrendsPage();
+            updateUI();
+        }
+
+        // ================= ASK BRIO COACH CHAT LOGIC (REAL GEMINI INTEGRATION) =================
+        async function sendBrioMessage() {
+            const input = document.getElementById("brio-user-input");
+            const text = input.value.trim();
+            if (!text) return;
+
+            appendAuraChatMessage("user", text);
+            input.value = "";
+
+            const container = document.getElementById("brio-chat-container");
+            const thinkingBubble = document.createElement("div");
+            thinkingBubble.id = "brio-thinking";
+            thinkingBubble.className = "flex gap-2.5 items-start animate-pulse";
+            thinkingBubble.innerHTML = `
+                <div class="w-7 h-7 rounded-full bg-brio-purple/10 flex items-center justify-center text-brio-purple text-xs font-bold shrink-0 font-comfortaa">B</div>
+                <div class="bg-slate-50 p-3 rounded-2xl text-xs max-w-[85%] leading-relaxed text-slate-500">
+                    <i class="fa-solid fa-spinner animate-spin mr-1"></i> Brio Coach sta calcolando la strategia metabolica...
+                </div>
+            `;
+            container.appendChild(thinkingBubble);
+            container.scrollTop = container.scrollHeight;
+
+            try {
+                const currentDay = state.datesDB[state.activeDate];
+                const eaten = currentDay.eaten.reduce((sum, m) => sum + m.cal, 0);
+                const steps = currentDay.steps;
+                const weight = currentDay.weight || state.profile?.weight || 70;
+
+                const userContext = `Dati Utente di Oggi (${state.activeDate}):
+                - Nome: ${state.profile?.name}
+                - Sesso: ${state.profile?.gender}
+                - Età: ${state.profile?.age} anni
+                - Peso Attuale: ${weight} kg
+                - Altezza: ${state.profile?.height} cm
+                - Stile di vita impostato: ${state.profile?.lifestyle}
+                - Calorie assunte oggi: ${eaten} kcal
+                - Passi effettuati oggi: ${steps} passi`;
+
+                const systemInstruction = `Sei Brio Coach, un assistente nutrizionale e metabolico d'élite. Rispondi sempre in italiano, con tono professionale, scientifico ed estremamente motivante. Fornisci consigli strategici basati esattamente sul contesto dell'utente. Evita riferimenti a Zepp, Aura, o altre app esterne. Traduci tutti i nutrienti in Carboidrati, Proteine, Grassi e Fibre.`;
+
+                const response = await fetchGeminiAPI(`${userContext}\n\nDomanda dell'utente: ${text}`, systemInstruction);
+                
+                const thinkingElement = document.getElementById("brio-thinking");
+                if (thinkingElement) thinkingElement.remove();
+                appendAuraChatMessage("brio", response);
+            } catch (err) {
+                const thinkingElement = document.getElementById("brio-thinking");
+                if (thinkingElement) thinkingElement.remove();
+                const offlineResponse = processBrioNLP(text);
+                appendAuraChatMessage("brio", `*Brio Offline*:\n\n${offlineResponse}`);
+            }
+        }
+
+        function askBrioShortcut(commandText) {
+            document.getElementById("brio-user-input").value = commandText;
+            sendBrioMessage();
+        }
+
+        function appendAuraChatMessage(sender, text) {
+            const container = document.getElementById("brio-chat-container");
+            const bubble = document.createElement("div");
+            bubble.className = "flex gap-2.5 items-start";
+            
+            if (sender === "user") {
+                bubble.innerHTML = `
+                    <div class="flex-grow"></div>
+                    <div class="bg-brio-purple text-white p-3 rounded-2xl text-xs max-w-[80%] leading-relaxed font-bold shadow-sm font-semibold">
+                        ${text}
+                    </div>
+                `;
+            } else {
+                bubble.innerHTML = `
+                    <div class="w-7 h-7 rounded-full bg-brio-purple/10 flex items-center justify-center text-brio-purple text-xs font-bold shrink-0 font-comfortaa">B</div>
+                    <div class="bg-slate-50 p-3.5 rounded-2xl text-xs max-w-[85%] leading-relaxed text-slate-600 font-semibold">
+                        ${text}
+                    </div>
+                `;
+            }
+            container.appendChild(bubble);
+            container.scrollTop = container.scrollHeight;
+        }
+
+        function processBrioNLP(query) {
+            const q = query.toLowerCase();
+            const currentDay = state.datesDB[state.activeDate];
+            const eaten = currentDay.eaten.reduce((sum, m) => sum + m.cal, 0);
+
+            if (q.includes("bilancio") || q.includes("oggi")) {
+                let text = `Oggi hai assunto un totale di **${eaten} kcal**.<br><br>`;
+                if (eaten === 0) {
+                    text += "Non hai ancora registrato pasti per oggi. Comincia col segnare la colazione!";
+                } else if (eaten < 1500) {
+                    text += "Sei ancora ampiamente all'interno del tuo budget calorico. C'è spazio per una cena nutriente o uno spuntino post-workout.";
+                } else {
+                    text += "Sei vicino al limite giornaliero. Consiglierei una cena leggera incentrata sulle fibre e sulle proteine magre.";
+                }
+                return text;
+            }
+
+            if (q.includes("macro") || q.includes("carboidrati") || q.includes("proteine")) {
+                let totalFiber = currentDay.eaten.reduce((s, m) => s + (m.fiber || 0), 0);
+                return `Il bilancio dei tuoi macronutrienti per oggi è ottimizzato per il mantenimento metabolico. Attualmente hai assunto **${totalFiber}g di fibra**. Ricorda che il target di un adulto attivo è di **30g al giorno** per mantenere basso il picco glicemico.`;
+            }
+
+            if (q.includes("spuntino")) {
+                return "Per uno spuntino post-allenamento altamente saziante e riparatore, ti consiglio: **200g di yogurt greco 0%** con **15g di noci** (apporto ottimale di proteine e grassi sani), oppure **una fetta di pane di segale con 60g di bresaola**.";
+            }
+
+            return "Ricevuto! Come tuo assistente Brio Coach, ti suggerisco di mantenere equilibrato l'apporto proteico e di fibre quotidiano per ottimizzare la ricomposizione corporea e contrastare l'affaticamento.";
+        }
+
+        function toggleNotifications() {
+            const modal = document.getElementById("notifications-overlay");
+            modal.classList.toggle("hidden");
+
+            if (!modal.classList.contains("hidden")) {
+                renderNotifications();
+            }
+        }
+
+        function renderNotifications() {
+            const list = document.getElementById("notification-bell-list");
+            list.innerHTML = "";
+
+            if (state.notifications.length === 0) {
+                list.innerHTML = `<span class="text-xs text-slate-400 text-center block py-10 font-bold">Nessuna nuova notifica.</span>`;
+                return;
+            }
+
+            state.notifications.forEach(item => {
+                const card = document.createElement("div");
+                card.className = "p-3 bg-slate-50 rounded-xl border border-slate-100 relative shadow-sm";
+                card.innerHTML = `
+                    <div class="text-xs font-bold text-brio-purple mb-1 font-comfortaa">${item.title}</div>
+                    <div class="text-[11px] text-slate-600 leading-relaxed font-semibold">${item.text}</div>
+                    <span class="text-[9px] text-slate-400 mt-2 block text-right font-bold">${item.time}</span>
+                `;
+                list.appendChild(card);
+            });
+        }
+
+        let isProfileEditing = false;
+        function renderProfilePage() {
+            if (!state.profile) return;
+
+            document.getElementById("profile-display-name").innerText = state.profile.name;
+            document.getElementById("profile-display-email").innerText = state.profile.email;
+
+            document.getElementById("p-sesso").innerText = state.profile.gender;
+            document.getElementById("p-eta").innerText = `${state.profile.age} anni`;
+            document.getElementById("p-altezza").innerText = `${state.profile.height} cm`;
+            document.getElementById("p-peso").innerText = `${state.profile.weight} kg`;
+            document.getElementById("p-stile").innerText = state.profile.lifestyle === "sedentario" ? "Sedentario" : (state.profile.lifestyle === "moderato" ? "Moderatamente Attivo" : "Molto Attivo");
+
+            let bmr = 0;
+            if (state.profile.gender === "Maschio") {
+                bmr = (10 * state.profile.weight) + (6.25 * state.profile.height) - (5 * state.profile.age) + 5;
+            } else {
+                bmr = (10 * state.profile.weight) + (6.25 * state.profile.height) - (5 * state.profile.age) - 161;
+            }
+            let multiplier = 1.2;
+            if (state.profile.lifestyle === "moderato") multiplier = 1.375;
+            if (state.profile.lifestyle === "attivo") multiplier = 1.55;
+
+            document.getElementById("p-bmr").innerText = `${Math.round(bmr)} kcal`;
+            document.getElementById("p-tdee").innerText = `${Math.round(bmr * multiplier)} kcal`;
+            document.getElementById("p-email").innerText = state.profile.email;
+
+            const slotContainer = document.getElementById("meal-time-slots-container");
+            slotContainer.innerHTML = "";
+
+            state.mealTimeSlots.forEach((slot, idx) => {
+                const row = document.createElement("div");
+                row.className = "flex justify-between items-center bg-slate-50 p-2.5 rounded-xl border border-slate-100";
+                row.innerHTML = `
+                    <span class="text-xs font-bold text-slate-600">${slot.name}</span>
+                    <div class="flex gap-2 items-center">
+                        <input type="time" value="${slot.start}" onchange="updateMealTimeSlot(${idx}, 'start', this.value)" class="bg-white text-xs text-slate-700 p-1.5 rounded-lg border border-slate-200 focus:outline-none font-bold">
+                        <span class="text-[10px] text-slate-400 font-bold">al</span>
+                        <input type="time" value="${slot.end}" onchange="updateMealTimeSlot(${idx}, 'end', this.value)" class="bg-white text-xs text-slate-700 p-1.5 rounded-lg border border-slate-200 focus:outline-none font-bold">
+                    </div>
+                `;
+                slotContainer.appendChild(row);
+            });
+        }
+
+        function updateMealTimeSlot(index, field, value) {
+            state.mealTimeSlots[index][field] = value;
+            saveState();
+        }
+
+        function toggleProfileEdit() {
+            isProfileEditing = !isProfileEditing;
+            const btn = document.getElementById("btn-edit-profile");
+
+            const displayFields = document.getElementById("profile-display-fields");
+            const editFields = document.getElementById("profile-edit-fields");
+
+            if (isProfileEditing) {
+                btn.innerText = "SALVA";
+                btn.className = "px-4 py-1.5 bg-brio-purple text-white rounded-xl font-bold text-xs shadow-md transition-all";
+
+                displayFields.classList.add("hidden");
+                editFields.classList.remove("hidden");
+
+                document.getElementById("edit-gender").value = state.profile.gender;
+                document.getElementById("edit-age").value = state.profile.age;
+                document.getElementById("edit-height").value = state.profile.height;
+                document.getElementById("edit-weight").value = state.profile.weight;
+                document.getElementById("edit-lifestyle").value = state.profile.lifestyle;
+            } else {
+                state.profile.gender = document.getElementById("edit-gender").value;
+                state.profile.age = parseInt(document.getElementById("edit-age").value);
+                state.profile.height = parseInt(document.getElementById("edit-height").value);
+                state.profile.weight = parseFloat(document.getElementById("edit-weight").value);
+                state.profile.lifestyle = document.getElementById("edit-lifestyle").value;
+
+                btn.innerText = "MODIFICA";
+                btn.className = "px-4 py-1.5 bg-brio-purple text-white rounded-xl font-bold text-xs shadow-sm transition-all";
+
+                displayFields.classList.remove("hidden");
+                editFields.classList.add("hidden");
+
+                state.datesDB[state.activeDate].weight = state.profile.weight;
+
+                saveState();
+                renderProfilePage();
+                updateUI();
+            }
+        }
+
+        function openExportModal() {
+            document.getElementById("export-modal").classList.remove("hidden");
+        }
+        function closeExportModal() {
+            document.getElementById("export-modal").classList.add("hidden");
+        }
+
+        function triggerExport(type, format) {
+            closeExportModal();
+
+            const overlay = document.getElementById("export-loading-overlay");
+            const title = document.getElementById("export-loading-title");
+            const desc = document.getElementById("export-loading-desc");
+
+            overlay.classList.remove("hidden");
+            title.innerText = `Generazione ${format} in corso...`;
+            desc.innerText = "Raccolta dei trend biologici e delle tabelle macro...";
+
+            setTimeout(() => {
+                desc.innerText = "Generazione grafici e ricalibrazione stime...";
+                setTimeout(() => {
+                    if (type === 'email') {
+                        title.innerText = "Invio in corso...";
+                        desc.innerText = `Destinatario: ${state.profile.email}`;
+                    } else {
+                        title.innerText = "Download in corso...";
+                        desc.innerText = "Scrittura pacchetto file...";
+                    }
+                    setTimeout(() => {
+                        overlay.classList.add("hidden");
+                        
+                        state.notifications.unshift({
+                            id: Date.now(),
+                            title: `Report ${format} Elaborato!`,
+                            text: type === 'email' ? `Il tuo file è stato inviato all'indirizzo ${state.profile.email}.` : `Il file è stato scaricato correttamente nella cartella dei tuoi download.`,
+                            time: "Adesso"
+                        });
+                        saveState();
+                        updateUI();
+                    }, 1200);
+                }, 1200);
+            }, 1200);
+        }
+
+        function createEmptyDayRecord() {
+            return {
+                eaten: [],
+                weight: state.profile ? state.profile.weight : 75,
+                steps: 0,
+                sleep: "7h 30m",
+                readiness: 80
+            };
+        }
+
+        // Mappatura di tutte le funzioni a livello globale per retrocompatibilità degli onclick HTML
+        const globalFunctions = {
+            toggleWatchConnection,
+            toggleNotifications,
+            navigateDate,
+            askBrioShortcut,
+            sendBrioMessage,
+            openAddFoodModal,
+            closeAddFoodModal,
+            startCameraScan,
+            toggleManualInputBlock,
+            toggleFavoritesBlock,
+            capturePhotoFromStream,
+            handleImageFileSelect,
+            submitManualMeal,
+            toggleCurrentMealAsFavorite,
+            recalculateConfirmMacros,
+            saveCurrentMealToDatabase,
+            openWeightModal,
+            closeWeightModal,
+            saveRetroactiveWeight,
+            openExportModal,
+            closeExportModal,
+            triggerExport,
+            simulateWatchActivity,
+            saveOnboarding,
+            deleteMeal,
+            deleteFavorite,
+            deleteWeightRecord,
+            toggleProfileEdit,
+            updateMealTimeSlot,
+            switchView,
+            connettiCardioBLE,
+            recuperaUltimoPesoWithings,
+            simulateStepSync: () => {
+                const currentDay = state.datesDB[state.activeDate];
+                if (currentDay) {
+                    currentDay.steps += 1500;
+                    saveState();
+                    updateUI();
+                }
+            }
+        };
+
+        Object.entries(globalFunctions).forEach(([name, fn]) => {
+            window[name] = fn;
+        });
     </script>
 </body>
 </html>
