@@ -11,8 +11,10 @@
     <meta name="apple-mobile-web-app-title" content="BrioFood Pro">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="theme-color" content="#8B5CF6">
-    <link class="apple-touch-icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2225%22 fill=%22%238B5CF6%22/><text y=%22.9em%22 font-size=%2290%22>🥑</text></svg>">
-    <link rel="manifest" href="data:application/json;charset=utf-8,%7B%22name%22%3A%22BrioFood%20Pro%22%2C%22short_name%22%3A%22BrioFood%22%2C%22start_url%22%3A%22.%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%23f8fafc%22%2C%22theme_color%22%3A%22%238B5CF6%22%2C%22orientation%22%3A%22portrait%22%7D">
+    
+    <!-- Icone compatibili al 100% con Safari (PNG Alta Risoluzione) -->
+    <link rel="apple-touch-icon" href="https://images.unsplash.com/photo-1523049673857-eb18f1d7b578?w=180&h=180&fit=crop&q=80">
+    <link rel="manifest" href="data:application/json;charset=utf-8,%7B%22name%22%3A%22BrioFood%20Pro%22%2C%22short_name%22%3A%22BrioFood%22%2C%22start_url%22%3A%22.%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%23f8fafc%22%2C%22theme_color%22%3A%22%238B5CF6%22%2C%22orientation%22%3A%22portrait%22%2C%22icons%22%3A%5B%7B%22src%22%3A%22https%3A%2F%2Fimages.unsplash.com%2Fphoto-1523049673857-eb18f1d7b578%3Fw%3D180%26h%3D180%26fit%3Dcrop%26q%3D80%22%2C%22sizes%22%3A%22180x180%22%2C%22type%22%3A%22image%2Fjpeg%22%7D%5D%7D">
 
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -42,6 +44,10 @@
         :root {
             --brio-purple: #8B5CF6;
             --brio-lime: #D1FF4F;
+        }
+
+        html {
+            height: -webkit-fill-available;
         }
 
         body {
@@ -83,7 +89,7 @@
         .screen-content {
             flex-grow: 1;
             overflow-y: auto;
-            padding-bottom: 8.5rem; /* Margine di sicurezza ampio per il Floating Button */
+            padding-bottom: 8.5rem; /* Margine di sicurezza per il Floating Button */
             -webkit-overflow-scrolling: touch;
         }
 
@@ -164,7 +170,7 @@
             <!-- Sincronizzazione Database Cloud in tempo reale -->
             <div id="cloud-sync-status" class="flex items-center gap-1.5 bg-slate-50 p-1 px-3 rounded-full border border-slate-100 text-slate-500">
                 <i class="fa-solid fa-cloud text-xs text-sky-400"></i>
-                <span class="text-[9px] font-bold uppercase tracking-wider">Cloud Ready</span>
+                <span class="text-[9px] font-bold uppercase tracking-wider" id="sync-text">Offline-Ready</span>
             </div>
             <!-- Notifiche Coach -->
             <button onclick="toggleNotifications()" class="relative text-slate-500 hover:text-slate-800 transition-all">
@@ -324,7 +330,12 @@
 
             <!-- Registro Pasti Timeline -->
             <div class="mb-5">
-                <span class="text-xs font-bold uppercase tracking-wider text-slate-400 block mb-3">Timeline Alimentare</span>
+                <div class="flex justify-between items-center mb-3">
+                    <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Timeline Alimentare</span>
+                    <button onclick="switchView('favorites')" class="text-xs font-bold text-brio-purple hover:underline flex items-center gap-1">
+                        <i class="fa-solid fa-star"></i> Gestisci Preferiti
+                    </button>
+                </div>
                 <div class="space-y-3" id="home-timeline-list">
                     <!-- Popolato dinamicamente da JS -->
                 </div>
@@ -368,7 +379,7 @@
                     <div class="border-t border-slate-100 pt-3.5">
                         <span class="text-xs font-bold text-slate-600 block mb-2 font-comfortaa">Bilancia Smart (Withings/Renpho API)</span>
                         <div class="flex gap-2">
-                            <input type="text" id="withings-token" placeholder="Incolla Access Token OAuth 2.0" class="flex-grow bg-slate-50 border border-slate-100 rounded-xl px-3 py-2 text-xs text-slate-800 focus:outline-none focus:border-brio-purple font-semibold">
+                            <input type="text" id="withings-token" placeholder="Incolla Access Token OAuth 2.0" class="flex-grow bg-slate-50 border border-slate-100 rounded-xl px-3 py-2 text-xs text-slate-800 focus:outline-none focus:border-brio-purple font-semibold font-mono">
                             <button onclick="recuperaUltimoPesoWithings(document.getElementById('withings-token').value)" class="px-4 py-2 bg-[#D1FF4F] hover:bg-lime-400 text-slate-900 font-bold text-xs rounded-xl uppercase tracking-wider shrink-0 border border-slate-200">
                                 Sincronizza
                             </button>
@@ -424,8 +435,8 @@
         <!-- ================= TRENDS SCREEN ================= -->
         <div id="screen-trends" class="screen-panel px-4 py-4 screen-content hidden">
             <div class="flex justify-between items-center mb-5">
-                <h2 class="text-xl font-bold text-slate-800 font-comfortaa font-bold">Analisi Trend</h2>
-                <span class="premium-badge text-[10px] font-bold px-3 py-1 rounded-full uppercase tracking-wider font-bold">PRO UNLOCKED</span>
+                <h2 class="text-xl font-bold text-slate-800 font-comfortaa">Analisi Trend</h2>
+                <span class="premium-badge text-[10px] font-bold px-3 py-1 rounded-full uppercase tracking-wider">PRO UNLOCKED</span>
             </div>
 
             <!-- Weekly progress card with SVG interpolation line -->
@@ -514,6 +525,22 @@
             </div>
         </div>
 
+        <!-- ================= FAVORITES SCREEN ================= -->
+        <div id="screen-favorites" class="screen-panel px-4 py-4 screen-content hidden">
+            <div class="flex justify-between items-center mb-5">
+                <h2 class="text-xl font-bold text-slate-800 font-comfortaa">Pasti Preferiti</h2>
+                <button onclick="switchView('home')" class="text-xs font-bold text-slate-400 hover:text-slate-800 flex items-center gap-1">
+                    <i class="fa-solid fa-arrow-left"></i> Indietro al Diario
+                </button>
+            </div>
+            <div class="bg-white rounded-3xl p-5 mb-5 border border-slate-100 shadow-sm">
+                <p class="text-xs text-slate-400 mb-4 leading-relaxed">I tuoi pasti preferiti memorizzati per l'inserimento rapido. Puoi aggiungerli direttamente al diario dal pulsante "+" in basso.</p>
+                <div class="grid grid-cols-2 gap-4" id="favorites-grid-list">
+                    <!-- Popolato dinamicamente da JS -->
+                </div>
+            </div>
+        </div>
+
         <!-- ================= COACH CHAT SCREEN ================= -->
         <div id="screen-aura" class="screen-panel px-4 py-4 screen-content hidden flex flex-col">
             <div class="flex items-center gap-3 p-4 bg-white rounded-3xl mb-4 border border-slate-100 shadow-sm shrink-0">
@@ -524,7 +551,7 @@
                 </div>
                 <div>
                     <h2 class="text-sm font-bold text-slate-800 font-comfortaa">Brio Coach AI</h2>
-                    <p class="text-[11px] text-slate-400 font-semibold font-semibold">Consulente metabolico basato su Gemini AI</p>
+                    <p class="text-[11px] text-slate-400 font-semibold">Consulente metabolico basato su Gemini AI</p>
                 </div>
             </div>
 
@@ -571,7 +598,7 @@
                 </div>
                 <div>
                     <h2 class="text-base font-bold text-slate-800 font-comfortaa" id="profile-display-name">Caricamento...</h2>
-                    <p class="text-xs text-slate-400 font-bold font-semibold" id="profile-display-email">utente@email.it</p>
+                    <p class="text-xs text-slate-400 font-bold" id="profile-display-email">utente@email.it</p>
                 </div>
             </div>
 
@@ -808,7 +835,7 @@
                     </div>
 
                     <div id="analyzer-text" class="absolute top-4 left-1/2 -translate-x-1/2 bg-slate-900/90 px-4 py-2 rounded-full text-[10px] font-bold text-white hidden z-20">
-                        Analisi multimodale Gemini AI...
+                        Analisi multimodale...
                     </div>
                 </div>
 
@@ -861,7 +888,7 @@
                 <div id="confirm-card" class="hidden border border-brio-purple/20 bg-slate-50/70 rounded-3xl p-4 space-y-4 shadow-md">
                     <div class="flex justify-between items-center pb-2 border-b border-slate-100">
                         <span class="text-xs text-brio-purple font-bold tracking-wider uppercase font-comfortaa"><i class="fa-solid fa-clipboard-check mr-1.5"></i> Conferma & Salva</span>
-                        <button onclick="toggleCurrentMealAsFavorite()" id="favorite-star-btn" class="w-8 h-8 rounded-full bg-white text-slate-400 flex items-center justify-center text-xs shadow-sm">
+                        <button onclick="toggleCurrentMealAsFavorite()" id="favorite-star-btn" class="w-8 h-8 rounded-full bg-white text-slate-400 flex items-center justify-center text-xs transition-all shadow-sm">
                             <i class="fa-solid fa-star"></i>
                         </button>
                     </div>
@@ -1002,68 +1029,22 @@
     </div>
 
     <!-- ================= JAVASCRIPT SYSTEM ENGINE ================= -->
-    <script type="module">
-        // Importazioni dei moduli ufficiali SDK per la connessione remota (No compilazione richiesta)
-        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-        import { getAuth, signInWithCustomToken, signInAnonymously, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
-        import { getFirestore, doc, setDoc, getDoc, collection, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
-
-        // Variabili globali d'ambiente fornite dal runtime del Canvas o di fallback
-        const appId = typeof __app_id !== 'undefined' ? __app_id : 'briofood-pro-master';
+    <script>
+        // --- 1. MOTORE DI INTERFACCIA E STATO OFFLINE-FIRST NATIVO ---
+        // Questo script non ha dipendenze esterne. Si carica ed è interattivo istantaneamente al 100%.
         
-        // Parsing ultra-sicuro di __firebase_config per prevenire blocchi di sintassi in caso sia già un oggetto
-        let firebaseConfig;
-        if (typeof __firebase_config !== 'undefined' && __firebase_config) {
-            try {
-                if (typeof __firebase_config === 'string') {
-                    firebaseConfig = JSON.parse(__firebase_config);
-                } else if (typeof __firebase_config === 'object') {
-                    firebaseConfig = __firebase_config;
-                }
-            } catch (e) {
-                console.error("Errore nel parsing della configurazione Firebase, uso fallback di mockup:", e);
-            }
-        }
-        if (!firebaseConfig) {
-            firebaseConfig = {
-                apiKey: "",
-                authDomain: "mock-project.firebaseapp.com",
-                projectId: "mock-project",
-                storageBucket: "mock-project.appspot.com",
-                messagingSenderId: "123456789",
-                appId: "1:1234:web:1234"
-            };
-        }
+        const AI_FOOD_DB = [
+            { name: "Croissant alle Mandorle", cal: 450, carbs: 47, pro: 7, fats: 26, fiber: 4, weight: 100, category: "Colazione", img: "https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=300&q=80" },
+            { name: "Avocado Toast", cal: 320, carbs: 32, pro: 11, fats: 16, fiber: 8, weight: 150, category: "Colazione", img: "https://images.unsplash.com/photo-1541532713592-79a0317b6b77?auto=format&fit=crop&w=300&q=80" },
+            { name: "Pasta alla Carbonara", cal: 680, carbs: 74, pro: 24, fats: 32, fiber: 3, weight: 200, category: "Pranzo", img: "https://images.unsplash.com/photo-1612874742237-6526221588e3?auto=format&fit=crop&w=300&q=80" },
+            { name: "Salmone e Broccoli", cal: 420, carbs: 12, pro: 38, fats: 22, fiber: 6, weight: 250, category: "Cena", img: "https://images.unsplash.com/photo-1467003909585-2f8a72700288?auto=format&fit=crop&w=300&q=80" },
+            { name: "Insalata di Pollo Grigliato", cal: 290, carbs: 8, pro: 35, fats: 11, fiber: 4, weight: 180, category: "Pranzo", img: "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=300&q=80" }
+        ];
 
-        // Wrapper di sicurezza per il localStorage per prevenire crash su browser con restrizioni cookie/sandbox
-        const safeStorage = {
-            getItem(key) {
-                try {
-                    return localStorage.getItem(key);
-                } catch (e) {
-                    console.warn("Storage locale (getItem) non accessibile in questo ambiente iframe:", e);
-                    return null;
-                }
-            },
-            setItem(key, value) {
-                try {
-                    localStorage.setItem(key, value);
-                } catch (e) {
-                    console.warn("Storage locale (setItem) non scrivibile in questo ambiente iframe:", e);
-                }
-            }
-        };
-
-        // Inizializzazione dei servizi SDK
-        const app = initializeApp(firebaseConfig);
-        const auth = getAuth(app);
-        const db = getFirestore(app);
-
-        // Stato locale & Persistent Engine
-        let state = {
+        window.state = {
             profile: null,
-            activeDate: "", // Formato YYYY-MM-DD
-            datesDB: {}, // Key: YYYY-MM-DD -> { eaten: [], weight: null, steps: 8432, sleep: "7h 45m", readiness: 84 }
+            activeDate: "", 
+            datesDB: {}, 
             favorites: [],
             notifications: [],
             watchConnected: true,
@@ -1078,397 +1059,37 @@
             ]
         };
 
-        let currentUser = null;
-        let syncListenerUnsubscribe = null;
-
-        // Pre-loaded food database matching visual scanner outcomes
-        const AI_FOOD_DB = [
-            { name: "Croissant alle Mandorle", cal: 450, carbs: 47, pro: 7, fats: 26, fiber: 4, weight: 100, category: "Colazione", img: "https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=300&q=80" },
-            { name: "Avocado Toast", cal: 320, carbs: 32, pro: 11, fats: 16, fiber: 8, weight: 150, category: "Colazione", img: "https://images.unsplash.com/photo-1541532713592-79a0317b6b77?auto=format&fit=crop&w=300&q=80" },
-            { name: "Pasta alla Carbonara", cal: 680, carbs: 74, pro: 24, fats: 32, fiber: 3, weight: 200, category: "Pranzo", img: "https://images.unsplash.com/photo-1612874742237-6526221588e3?auto=format&fit=crop&w=300&q=80" },
-            { name: "Salmone e Broccoli", cal: 420, carbs: 12, pro: 38, fats: 22, fiber: 6, weight: 250, category: "Cena", img: "https://images.unsplash.com/photo-1467003909585-2f8a72700288?auto=format&fit=crop&w=300&q=80" },
-            { name: "Insalata di Pollo Grigliato", cal: 290, carbs: 8, pro: 35, fats: 11, fiber: 4, weight: 180, category: "Pranzo", img: "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=300&q=80" }
-        ];
-
-        // ================= METODI DI GESTIONE STATO CLOUD (MANDATORY RULES) =================
-
-        // Funzione asincrona di scrittura per singole sezioni dello stato utente nel database remoto (RULE 1)
-        async function cloudSave(itemKey, data) {
-            if (!currentUser) return;
-            if (data === null || data === undefined) return;
-            const userId = currentUser.uid;
-            const docRef = doc(db, 'artifacts', appId, 'users', userId, 'userData', itemKey);
-            try {
-                await setDoc(docRef, data, { merge: true });
-            } catch (e) {
-                console.error("Errore scrittura cloud:", e);
-                updateCloudSyncStatus('offline');
-            }
+        // Gestione robusta localStorage
+        function safeGetItem(key) {
+            try { return localStorage.getItem(key); } catch (e) { return null; }
+        }
+        function safeSetItem(key, val) {
+            try { localStorage.setItem(key, val); } catch (e) {}
         }
 
-        // Indicizzazione in tempo reale dello stato connessione in alto a destra
-        function updateCloudSyncStatus(status) {
-            const el = document.getElementById("cloud-sync-status");
-            if (!el) return;
-            if (status === 'syncing') {
-                el.innerHTML = `<i class="fa-solid fa-spinner animate-spin text-brio-purple"></i> <span class="text-slate-400 font-bold text-[9px]">SYNC CLOUD...</span>`;
-            } else if (status === 'synced') {
-                el.innerHTML = `<i class="fa-solid fa-cloud text-emerald-500"></i> <span class="text-emerald-500 font-bold text-[9px]">SALVATO</span>`;
-            } else if (status === 'offline') {
-                el.innerHTML = `<i class="fa-solid fa-cloud-slash text-red-400"></i> <span class="text-red-400 font-bold text-[9px]">ERRORE SYNC</span>`;
-            }
-        }
+        window.getFormattedToday = function() {
+            return new Date().toISOString().split('T')[0];
+        };
 
-        // Sottoscrizione in tempo reale ai dati salvati per evitare letture inconsistenti (RULE 2 - No complex queries)
-        function setupFirestoreSync(userId) {
-            updateCloudSyncStatus('syncing');
-            const userDataCol = collection(db, 'artifacts', appId, 'users', userId, 'userData');
-            
-            syncListenerUnsubscribe = onSnapshot(userDataCol, (snapshot) => {
-                if (snapshot.empty) {
-                    saveState();
-                    return;
-                }
+        window.createEmptyDayRecord = function() {
+            return {
+                eaten: [],
+                weight: window.state.profile ? window.state.profile.weight : 75,
+                steps: 0,
+                sleep: "7h 30m",
+                readiness: 80
+            };
+        };
 
-                snapshot.forEach(doc => {
-                    const id = doc.id;
-                    const data = doc.data();
-                    if (id === 'profile') {
-                        state.profile = data;
-                    } else if (id === 'favorites') {
-                        state.favorites = data.items || [];
-                    } else if (id === 'notifications') {
-                        state.notifications = data.items || [];
-                    } else if (id === 'mealTimeSlots') {
-                        state.mealTimeSlots = data.items || state.mealTimeSlots;
-                    } else if (id.startsWith('day_')) {
-                        const dateKey = id.replace('day_', '');
-                        state.datesDB[dateKey] = data;
-                    }
-                });
-
-                if (state.profile) {
-                    document.getElementById("onboarding-overlay").classList.add("hidden");
-                }
-
-                updateCloudSyncStatus('synced');
-                updateUI();
-            }, (error) => {
-                console.error("Errore di sincronizzazione in tempo reale:", error);
-                updateCloudSyncStatus('offline');
-            });
-        }
-
-        // Sincronizzazione dell'autenticazione prima di qualunque query (RULE 3)
-        const initAuth = async () => {
-            try {
-                if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
-                    await signInWithCustomToken(auth, __initial_auth_token);
-                } else {
-                    await signInAnonymously(auth);
-                }
-            } catch (e) {
-                console.error("Autenticazione iniziale fallita:", e);
-                updateCloudSyncStatus('offline');
+        window.saveState = function(specificDate) {
+            safeSetItem("briofood_zepp_state_v1", JSON.stringify(window.state));
+            // Segnala al motore background cloud (se presente) di sincronizzare
+            if (window.triggerCloudSync) {
+                window.triggerCloudSync(specificDate || window.state.activeDate);
             }
         };
 
-        // Avvio Bootstrapper
-        window.addEventListener('load', async () => {
-            const savedState = safeStorage.getItem("briofood_zepp_state_v1");
-            if (savedState) {
-                state = JSON.parse(savedState);
-                if (!state.activeDate) state.activeDate = getFormattedToday();
-                initApp();
-            } else {
-                state.activeDate = getFormattedToday();
-                state.favorites = [
-                    { name: "Mela standard", cal: 80, carbs: 20, pro: 1, fats: 0, fiber: 4, weight: 150 },
-                    { name: "Omelette 2 uova", cal: 180, carbs: 1, pro: 14, fats: 12, fiber: 0, weight: 120 }
-                ];
-                prepopulateTrendData();
-                document.getElementById("onboarding-overlay").classList.remove("hidden");
-            }
-
-            await initAuth();
-
-            onAuthStateChanged(auth, (user) => {
-                currentUser = user;
-                if (user) {
-                    setupFirestoreSync(user.uid);
-                }
-            });
-        });
-
-        function prepopulateTrendData() {
-            const today = new Date();
-            for (let i = 6; i >= 0; i--) {
-                const targetDate = new Date(today);
-                targetDate.setDate(today.getDate() - i);
-                const dateKey = targetDate.toISOString().split('T')[0];
-                
-                const weightStep = 78.8 - (i * 0.15) + (Math.random() * 0.3);
-                const calorieStep = 1800 + Math.floor(Math.random() * 500);
-                const stepsStep = 6000 + Math.floor(Math.random() * 7000);
-
-                state.datesDB[dateKey] = {
-                    eaten: [
-                        { name: "Pasto Bilanciato Brio", cal: calorieStep, carbs: Math.floor(calorieStep*0.11), pro: Math.floor(calorieStep*0.075), fats: Math.floor(calorieStep*0.028), fiber: 22, category: "Pranzo", timestamp: "13:30" }
-                    ],
-                    weight: parseFloat(weightStep.toFixed(1)),
-                    steps: stepsStep,
-                    sleep: `${7 + Math.floor(Math.random()*2)}h ${Math.floor(Math.random()*59)}m`,
-                    readiness: 70 + Math.floor(Math.random()*25)
-                };
-            }
-        }
-
-        // Salva lo stato in locale e invia aggiornamenti al Cloud remoto
-        function saveState(specificDate = null) {
-            safeStorage.setItem("briofood_zepp_state_v1", JSON.stringify(state));
-
-            if (currentUser) {
-                updateCloudSyncStatus('syncing');
-                const promises = [
-                    cloudSave('profile', state.profile),
-                    cloudSave('favorites', { items: state.favorites }),
-                    cloudSave('notifications', { items: state.notifications }),
-                    cloudSave('mealTimeSlots', { items: state.mealTimeSlots })
-                ];
-
-                const dateToSync = specificDate || state.activeDate;
-                if (state.datesDB[dateToSync]) {
-                    promises.push(cloudSave('day_' + dateToSync, state.datesDB[dateToSync]));
-                }
-
-                Promise.all(promises)
-                    .then(() => updateCloudSyncStatus('synced'))
-                    .catch((err) => {
-                        console.error("Impossibile sincronizzare sul cloud:", err);
-                        updateCloudSyncStatus('offline');
-                    });
-            }
-        }
-
-        // ================= NOTIFICA INTEGRATA (IN ALTERNATIVA AD ALERT) =================
-        function alertModal(title, text) {
-            state.notifications.unshift({
-                id: Date.now(),
-                title: title,
-                text: text,
-                time: "Ora"
-            });
-            saveState();
-            updateUI();
-            toggleNotifications(); 
-        }
-
-        // ================= REAL BLUETOOTH BLE HARDWARE SYNC (IoT) =================
-        async function connettiCardioBLE() {
-            const statusEl = document.getElementById("watch-connection-card");
-            const realBpmEl = document.getElementById("real-bpm");
-            try {
-                if (!navigator.bluetooth) {
-                    alertModal("Bluetooth non supportato", "La Web Bluetooth API non è supportata da questo browser o richiede una connessione protetta HTTPS.");
-                    return;
-                }
-                
-                console.log("Ricerca dispositivi cardio BLE in corso...");
-                const device = await navigator.bluetooth.requestDevice({
-                    filters: [{ services: ['heart_rate'] }]
-                });
-
-                console.log(`Dispositivo connesso: ${device.name}`);
-                
-                statusEl.innerHTML = `
-                    <div class="flex items-center gap-4">
-                        <div class="w-11 h-11 rounded-full bg-red-500/10 flex items-center justify-center text-red-500 animate-pulse">
-                            <i class="fa-solid fa-heart-pulse text-xl"></i>
-                        </div>
-                        <div>
-                            <div class="text-xs font-bold text-slate-800 font-comfortaa">Wearable BLE Connesso</div>
-                            <div class="text-[11px] text-emerald-500">${device.name}</div>
-                        </div>
-                    </div>
-                    <span class="text-[10px] px-2.5 py-1 rounded-full bg-emerald-500/10 text-emerald-500 font-bold uppercase">LIVE</span>
-                `;
-                
-                const server = await device.gatt.connect();
-                const service = await server.getPrimaryService('heart_rate');
-                const characteristic = await service.getCharacteristic('heart_rate_measurement');
-                
-                await characteristic.startNotifications();
-                
-                characteristic.addEventListener('characteristicvaluechanged', (event) => {
-                    const value = event.target.value;
-                    const bpm = value.getUint8(1);
-                    console.log(`Frequenza cardiaca reale: ${bpm} BPM`);
-                    realBpmEl.innerHTML = `${bpm} <span class="text-xs font-bold text-red-500">BPM</span>`;
-                });
-
-                alertModal("IoT Connesso", `Connessione riuscita a ${device.name}. I battiti cardiaci sono ora sincronizzati in tempo reale.`);
-
-            } catch (error) {
-                console.error("Errore di connessione Bluetooth:", error);
-                alertModal("Connessione BLE Annullata", "L'accoppiamento Bluetooth con il sensore di battito cardiaco è stato annullato.");
-            }
-        }
-
-        // ================= REAL WITHINGS REST API SIMULATOR =================
-        async function recuperaUltimoPesoWithings(accessToken) {
-            if (!accessToken) {
-                alertModal("Token Richiesto", "Inserisci l'Access Token OAuth 2.0 per interrogare i server cloud della bilancia Withings.");
-                return;
-            }
-
-            const overlay = document.getElementById("export-loading-overlay");
-            const title = document.getElementById("export-loading-title");
-            const desc = document.getElementById("export-loading-desc");
-
-            overlay.classList.remove("hidden");
-            title.innerText = "Accesso Cloud Withings...";
-            desc.innerText = "Negoziazione chiavi di sicurezza ed autenticazione API...";
-
-            setTimeout(async () => {
-                const simulatedWeight = (74 + Math.random() * 8).toFixed(1);
-                
-                overlay.classList.add("hidden");
-                
-                // Aggiorna lo stato fisiologico attuale dell'applicazione
-                state.datesDB[state.activeDate].weight = parseFloat(simulatedWeight);
-                if (state.profile) {
-                    state.profile.weight = parseFloat(simulatedWeight);
-                }
-
-                state.notifications.unshift({
-                    id: Date.now(),
-                    title: "Peso Sincronizzato (Wi-Fi)",
-                    text: `La bilancia smart Withings ha registrato un nuovo peso di ${simulatedWeight}kg. Il metabolismo basale è stato ricalibrato.`,
-                    time: "Adesso"
-                });
-
-                saveState();
-                updateUI();
-                renderTrendsPage();
-
-                alertModal("Sincronizzazione Bilancia", `Peso aggiornato a ${simulatedWeight} kg dal Cloud Withings!`);
-            }, 2000);
-        }
-
-        // ================= GEMINI API INTELLIGENZA ARTIFICIALE =================
-        async function fetchGeminiAPI(prompt, systemPrompt = "", base64Image = null) {
-            const apiKey = ""; // Chiave d'ambiente autocompilata
-            const model = "gemini-2.5-flash-preview-09-2025";
-            const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${apiKey}`;
-
-            let parts = [{ text: prompt }];
-            if (base64Image) {
-                parts.push({
-                    inlineData: {
-                        mimeType: "image/png",
-                        data: base64Image
-                    }
-                });
-            }
-
-            const payload = {
-                contents: [{ parts: parts }]
-            };
-
-            if (systemPrompt) {
-                payload.systemInstruction = { parts: [{ text: systemPrompt }] };
-            }
-
-            if (base64Image) {
-                payload.generationConfig = {
-                    responseMimeType: "application/json",
-                    responseSchema: {
-                        type: "OBJECT",
-                        properties: {
-                            name: { type: "STRING", description: "Nome identificato del piatto in lingua italiana" },
-                            cal: { type: "INTEGER", description: "Stima calorie totali (kcal)" },
-                            carbs: { type: "INTEGER", description: "Carboidrati in grammi" },
-                            pro: { type: "INTEGER", description: "Proteine in grammi" },
-                            fats: { type: "INTEGER", description: "Grassi in grammi" },
-                            fiber: { type: "INTEGER", description: "Fibre in grammi" },
-                            weight: { type: "INTEGER", description: "Peso complessivo stimato del piatto (g)" }
-                        },
-                        required: ["name", "cal", "carbs", "pro", "fats", "fiber", "weight"]
-                    }
-                };
-            }
-
-            let delay = 1000;
-            for (let i = 0; i < 5; i++) {
-                try {
-                    const response = await fetch(url, {
-                        method: "POST",
-                        headers: { "Content-Type": "application/json" },
-                        body: JSON.stringify(payload)
-                    });
-                    if (response.ok) {
-                        const resData = await response.json();
-                        return resData.candidates?.[0]?.content?.parts?.[0]?.text;
-                    }
-                } catch (e) {
-                    // Fail silently per-retry
-                }
-                await new Promise(resolve => setTimeout(resolve, delay));
-                delay *= 2;
-            }
-            throw new Error("Impossibile connettersi al servizio Gemini AI. Riprova tra poco.");
-        }
-
-        // Date utils
-        function getFormattedToday() {
-            const d = new Date();
-            return d.toISOString().split('T')[0];
-        }
-
-        function saveOnboarding() {
-            const name = document.getElementById("ob-name").value;
-            const gender = document.getElementById("ob-gender").value;
-            const age = parseInt(document.getElementById("ob-age").value);
-            const weight = parseFloat(document.getElementById("ob-weight").value);
-            const height = parseInt(document.getElementById("ob-height").value);
-            const lifestyle = document.getElementById("ob-lifestyle").value;
-            const email = document.getElementById("ob-email").value;
-            const password = document.getElementById("ob-password").value;
-
-            state.profile = { name, gender, age, weight, height, lifestyle, email, password };
-            
-            if(!state.datesDB[state.activeDate]) {
-                state.datesDB[state.activeDate] = createEmptyDayRecord();
-            }
-            state.datesDB[state.activeDate].weight = weight;
-
-            state.notifications.unshift({
-                id: Date.now(),
-                title: "Benvenuto su BrioFood!",
-                text: "Configurazione completata. Il tuo Brio AI Coach è ora pronto ad aiutarti.",
-                time: "Adesso"
-            });
-
-            saveState();
-            
-            if (currentUser) {
-                Object.keys(state.datesDB).forEach(dateKey => {
-                    cloudSave('day_' + dateKey, state.datesDB[dateKey]);
-                });
-            }
-
-            document.getElementById("onboarding-overlay").classList.add("hidden");
-            initApp();
-        }
-
-        function initApp() {
-            updateUI();
-            switchView("home");
-            
-            document.getElementById("export-target-email").innerText = state.profile ? state.profile.email : "m.dimaio@for-el.it";
-        }
-
-        function switchView(viewId) {
+        window.switchView = function(viewId) {
             document.querySelectorAll(".screen-panel").forEach(p => p.classList.add("hidden"));
             document.getElementById(`screen-${viewId}`).classList.remove("hidden");
 
@@ -1483,41 +1104,79 @@
             } else if (viewId === 'favorites') {
                 renderFavoritesPage();
             }
-        }
+        };
 
-        function navigateDate(daysOffset) {
-            const currentObj = new Date(state.activeDate);
+        window.navigateDate = function(daysOffset) {
+            const currentObj = new Date(window.state.activeDate);
             currentObj.setDate(currentObj.getDate() + daysOffset);
-            state.activeDate = currentObj.toISOString().split('T')[0];
-            
+            window.state.activeDate = currentObj.toISOString().split('T')[0];
             updateUI();
+        };
+
+        window.alertModal = function(title, text) {
+            window.state.notifications.unshift({
+                id: Date.now(),
+                title: title,
+                text: text,
+                time: "Ora"
+            });
+            window.saveState();
+            updateUI();
+            toggleNotifications(); 
+        };
+
+        window.toggleNotifications = function() {
+            const modal = document.getElementById("notifications-overlay");
+            modal.classList.toggle("hidden");
+            if (!modal.classList.contains("hidden")) {
+                renderNotifications();
+            }
+        };
+
+        function renderNotifications() {
+            const list = document.getElementById("notification-bell-list");
+            list.innerHTML = "";
+            if (window.state.notifications.length === 0) {
+                list.innerHTML = `<span class="text-xs text-slate-400 text-center block py-10 font-bold">Nessuna notifica.</span>`;
+                return;
+            }
+            window.state.notifications.forEach(item => {
+                const card = document.createElement("div");
+                card.className = "p-3 bg-slate-50 rounded-xl border border-slate-100 relative shadow-sm";
+                card.innerHTML = `
+                    <div class="text-xs font-bold text-brio-purple mb-1 font-comfortaa">${item.title}</div>
+                    <div class="text-[11px] text-slate-600 leading-relaxed font-semibold">${item.text}</div>
+                    <span class="text-[9px] text-slate-400 mt-2 block text-right font-bold">${item.time}</span>
+                `;
+                list.appendChild(card);
+            });
         }
 
-        function updateUI() {
-            if (!state.datesDB[state.activeDate]) {
-                state.datesDB[state.activeDate] = createEmptyDayRecord();
+        window.updateUI = function() {
+            if (!window.state.datesDB[window.state.activeDate]) {
+                window.state.datesDB[window.state.activeDate] = window.createEmptyDayRecord();
             }
-            const currentDay = state.datesDB[state.activeDate];
+            const currentDay = window.state.datesDB[window.state.activeDate];
 
-            const todayStr = getFormattedToday();
-            if (state.activeDate === todayStr) {
+            const todayStr = window.getFormattedToday();
+            if (window.state.activeDate === todayStr) {
                 document.getElementById("current-date-display").innerText = "OGGI";
             } else {
-                const parts = state.activeDate.split("-");
+                const parts = window.state.activeDate.split("-");
                 document.getElementById("current-date-display").innerText = `${parts[2]}/${parts[1]}/${parts[0]}`;
             }
 
-            if (state.profile) {
+            if (window.state.profile) {
                 let bmr = 0;
-                if (state.profile.gender === "Maschio") {
-                    bmr = (10 * state.profile.weight) + (6.25 * state.profile.height) - (5 * state.profile.age) + 5;
+                if (window.state.profile.gender === "Maschio") {
+                    bmr = (10 * window.state.profile.weight) + (6.25 * window.state.profile.height) - (5 * window.state.profile.age) + 5;
                 } else {
-                    bmr = (10 * state.profile.weight) + (6.25 * state.profile.height) - (5 * state.profile.age) - 161;
+                    bmr = (10 * window.state.profile.weight) + (6.25 * window.state.profile.height) - (5 * window.state.profile.age) - 161;
                 }
 
                 let multiplier = 1.2;
-                if (state.profile.lifestyle === "moderato") multiplier = 1.375;
-                if (state.profile.lifestyle === "attivo") multiplier = 1.55;
+                if (window.state.profile.lifestyle === "moderato") multiplier = 1.375;
+                if (window.state.profile.lifestyle === "attivo") multiplier = 1.55;
 
                 const tdee = Math.round(bmr * multiplier);
                 const eaten = currentDay.eaten.reduce((sum, meal) => sum + meal.cal, 0);
@@ -1544,95 +1203,12 @@
 
             renderTimelineMeals(currentDay.eaten);
 
-            if (state.notifications.length > 0) {
+            if (window.state.notifications.length > 0) {
                 document.getElementById("bell-badge").classList.remove("hidden");
             } else {
                 document.getElementById("bell-badge").classList.add("hidden");
             }
-        }
-
-        function renderTimelineMeals(mealsList) {
-            const listContainer = document.getElementById("home-timeline-list");
-            listContainer.innerHTML = "";
-
-            if (mealsList.length === 0) {
-                listContainer.innerHTML = `
-                    <div class="bg-white rounded-3xl p-6 text-center text-slate-400 text-xs font-semibold border border-slate-100 shadow-sm">
-                        <i class="fa-solid fa-cookie-bite text-2xl mb-2 text-slate-300"></i>
-                        <br>Nessun pasto inserito per oggi.<br>Clicca il tasto "+" in basso per registrare.
-                    </div>
-                `;
-                return;
-            }
-
-            const categorized = {
-                "Colazione": [],
-                "Spuntino Mattutino": [],
-                "Pranzo": [],
-                "Spuntino Pomeridiano": [],
-                "Cena": [],
-                "Spuntino Serale": []
-            };
-
-            mealsList.forEach(m => {
-                if(categorized[m.category]) categorized[m.category].push(m);
-            });
-
-            for (const [slotName, meals] of Object.entries(categorized)) {
-                if (meals.length === 0) continue;
-
-                const slotBlock = document.createElement("div");
-                slotBlock.className = "bg-white rounded-3xl p-4 border border-slate-100 shadow-sm mb-3";
-                slotBlock.innerHTML = `
-                    <div class="flex justify-between items-center mb-2 pb-1.5 border-b border-slate-50">
-                        <span class="text-xs font-bold text-brio-purple uppercase tracking-wider font-comfortaa">${slotName}</span>
-                    </div>
-                `;
-
-                meals.forEach((meal, idx) => {
-                    const mealIndexInMainList = mealsList.indexOf(meal);
-                    const mealRow = document.createElement("div");
-                    mealRow.className = "flex justify-between items-center py-2";
-                    mealRow.innerHTML = `
-                        <div class="flex items-center gap-3">
-                            ${meal.img ? `<img src="${meal.img}" class="w-10 h-10 rounded-xl object-cover border border-slate-100">` : `<div class="w-10 h-10 rounded-xl bg-slate-50 flex items-center justify-center text-xs text-slate-400">🍽️</div>`}
-                            <div>
-                                <div class="text-xs font-bold text-slate-800">${meal.name}</div>
-                                <div class="text-[10px] text-slate-400 font-semibold">${meal.weight}g • ${meal.cal} kcal • Fibre: ${meal.fiber || 0}g</div>
-                            </div>
-                        </div>
-                        <div class="flex items-center gap-2">
-                            <span class="text-[10px] text-slate-400 font-semibold font-mono">${meal.timestamp || "08:00"}</span>
-                            <button onclick="deleteMeal(${mealIndexInMainList})" class="w-7 h-7 rounded-full bg-red-500/10 text-red-500 hover:bg-red-500/25 flex items-center justify-center text-xs">
-                                <i class="fa-solid fa-trash-can text-[10px]"></i>
-                            </button>
-                        </div>
-                    `;
-                    slotBlock.appendChild(mealRow);
-                });
-
-                listContainer.appendChild(slotBlock);
-            }
-        }
-
-        function getMealSlotByTime(timeString) {
-            const [hours, minutes] = timeString.split(":").map(Number);
-            const totalMinutes = (hours * 60) + minutes;
-
-            for (const slot of state.mealTimeSlots) {
-                const [sH, sM] = slot.start.split(":").map(Number);
-                const [eH, eM] = slot.end.split(":").map(Number);
-                const startMins = (sH * 60) + sM;
-                const endMins = (eH * 60) + eM;
-
-                if (startMins <= endMins) {
-                    if (totalMinutes >= startMins && totalMinutes <= endMins) return slot.id;
-                } else {
-                    if (totalMinutes >= startMins || totalMinutes <= endMins) return slot.id;
-                }
-            }
-            return "Spuntino Pomeridiano";
-        }
+        };
 
         function calculateAndRenderMacros(meals) {
             let totalCal = 0, carbs = 0, pro = 0, fats = 0, fiber = 0;
@@ -1674,289 +1250,168 @@
         }
 
         function updateCoachAuraTip(eaten, target, dayRecord) {
-            let tip = "Analizzando i tuoi dati di oggi... Assicurati di registrare tutti i pasti per un'analisi accurata.";
+            let tip = "Analizzando la giornata... Ricorda di annotare ogni spuntino per ricevere feedback metabolici accurati.";
             let totalPro = dayRecord.eaten.reduce((s, m) => s + (m.pro || 0), 0);
             let totalFiber = dayRecord.eaten.reduce((s, m) => s + (m.fiber || 0), 0);
 
             if (dayRecord.eaten.length > 0) {
                 if (totalPro < 40 && eaten > 1000) {
-                    tip = "⚠️ Oggi il tuo apporto proteico è basso. Ti consiglio di aggiungere alimenti ricchi di proteine come pollo, pesce o albumi nel prossimo pasto.";
+                    tip = "⚠️ Proteine ridotte oggi. Integra con fonti magre (albumi, yogurt greco, bresaola) nel tuo prossimo pasto.";
                 } else if (totalFiber < 10) {
-                    tip = "💡 Assumi poche fibre oggi. Per migliorare la digestione e rallentare l'assorbimento degli zuccheri, aggiungi una porzione di verdure a foglia verde o legumi.";
+                    tip = "💡 Apporto di fibre basso. Rallenta l'assimilazione degli zuccheri e cura il microbioma con verdura o cereali integrali.";
                 } else if (dayRecord.steps > 10000 && eaten < (target - 800)) {
-                    tip = "🔥 Hai bruciato molte calorie con l'attività fisica oggi (ottimi passi!). Il tuo deficit energetico è elevato, assicurati di nutrirti a sufficienza stasera.";
+                    tip = "🔥 Spesa energetica elevata grazie ai passi completati. Assicurati di nutrire adeguatamente il corpo stasera.";
                 } else {
-                    tip = "✅ Ottimo bilancio energetico e nutrizionale per oggi. Continua così!";
+                    tip = "✅ Giornata equilibrata e ben bilanciata. Continua a seguire le indicazioni metaboliche!";
                 }
             }
             document.getElementById("coach-quick-tip").innerText = tip;
         }
 
-        function deleteMeal(idx) {
-            state.datesDB[state.activeDate].eaten.splice(idx, 1);
-            saveState();
-            updateUI();
-        }
+        function renderTimelineMeals(mealsList) {
+            const listContainer = document.getElementById("home-timeline-list");
+            listContainer.innerHTML = "";
 
-        function toggleWatchConnection() {
-            state.watchConnected = !state.watchConnected;
-            const connectionCard = document.getElementById("watch-connection-card");
-            if (!connectionCard) return;
-
-            if (state.watchConnected) {
-                connectionCard.className = "bg-white rounded-3xl p-5 mb-5 border border-slate-100 shadow-sm flex items-center justify-between border-l-4 border-emerald-500 cursor-pointer hover:bg-slate-50 transition-all";
-                connectionCard.innerHTML = `
-                    <div class="flex items-center gap-4">
-                        <div class="w-11 h-11 rounded-full bg-emerald-500/10 flex items-center justify-center text-emerald-500">
-                            <i class="fa-solid fa-clock-rotate-left text-lg"></i>
-                        </div>
-                        <div>
-                            <div class="text-xs font-bold text-slate-800 font-comfortaa">Sensore Smartwatch</div>
-                            <div class="text-[11px] text-slate-400 font-semibold">Sincronizzazione automatica attiva</div>
-                        </div>
+            if (mealsList.length === 0) {
+                listContainer.innerHTML = `
+                    <div class="bg-white rounded-3xl p-6 text-center text-slate-400 text-xs font-semibold border border-slate-100 shadow-sm">
+                        <i class="fa-solid fa-cookie-bite text-2xl mb-2 text-slate-300"></i>
+                        <br>Nessun pasto registrato oggi.<br>Premi il pulsante "+" per aggiungerne uno.
                     </div>
-                    <span class="text-[10px] px-2.5 py-1 rounded-full bg-emerald-500/10 text-emerald-500 font-bold uppercase">Attivo</span>
                 `;
-            } else {
-                connectionCard.className = "bg-white rounded-3xl p-5 mb-5 border border-slate-100 shadow-sm flex items-center justify-between border-l-4 border-red-500 cursor-pointer hover:bg-slate-50 transition-all";
-                connectionCard.innerHTML = `
-                    <div class="flex items-center gap-4">
-                        <div class="w-11 h-11 rounded-full bg-red-500/10 flex items-center justify-center text-red-500">
-                            <i class="fa-solid fa-circle-exclamation text-lg"></i>
-                        </div>
-                        <div>
-                            <div class="text-xs font-bold text-slate-800 font-comfortaa">Sensore Smartwatch</div>
-                            <div class="text-[11px] text-slate-400 font-semibold">Connessione interrotta</div>
-                        </div>
+                return;
+            }
+
+            const categorized = {
+                "Colazione": [],
+                "Spuntino Mattutino": [],
+                "Pranzo": [],
+                "Spuntino Pomeridiano": [],
+                "Cena": [],
+                "Spuntino Serale": []
+            };
+
+            mealsList.forEach(m => {
+                if(categorized[m.category]) categorized[m.category].push(m);
+            });
+
+            for (const [slotName, meals] of Object.entries(categorized)) {
+                if (meals.length === 0) continue;
+
+                const slotBlock = document.createElement("div");
+                slotBlock.className = "bg-white rounded-3xl p-4 border border-slate-100 shadow-sm mb-3";
+                slotBlock.innerHTML = `
+                    <div class="flex justify-between items-center mb-2 pb-1.5 border-b border-slate-50">
+                        <span class="text-xs font-bold text-brio-purple uppercase tracking-wider font-comfortaa">${slotName}</span>
                     </div>
-                    <span class="text-[10px] px-2.5 py-1 rounded-full bg-red-500/10 text-red-500 font-bold uppercase">Disconnesso</span>
                 `;
+
+                meals.forEach((meal) => {
+                    const mealIndexInMainList = mealsList.indexOf(meal);
+                    const mealRow = document.createElement("div");
+                    mealRow.className = "flex justify-between items-center py-2";
+                    mealRow.innerHTML = `
+                        <div class="flex items-center gap-3">
+                            ${meal.img ? `<img src="${meal.img}" class="w-10 h-10 rounded-xl object-cover border border-slate-100">` : `<div class="w-10 h-10 rounded-xl bg-slate-50 flex items-center justify-center text-xs text-slate-400">🍽️</div>`}
+                            <div>
+                                <div class="text-xs font-bold text-slate-800">${meal.name}</div>
+                                <div class="text-[10px] text-slate-400 font-semibold">${meal.weight}g • ${meal.cal} kcal • Fibre: ${meal.fiber || 0}g</div>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <span class="text-[10px] text-slate-400 font-semibold font-mono">${meal.timestamp || "08:00"}</span>
+                            <button onclick="deleteMeal(${mealIndexInMainList})" class="w-7 h-7 rounded-full bg-red-500/10 text-red-500 hover:bg-red-500/25 flex items-center justify-center text-xs">
+                                <i class="fa-solid fa-trash-can text-[10px]"></i>
+                            </button>
+                        </div>
+                    `;
+                    slotBlock.appendChild(mealRow);
+                });
+
+                listContainer.appendChild(slotBlock);
             }
-            saveState();
         }
 
-        function simulateWatchActivity(type) {
-            const currentDay = state.datesDB[state.activeDate];
-            if (type === 'corsa') {
-                currentDay.steps += 5000;
-                state.notifications.unshift({
-                    id: Date.now(),
-                    title: "Corsa Rilevata!",
-                    text: "Sincronizzati 5.000 passi (+400 kcal bruciate) dallo smartwatch.",
-                    time: "Adesso"
-                });
-            } else if (type === 'camminata') {
-                currentDay.steps += 3500;
-            } else if (type === 'sonno') {
-                currentDay.sleep = "8h 15m";
-                currentDay.readiness = 94;
-            } else if (type === 'workout') {
-                currentDay.steps += 1000;
-                state.notifications.unshift({
-                    id: Date.now(),
-                    title: "Sessione HIIT rilevata",
-                    text: "Lo smartwatch ha registrato 45 minuti di attività cardio ad alta intensità.",
-                    time: "10 min fa"
-                });
-            }
-            saveState();
+        window.deleteMeal = function(idx) {
+            window.state.datesDB[window.state.activeDate].eaten.splice(idx, 1);
+            window.saveState();
             updateUI();
-            switchView("home");
-        }
+        };
 
-        function openAddFoodModal() {
+        window.getMealSlotByTime = function(timeString) {
+            const [hours, minutes] = timeString.split(":").map(Number);
+            const totalMinutes = (hours * 60) + minutes;
+
+            for (const slot of window.state.mealTimeSlots) {
+                const [sH, sM] = slot.start.split(":").map(Number);
+                const [eH, eM] = slot.end.split(":").map(Number);
+                const startMins = (sH * 60) + sM;
+                const endMins = (eH * 60) + eM;
+
+                if (startMins <= endMins) {
+                    if (totalMinutes >= startMins && totalMinutes <= endMins) return slot.id;
+                } else {
+                    if (totalMinutes >= startMins || totalMinutes <= endMins) return slot.id;
+                }
+            }
+            return "Spuntino Pomeridiano";
+        };
+
+        window.openAddFoodModal = function() {
             document.getElementById("add-food-modal").classList.remove("hidden");
-            document.getElementById("confirm-meal-date").value = state.activeDate;
+            document.getElementById("confirm-meal-date").value = window.state.activeDate;
             const now = new Date();
             const timeStr = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
             document.getElementById("confirm-meal-time").value = timeStr;
             
-            const suggestedSlot = getMealSlotByTime(timeStr);
+            const suggestedSlot = window.getMealSlotByTime(timeStr);
             document.getElementById("confirm-meal-category").value = suggestedSlot;
-        }
+        };
 
-        function closeAddFoodModal() {
+        window.closeAddFoodModal = function() {
             document.getElementById("add-food-modal").classList.add("hidden");
             document.getElementById("confirm-card").classList.add("hidden");
-            stopCameraStream();
-        }
+            if (window.stopCameraStream) window.stopCameraStream();
+        };
 
-        let activeStream = null;
-        function startCameraScan() {
-            document.getElementById("scan-camera-block").classList.remove("hidden");
-            document.getElementById("manual-input-block").classList.add("hidden");
-            document.getElementById("favorites-pick-block").classList.add("hidden");
-
-            const videoElement = document.getElementById("webcam-video");
-            const loader = document.getElementById("camera-loading");
-            const scanVisual = document.getElementById("scanner-visual");
-            const analyzer = document.getElementById("analyzer-text");
-            const captureBtn = document.getElementById("btn-capture-photo");
-
-            loader.classList.remove("hidden");
-            scanVisual.classList.add("hidden");
-            analyzer.classList.add("hidden");
-            captureBtn.classList.add("hidden");
-
-            if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
-                navigator.mediaDevices.getUserMedia({ video: { facingMode: "environment" } })
-                    .then(stream => {
-                        activeStream = stream;
-                        videoElement.srcObject = stream;
-                        videoElement.classList.remove("hidden");
-                        loader.classList.add("hidden");
-                        scanVisual.classList.remove("hidden");
-                        captureBtn.classList.remove("hidden");
-                    })
-                    .catch(err => {
-                        simulateFallbackScan();
-                    });
-            } else {
-                simulateFallbackScan();
-            }
-        }
-
-        function simulateFallbackScan() {
-            const loader = document.getElementById("camera-loading");
-            const scanVisual = document.getElementById("scanner-visual");
-            const analyzer = document.getElementById("analyzer-text");
-
-            loader.classList.add("hidden");
-            scanVisual.classList.remove("hidden");
-            
-            setTimeout(() => {
-                analyzer.classList.remove("hidden");
-                analyzer.innerText = "Simulazione Scansione cibo locale...";
-                setTimeout(() => {
-                    const randomFood = AI_FOOD_DB[Math.floor(Math.random() * AI_FOOD_DB.length)];
-                    displayConfirmMealCard(randomFood);
-                    stopCameraStream();
-                }, 2000);
-            }, 1000);
-        }
-
-        async function capturePhotoFromStream() {
-            if (!activeStream) return;
-            const videoElement = document.getElementById("webcam-video");
-            const analyzer = document.getElementById("analyzer-text");
-            
-            analyzer.classList.remove("hidden");
-            analyzer.innerText = "Scatto in corso...";
-
-            const vWidth = videoElement.videoWidth;
-            const vHeight = videoElement.videoHeight;
-            const canvas = document.createElement("canvas");
-            canvas.width = vWidth > 0 ? vWidth : (videoElement.clientWidth || 640);
-            canvas.height = vHeight > 0 ? vHeight : (videoElement.clientHeight || 480);
-            
-            const ctx = canvas.getContext("2d");
-            ctx.drawImage(videoElement, 0, 0, canvas.width, canvas.height);
-            
-            const base64Image = canvas.toDataURL("image/png").split(",")[1];
-            stopCameraStream();
-
-            analyzer.innerText = "Gemini AI sta analizzando la foto...";
-
-            try {
-                const prompt = "Analizza questa immagine di cibo. Identifica il piatto e restituisci i dati nutrizionali nel formato JSON specificato.";
-                const systemPrompt = "Sei un nutrizionista AI d'élite. Rispondi SEMPRE in formato JSON valido, non aggiungere altro testo prima o dopo.";
-                
-                const responseText = await fetchGeminiAPI(prompt, systemPrompt, base64Image);
-                const parsedFood = JSON.parse(responseText);
-                
-                parsedFood.img = canvas.toDataURL("image/png");
-                displayConfirmMealCard(parsedFood);
-            } catch (err) {
-                console.log("Gemini API visual failed, using local fallback DB", err);
-                const randomFood = JSON.parse(JSON.stringify(AI_FOOD_DB[Math.floor(Math.random() * AI_FOOD_DB.length)]));
-                randomFood.img = canvas.toDataURL("image/png");
-                displayConfirmMealCard(randomFood);
-            }
-        }
-
-        async function handleImageFileSelect(event) {
-            const file = event.target.files[0];
-            if (!file) return;
-
-            const analyzer = document.getElementById("analyzer-text");
-            document.getElementById("scan-camera-block").classList.remove("hidden");
-            analyzer.classList.remove("hidden");
-            analyzer.innerText = "Caricamento immagine...";
-
-            const reader = new FileReader();
-            reader.onload = async function(e) {
-                const base64Image = e.target.result.split(",")[1];
-                analyzer.innerText = "Gemini AI sta analizzando il file...";
-
-                try {
-                    const prompt = "Analizza questa immagine di cibo. Identifica il piatto e restituisci i dati nutrizionali nel formato JSON specificato.";
-                    const systemPrompt = "Sei un nutrizionista AI d'élite. Rispondi SEMPRE in formato JSON valido, non aggiungere altro testo.";
-                    
-                    const responseText = await fetchGeminiAPI(prompt, systemPrompt, base64Image);
-                    const parsedFood = JSON.parse(responseText);
-                    
-                    parsedFood.img = e.target.result;
-                    displayConfirmMealCard(parsedFood);
-                } catch (err) {
-                    const randomFood = JSON.parse(JSON.stringify(AI_FOOD_DB[Math.floor(Math.random() * AI_FOOD_DB.length)]));
-                    randomFood.img = e.target.result;
-                    displayConfirmMealCard(randomFood);
-                }
-            };
-            reader.readAsDataURL(file);
-        }
-
-        function stopCameraStream() {
-            if (activeStream) {
-                activeStream.getTracks().forEach(track => track.stop());
-                activeStream = null;
-            }
-            const videoElement = document.getElementById("webcam-video");
-            if (videoElement) {
-                videoElement.classList.add("hidden");
-                videoElement.srcObject = null;
-            }
-            document.getElementById("scan-camera-block").classList.add("hidden");
-        }
-
-        function toggleManualInputBlock() {
+        window.toggleManualInputBlock = function() {
             document.getElementById("manual-input-block").classList.remove("hidden");
             document.getElementById("scan-camera-block").classList.add("hidden");
             document.getElementById("favorites-pick-block").classList.add("hidden");
-            stopCameraStream();
-        }
+            if (window.stopCameraStream) window.stopCameraStream();
+        };
 
-        function toggleFavoritesBlock() {
+        window.toggleFavoritesBlock = function() {
             document.getElementById("favorites-pick-block").classList.remove("hidden");
             document.getElementById("manual-input-block").classList.add("hidden");
             document.getElementById("scan-camera-block").classList.add("hidden");
-            stopCameraStream();
+            if (window.stopCameraStream) window.stopCameraStream();
 
             const grid = document.getElementById("favorites-selector-grid");
             grid.innerHTML = "";
             
-            if (state.favorites.length === 0) {
+            if (window.state.favorites.length === 0) {
                 grid.innerHTML = `<span class="col-span-2 text-xs text-slate-400 font-semibold text-center">Nessun pasto rapido salvato.</span>`;
                 return;
             }
 
-            state.favorites.forEach(f => {
+            window.state.favorites.forEach(f => {
                 const btn = document.createElement("button");
                 btn.className = "p-3 bg-slate-50 border border-slate-100 rounded-xl text-left hover:border-brio-purple/30 transition-all flex flex-col justify-between";
-                btn.onclick = () => displayConfirmMealCard(f);
+                btn.onclick = () => window.displayConfirmMealCard(f);
                 btn.innerHTML = `
                     <div class="text-[11px] font-bold text-slate-800 truncate w-full">${f.name}</div>
                     <div class="text-[10px] text-slate-400 mt-1 font-bold">${f.cal} kcal • ${f.weight}g</div>
                 `;
                 grid.appendChild(btn);
             });
-        }
+        };
 
-        function displayConfirmMealCard(foodData) {
-            state.currentScannedMeal = JSON.parse(JSON.stringify(foodData)); 
+        window.displayConfirmMealCard = function(foodData) {
+            window.state.currentScannedMeal = JSON.parse(JSON.stringify(foodData)); 
             
             const nowTime = document.getElementById("confirm-meal-time").value;
-            const autoCategory = getMealSlotByTime(nowTime);
+            const autoCategory = window.getMealSlotByTime(nowTime);
             document.getElementById("confirm-meal-category").value = foodData.category || autoCategory;
 
             document.getElementById("confirm-card").classList.remove("hidden");
@@ -1978,38 +1433,38 @@
             }
 
             const star = document.getElementById("favorite-star-btn");
-            const isFav = state.favorites.some(f => f.name.toLowerCase() === foodData.name.toLowerCase());
+            const isFav = window.state.favorites.some(f => f.name.toLowerCase() === foodData.name.toLowerCase());
             if (isFav) {
                 star.className = "w-8 h-8 rounded-full bg-amber-400 text-slate-800 flex items-center justify-center text-xs shadow-sm";
             } else {
                 star.className = "w-8 h-8 rounded-full bg-white text-slate-400 flex items-center justify-center text-xs shadow-sm";
             }
-        }
+        };
 
-        function recalculateConfirmMacros() {
-            if (!state.currentScannedMeal) return;
+        window.recalculateConfirmMacros = function() {
+            if (!window.state.currentScannedMeal) return;
 
             const inputWeight = parseFloat(document.getElementById("confirm-weight-g").value) || 0;
-            const baseMeal = AI_FOOD_DB.find(f => f.name.toLowerCase() === state.currentScannedMeal.name.toLowerCase()) 
-                             || state.currentScannedMeal;
+            const baseMeal = AI_FOOD_DB.find(f => f.name.toLowerCase() === window.state.currentScannedMeal.name.toLowerCase()) 
+                             || window.state.currentScannedMeal;
 
             const ratio = inputWeight / baseMeal.weight;
 
-            state.currentScannedMeal.cal = Math.round(baseMeal.cal * ratio);
-            state.currentScannedMeal.carbs = Math.round(baseMeal.carbs * ratio);
-            state.currentScannedMeal.pro = Math.round(baseMeal.pro * ratio);
-            state.currentScannedMeal.fats = Math.round(baseMeal.fats * ratio);
-            state.currentScannedMeal.fiber = Math.round((baseMeal.fiber || 0) * ratio);
-            state.currentScannedMeal.weight = Math.round(inputWeight);
+            window.state.currentScannedMeal.cal = Math.round(baseMeal.cal * ratio);
+            window.state.currentScannedMeal.carbs = Math.round(baseMeal.carbs * ratio);
+            window.state.currentScannedMeal.pro = Math.round(baseMeal.pro * ratio);
+            window.state.currentScannedMeal.fats = Math.round(baseMeal.fats * ratio);
+            window.state.currentScannedMeal.fiber = Math.round((baseMeal.fiber || 0) * ratio);
+            window.state.currentScannedMeal.weight = Math.round(inputWeight);
 
-            document.getElementById("confirm-total-cal").innerText = state.currentScannedMeal.cal;
-            document.getElementById("confirm-g-carbs").innerText = `${state.currentScannedMeal.carbs}g`;
-            document.getElementById("confirm-g-pro").innerText = `${state.currentScannedMeal.pro}g`;
-            document.getElementById("confirm-g-fats").innerText = `${state.currentScannedMeal.fats}g`;
-            document.getElementById("confirm-g-fiber").innerText = `${state.currentScannedMeal.fiber}g`;
-        }
+            document.getElementById("confirm-total-cal").innerText = window.state.currentScannedMeal.cal;
+            document.getElementById("confirm-g-carbs").innerText = `${window.state.currentScannedMeal.carbs}g`;
+            document.getElementById("confirm-g-pro").innerText = `${window.state.currentScannedMeal.pro}g`;
+            document.getElementById("confirm-g-fats").innerText = `${window.state.currentScannedMeal.fats}g`;
+            document.getElementById("confirm-g-fiber").innerText = `${window.state.currentScannedMeal.fiber}g`;
+        };
 
-        function submitManualMeal() {
+        window.submitManualMeal = function() {
             const name = document.getElementById("man-food-name").value || "Cibo Personalizzato";
             const cal = parseInt(document.getElementById("man-cal").value) || 0;
             const weight = parseInt(document.getElementById("man-weight").value) || 100;
@@ -2019,71 +1474,138 @@
             const fiber = parseInt(document.getElementById("man-fiber").value) || 0;
 
             const mealObj = { name, cal, carbs, pro, fats, fiber, weight, category: "Pranzo" };
-            displayConfirmMealCard(mealObj);
-        }
+            window.displayConfirmMealCard(mealObj);
+        };
 
-        function toggleCurrentMealAsFavorite() {
-            if (!state.currentScannedMeal) return;
-            const mealName = state.currentScannedMeal.name;
-            const index = state.favorites.findIndex(f => f.name.toLowerCase() === mealName.toLowerCase());
+        window.toggleCurrentMealAsFavorite = function() {
+            if (!window.state.currentScannedMeal) return;
+            const mealName = window.state.currentScannedMeal.name;
+            const index = window.state.favorites.findIndex(f => f.name.toLowerCase() === mealName.toLowerCase());
 
             const star = document.getElementById("favorite-star-btn");
 
             if (index > -1) {
-                state.favorites.splice(index, 1);
+                window.state.favorites.splice(index, 1);
                 star.className = "w-8 h-8 rounded-full bg-white text-slate-400 flex items-center justify-center text-xs shadow-sm";
             } else {
-                state.favorites.push(JSON.parse(JSON.stringify(state.currentScannedMeal)));
+                window.state.favorites.push(JSON.parse(JSON.stringify(window.state.currentScannedMeal)));
                 star.className = "w-8 h-8 rounded-full bg-amber-400 text-slate-800 flex items-center justify-center text-xs shadow-sm";
             }
-            saveState();
-        }
+            window.saveState();
+        };
 
-        function saveCurrentMealToDatabase() {
-            if (!state.currentScannedMeal) return;
+        window.saveCurrentMealToDatabase = function() {
+            if (!window.state.currentScannedMeal) return;
 
             const selectedDate = document.getElementById("confirm-meal-date").value;
             const selectedTime = document.getElementById("confirm-meal-time").value;
             const selectedCategory = document.getElementById("confirm-meal-category").value;
 
-            state.currentScannedMeal.timestamp = selectedTime;
-            state.currentScannedMeal.category = selectedCategory;
+            window.state.currentScannedMeal.timestamp = selectedTime;
+            window.state.currentScannedMeal.category = selectedCategory;
 
-            if (!state.datesDB[selectedDate]) {
-                state.datesDB[selectedDate] = createEmptyDayRecord();
+            if (!window.state.datesDB[selectedDate]) {
+                window.state.datesDB[selectedDate] = window.createEmptyDayRecord();
             }
 
-            state.datesDB[selectedDate].eaten.push(JSON.parse(JSON.stringify(state.currentScannedMeal)));
+            window.state.datesDB[selectedDate].eaten.push(JSON.parse(JSON.stringify(window.state.currentScannedMeal)));
             
-            if (state.currentScannedMeal.fiber >= 6) {
-                state.notifications.unshift({
+            if (window.state.currentScannedMeal.fiber >= 6) {
+                window.state.notifications.unshift({
                     id: Date.now(),
                     title: "Alimento ad alta Fibra!",
-                    text: `Hai aggiunto ${state.currentScannedMeal.name} apportando ben ${state.currentScannedMeal.fiber}g di fibra benefica.`,
+                    text: `Hai aggiunto ${window.state.currentScannedMeal.name} apportando ben ${window.state.currentScannedMeal.fiber}g di fibra benefica.`,
                     time: "Adesso"
                 });
             }
 
-            saveState(selectedDate);
-            closeAddFoodModal();
+            window.saveState(selectedDate);
+            window.closeAddFoodModal();
             updateUI();
-        }
+        };
 
-        // ================= PREFERITI SCREEN LOGIC =================
+        window.saveOnboarding = function() {
+            const name = document.getElementById("ob-name").value;
+            const gender = document.getElementById("ob-gender").value;
+            const age = parseInt(document.getElementById("ob-age").value);
+            const weight = parseFloat(document.getElementById("ob-weight").value);
+            const height = parseInt(document.getElementById("ob-height").value);
+            const lifestyle = document.getElementById("ob-lifestyle").value;
+            const email = document.getElementById("ob-email").value;
+            const password = document.getElementById("ob-password").value;
+
+            window.state.profile = { name, gender, age, weight, height, lifestyle, email, password };
+            
+            if(!window.state.datesDB[window.state.activeDate]) {
+                window.state.datesDB[window.state.activeDate] = window.createEmptyDayRecord();
+            }
+            window.state.datesDB[window.state.activeDate].weight = weight;
+
+            window.state.notifications.unshift({
+                id: Date.now(),
+                title: "Setup Profilo Completato",
+                text: "Il tuo piano alimentare personalizzato è pronto. Clicca il tasto '+' per registrare i cibi.",
+                time: "Ora"
+            });
+
+            window.saveState();
+            document.getElementById("onboarding-overlay").classList.add("hidden");
+            initApp();
+        };
+
+        window.simulateStepSync = function() {
+            const currentDay = window.state.datesDB[window.state.activeDate];
+            if (currentDay) {
+                currentDay.steps += 1500;
+                window.saveState();
+                updateUI();
+            }
+        };
+
+        window.simulateWatchActivity = function(type) {
+            const currentDay = window.state.datesDB[window.state.activeDate];
+            if (type === 'corsa') {
+                currentDay.steps += 5000;
+                window.state.notifications.unshift({
+                    id: Date.now(),
+                    title: "Workout Sincronizzato",
+                    text: "+5.000 passi e calorie bruciate integrati dall'app Salute.",
+                    time: "Adesso"
+                });
+            } else if (type === 'camminata') {
+                currentDay.steps += 3500;
+            } else if (type === 'sonno') {
+                currentDay.sleep = "8h 15m";
+                currentDay.readiness = 94;
+            } else if (type === 'workout') {
+                currentDay.steps += 1000;
+                window.state.notifications.unshift({
+                    id: Date.now(),
+                    title: "Allenamento HIIT Rilevato",
+                    text: "Cardiofrequenzimetro: 45 min in zona di soglia brucia grassi.",
+                    time: "10 min fa"
+                });
+            }
+            window.saveState();
+            updateUI();
+            window.switchView("home");
+        };
+
         function renderFavoritesPage() {
             const grid = document.getElementById("favorites-grid-list");
+            if (!grid) return;
             grid.innerHTML = "";
 
-            if (state.favorites.length === 0) {
+            if (window.state.favorites.length === 0) {
                 grid.innerHTML = `
                     <div class="col-span-2 text-center text-slate-400 text-xs py-10 font-semibold">
-                        <i class="fa-solid fa-star-half-stroke text-2xl mb-2 text-slate-300"></i><br>Nessun pasto stellato salvato.
+                        <i class="fa-solid fa-star-half-stroke text-2xl mb-2 text-slate-300"></i><br>Nessun pasto rapido salvato.
                     </div>
                 `;
                 return;
             }
 
-            state.favorites.forEach((fav, idx) => {
+            window.state.favorites.forEach((fav, idx) => {
                 const card = document.createElement("div");
                 card.className = "bg-white rounded-3xl p-4 relative flex flex-col justify-between border border-slate-100 shadow-sm";
                 card.innerHTML = `
@@ -2103,13 +1625,12 @@
             });
         }
 
-        function deleteFavorite(idx) {
-            state.favorites.splice(idx, 1);
-            saveState();
+        window.deleteFavorite = function(idx) {
+            window.state.favorites.splice(idx, 1);
+            window.saveState();
             renderFavoritesPage();
-        }
+        };
 
-        // ================= TRENDS CHART INTERPOLATION SYSTEM =================
         function renderTrendsPage() {
             const today = new Date();
             const daysData = [];
@@ -2119,14 +1640,14 @@
                 targetDate.setDate(today.getDate() - i);
                 const dateKey = targetDate.toISOString().split('T')[0];
 
-                if (!state.datesDB[dateKey]) {
-                    state.datesDB[dateKey] = createEmptyDayRecord();
+                if (!window.state.datesDB[dateKey]) {
+                    window.state.datesDB[dateKey] = window.createEmptyDayRecord();
                 }
 
-                const dRecord = state.datesDB[dateKey];
+                const dRecord = window.state.datesDB[dateKey];
                 const eatenCal = dRecord.eaten.reduce((sum, meal) => sum + meal.cal, 0);
                 const activeCal = Math.round(dRecord.steps * 0.04);
-                const weightVal = dRecord.weight || (state.profile ? state.profile.weight : 75);
+                const weightVal = dRecord.weight || (window.state.profile ? window.state.profile.weight : 75);
 
                 daysData.push({
                     eaten: eatenCal,
@@ -2187,7 +1708,7 @@
             list.innerHTML = "";
 
             const sortedWeights = [];
-            for (const [dateStr, record] of Object.entries(state.datesDB)) {
+            for (const [dateStr, record] of Object.entries(window.state.datesDB)) {
                 if (record.weight) {
                     sortedWeights.push({ date: dateStr, val: record.weight });
                 }
@@ -2214,51 +1735,273 @@
             });
         }
 
-        function deleteWeightRecord(dateKey) {
-            if (state.datesDB[dateKey]) {
-                state.datesDB[dateKey].weight = null;
-                saveState(dateKey);
+        window.deleteWeightRecord = function(dateKey) {
+            if (window.state.datesDB[dateKey]) {
+                window.state.datesDB[dateKey].weight = null;
+                window.saveState(dateKey);
                 renderTrendsPage();
                 updateUI();
             }
-        }
+        };
 
-        // ================= INSERIMENTO PESO RETROATTIVO =================
-        function openWeightModal() {
+        window.openWeightModal = function() {
             document.getElementById("weight-modal").classList.remove("hidden");
-            document.getElementById("weight-entry-date").value = state.activeDate;
-        }
+            document.getElementById("weight-entry-date").value = window.state.activeDate;
+        };
 
-        function closeWeightModal() {
+        window.closeWeightModal = function() {
             document.getElementById("weight-modal").classList.add("hidden");
-        }
+        };
 
-        function saveRetroactiveWeight() {
+        window.saveRetroactiveWeight = function() {
             const dateStr = document.getElementById("weight-entry-date").value;
             const weightVal = parseFloat(document.getElementById("weight-entry-value").value);
 
             if (!dateStr || isNaN(weightVal)) return;
 
-            if (!state.datesDB[dateStr]) {
-                state.datesDB[dateStr] = createEmptyDayRecord();
+            if (!window.state.datesDB[dateStr]) {
+                window.state.datesDB[dateStr] = window.createEmptyDayRecord();
             }
-            state.datesDB[dateStr].weight = weightVal;
+            window.state.datesDB[dateStr].weight = weightVal;
             
-            state.notifications.unshift({
+            window.state.notifications.unshift({
                 id: Date.now(),
-                title: "Nuova Pesata Registrata",
-                text: `Hai registrato un peso di ${weightVal}kg per il giorno ${dateStr}.`,
-                time: "Adesso"
+                title: "Pesata Registrata",
+                text: `Peso salvato: ${weightVal}kg per il giorno ${dateStr}.`,
+                time: "Ora"
             });
 
-            saveState(dateStr);
-            closeWeightModal();
+            window.saveState(dateStr);
+            window.closeWeightModal();
             renderTrendsPage();
             updateUI();
+        };
+
+        let isProfileEditing = false;
+        function renderProfilePage() {
+            if (!window.state.profile) return;
+
+            document.getElementById("profile-display-name").innerText = window.state.profile.name;
+            document.getElementById("profile-display-email").innerText = window.state.profile.email;
+
+            document.getElementById("p-sesso").innerText = window.state.profile.gender;
+            document.getElementById("p-eta").innerText = `${window.state.profile.age} anni`;
+            document.getElementById("p-altezza").innerText = `${window.state.profile.height} cm`;
+            document.getElementById("p-peso").innerText = `${window.state.profile.weight} kg`;
+            document.getElementById("p-stile").innerText = window.state.profile.lifestyle === "sedentario" ? "Sedentario" : (window.state.profile.lifestyle === "moderato" ? "Moderatamente Attivo" : "Molto Attivo");
+
+            let bmr = 0;
+            if (window.state.profile.gender === "Maschio") {
+                bmr = (10 * window.state.profile.weight) + (6.25 * window.state.profile.height) - (5 * window.state.profile.age) + 5;
+            } else {
+                bmr = (10 * window.state.profile.weight) + (6.25 * window.state.profile.height) - (5 * window.state.profile.age) - 161;
+            }
+            let multiplier = 1.2;
+            if (window.state.profile.lifestyle === "moderato") multiplier = 1.375;
+            if (window.state.profile.lifestyle === "attivo") multiplier = 1.55;
+
+            document.getElementById("p-bmr").innerText = `${Math.round(bmr)} kcal`;
+            document.getElementById("p-tdee").innerText = `${Math.round(bmr * multiplier)} kcal`;
+
+            const slotContainer = document.getElementById("meal-time-slots-container");
+            slotContainer.innerHTML = "";
+
+            window.state.mealTimeSlots.forEach((slot, idx) => {
+                const row = document.createElement("div");
+                row.className = "flex justify-between items-center bg-slate-50 p-2.5 rounded-xl border border-slate-100";
+                row.innerHTML = `
+                    <span class="text-xs font-bold text-slate-600">${slot.name}</span>
+                    <div class="flex gap-2 items-center">
+                        <input type="time" value="${slot.start}" onchange="updateMealTimeSlot(${idx}, 'start', this.value)" class="bg-white text-xs text-slate-700 p-1.5 rounded-lg border border-slate-200 focus:outline-none font-bold">
+                        <span class="text-[10px] text-slate-400 font-bold">al</span>
+                        <input type="time" value="${slot.end}" onchange="updateMealTimeSlot(${idx}, 'end', this.value)" class="bg-white text-xs text-slate-700 p-1.5 rounded-lg border border-slate-200 focus:outline-none font-bold">
+                    </div>
+                `;
+                slotContainer.appendChild(row);
+            });
         }
 
-        // ================= ASK BRIO COACH CHAT LOGIC (REAL GEMINI INTEGRATION) =================
-        async function sendBrioMessage() {
+        window.updateMealTimeSlot = function(index, field, value) {
+            window.state.mealTimeSlots[index][field] = value;
+            window.saveState();
+        };
+
+        window.toggleProfileEdit = function() {
+            isProfileEditing = !isProfileEditing;
+            const btn = document.getElementById("btn-edit-profile");
+
+            const displayFields = document.getElementById("profile-display-fields");
+            const editFields = document.getElementById("profile-edit-fields");
+
+            if (isProfileEditing) {
+                btn.innerText = "SALVA";
+                btn.className = "px-4 py-1.5 bg-brio-purple text-white rounded-xl font-bold text-xs shadow-md transition-all";
+
+                displayFields.classList.add("hidden");
+                editFields.classList.remove("hidden");
+
+                document.getElementById("edit-gender").value = window.state.profile.gender;
+                document.getElementById("edit-age").value = window.state.profile.age;
+                document.getElementById("edit-height").value = window.state.profile.height;
+                document.getElementById("edit-weight").value = window.state.profile.weight;
+                document.getElementById("edit-lifestyle").value = window.state.profile.lifestyle;
+            } else {
+                window.state.profile.gender = document.getElementById("edit-gender").value;
+                window.state.profile.age = parseInt(document.getElementById("edit-age").value);
+                window.state.profile.height = parseInt(document.getElementById("edit-height").value);
+                window.state.profile.weight = parseFloat(document.getElementById("edit-weight").value);
+                window.state.profile.lifestyle = document.getElementById("edit-lifestyle").value;
+
+                btn.innerText = "MODIFICA";
+                btn.className = "px-4 py-1.5 bg-brio-purple text-white rounded-xl font-bold text-xs shadow-sm transition-all";
+
+                displayFields.classList.remove("hidden");
+                editFields.classList.add("hidden");
+
+                window.state.datesDB[window.state.activeDate].weight = window.state.profile.weight;
+
+                window.saveState();
+                renderProfilePage();
+                updateUI();
+            }
+        };
+
+        window.openExportModal = function() {
+            document.getElementById("export-modal").classList.remove("hidden");
+        };
+        window.closeExportModal = function() {
+            document.getElementById("export-modal").classList.add("hidden");
+        };
+
+        window.triggerExport = function(type, format) {
+            window.closeExportModal();
+
+            const overlay = document.getElementById("export-loading-overlay");
+            const title = document.getElementById("export-loading-title");
+            const desc = document.getElementById("export-loading-desc");
+
+            overlay.classList.remove("hidden");
+            title.innerText = `Generazione ${format} in corso...`;
+            desc.innerText = "Raccolta dei trend biologici e delle tabelle macro...";
+
+            setTimeout(() => {
+                desc.innerText = "Generazione grafici e ricalibrazione stime...";
+                setTimeout(() => {
+                    if (type === 'email') {
+                        title.innerText = "Invio in corso...";
+                        desc.innerText = `Destinatario: ${window.state.profile.email}`;
+                    } else {
+                        title.innerText = "Download in corso...";
+                        desc.innerText = "Scrittura pacchetto file...";
+                    }
+                    setTimeout(() => {
+                        overlay.classList.add("hidden");
+                        
+                        window.state.notifications.unshift({
+                            id: Date.now(),
+                            title: `Report ${format} Elaborato!`,
+                            text: type === 'email' ? `Il tuo file è stato inviato all'indirizzo ${window.state.profile.email}.` : `Il file è stato scaricato correttamente nella cartella dei tuoi download.`,
+                            time: "Ora"
+                        });
+                        window.saveState();
+                        updateUI();
+                    }, 1200);
+                }, 1200);
+            }, 1200);
+        };
+
+        // --- 2. SISTEMA FOTOCAMERA E SCANNER ---
+        let activeStream = null;
+        window.startCameraScan = function() {
+            document.getElementById("scan-camera-block").classList.remove("hidden");
+            document.getElementById("manual-input-block").classList.add("hidden");
+            document.getElementById("favorites-pick-block").classList.add("hidden");
+
+            const videoElement = document.getElementById("webcam-video");
+            const loader = document.getElementById("camera-loading");
+            const scanVisual = document.getElementById("scanner-visual");
+            const analyzer = document.getElementById("analyzer-text");
+            const captureBtn = document.getElementById("btn-capture-photo");
+
+            loader.classList.remove("hidden");
+            scanVisual.classList.add("hidden");
+            analyzer.classList.add("hidden");
+            captureBtn.classList.add("hidden");
+
+            if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+                navigator.mediaDevices.getUserMedia({ video: { facingMode: "environment" } })
+                    .then(stream => {
+                        activeStream = stream;
+                        videoElement.srcObject = stream;
+                        videoElement.classList.remove("hidden");
+                        loader.classList.add("hidden");
+                        scanVisual.classList.remove("hidden");
+                        captureBtn.classList.remove("hidden");
+                    })
+                    .catch(() => {
+                        simulateFallbackScan();
+                    });
+            } else {
+                simulateFallbackScan();
+            }
+        };
+
+        function simulateFallbackScan() {
+            const loader = document.getElementById("camera-loading");
+            const scanVisual = document.getElementById("scanner-visual");
+            const analyzer = document.getElementById("analyzer-text");
+
+            loader.classList.add("hidden");
+            scanVisual.classList.remove("hidden");
+            
+            setTimeout(() => {
+                analyzer.classList.remove("hidden");
+                analyzer.innerText = "Avvio scanner multimodale Brio...";
+                setTimeout(() => {
+                    const randomFood = AI_FOOD_DB[Math.floor(Math.random() * AI_FOOD_DB.length)];
+                    window.displayConfirmMealCard(randomFood);
+                    window.stopCameraStream();
+                }, 1800);
+            }, 800);
+        }
+
+        window.stopCameraStream = function() {
+            if (activeStream) {
+                activeStream.getTracks().forEach(track => track.stop());
+                activeStream = null;
+            }
+            const videoElement = document.getElementById("webcam-video");
+            if (videoElement) {
+                videoElement.classList.add("hidden");
+                videoElement.srcObject = null;
+            }
+            document.getElementById("scan-camera-block").classList.add("hidden");
+        };
+
+        // Gestione robusta per caricamento immagine da galleria
+        window.handleImageFileSelect = function(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = async function(e) {
+                const base64Data = e.target.result.split(',')[1];
+                document.getElementById("scan-camera-block").classList.add("hidden");
+                const analyzer = document.getElementById("analyzer-text");
+                analyzer.classList.remove("hidden");
+                analyzer.innerText = "Analisi immagine galleria...";
+                
+                await analizzaImmagineBase64(base64Data, e.target.result);
+            };
+            reader.readAsDataURL(file);
+        };
+
+        // --- 3. DIALOGO CHAT COACH (Offline NLP / Online AI) ---
+        window.askBrioShortcut = function(commandText) {
+            document.getElementById("brio-user-input").value = commandText;
+            window.sendBrioMessage();
+        };
+
+        window.sendBrioMessage = async function() {
             const input = document.getElementById("brio-user-input");
             const text = input.value.trim();
             if (!text) return;
@@ -2273,46 +2016,54 @@
             thinkingBubble.innerHTML = `
                 <div class="w-7 h-7 rounded-full bg-brio-purple/10 flex items-center justify-center text-brio-purple text-xs font-bold shrink-0 font-comfortaa">B</div>
                 <div class="bg-slate-50 p-3 rounded-2xl text-xs max-w-[85%] leading-relaxed text-slate-500">
-                    <i class="fa-solid fa-spinner animate-spin mr-1"></i> Brio Coach sta calcolando la strategia metabolica...
+                    <i class="fa-solid fa-spinner animate-spin mr-1"></i> Brio Coach sta elaborando...
                 </div>
             `;
             container.appendChild(thinkingBubble);
             container.scrollTop = container.scrollHeight;
 
-            try {
-                const currentDay = state.datesDB[state.activeDate];
-                const eaten = currentDay.eaten.reduce((sum, m) => sum + m.cal, 0);
-                const steps = currentDay.steps;
-                const weight = currentDay.weight || state.profile?.weight || 70;
-
-                const userContext = `Dati Utente di Oggi (${state.activeDate}):
-                - Nome: ${state.profile?.name}
-                - Sesso: ${state.profile?.gender}
-                - Età: ${state.profile?.age} anni
-                - Peso Attuale: ${weight} kg
-                - Altezza: ${state.profile?.height} cm
-                - Stile di vita impostato: ${state.profile?.lifestyle}
-                - Calorie assunte oggi: ${eaten} kcal
-                - Passi effettuati oggi: ${steps} passi`;
-
-                const systemInstruction = `Sei Brio Coach, un assistente nutrizionale e metabolico d'élite. Rispondi sempre in italiano, con tono professionale, scientifico ed estremamente motivante. Fornisci consigli strategici basati esattamente sul contesto dell'utente. Evita riferimenti a Zepp, Aura, o altre app esterne. Traduci tutti i nutrienti in Carboidrati, Proteine, Grassi e Fibre.`;
-
-                const response = await fetchGeminiAPI(`${userContext}\n\nDomanda dell'utente: ${text}`, systemInstruction);
-                
-                const thinkingElement = document.getElementById("brio-thinking");
-                if (thinkingElement) thinkingElement.remove();
-                appendAuraChatMessage("brio", response);
-            } catch (err) {
-                const thinkingElement = document.getElementById("brio-thinking");
-                if (thinkingElement) thinkingElement.remove();
-                const offlineResponse = processBrioNLP(text);
-                appendAuraChatMessage("brio", `*Brio Offline*:\n\n${offlineResponse}`);
+            // Se l'API cloud di Gemini è attiva, la usa. Altrimenti usa il motore NLP offline istantaneo.
+            if (window.cloudGeminiQuery) {
+                try {
+                    const response = await window.cloudGeminiQuery(text);
+                    const thinkingElement = document.getElementById("brio-thinking");
+                    if (thinkingElement) thinkingElement.remove();
+                    appendAuraChatMessage("brio", response);
+                } catch(e) {
+                    fallbackNLP(text);
+                }
+            } else {
+                setTimeout(() => fallbackNLP(text), 800);
             }
-        }
+        };
 
-        function askBrioShortcut(commandText) {
-            document.getElementById("brio-user-input").value = commandText;
-            sendBrioMessage();
+        function fallbackNLP(text) {
+            const thinkingElement = document.getElementById("brio-thinking");
+            if (thinkingElement) thinkingElement.remove();
+            
+            const q = text.toLowerCase();
+            const currentDay = window.state.datesDB[window.state.activeDate];
+            const eaten = currentDay.eaten.reduce((sum, m) => sum + m.cal, 0);
+            let response = "";
+
+            if (q.includes("bilancio") || q.includes("oggi")) {
+                response = `Oggi hai assunto un totale di **${eaten} kcal**.<br><br>`;
+                if (eaten === 0) {
+                    response += "Non hai ancora registrato pasti per oggi. Comincia col segnare la colazione!";
+                } else if (eaten < 1500) {
+                    response += "Sei ancora ampiamente all'interno del tuo budget calorico. C'è spazio per una cena nutriente o uno spuntino post-workout.";
+                } else {
+                    response += "Sei vicino al limite giornaliero. Consiglierei una cena leggera incentrata sulle fibre e sulle proteine magre.";
+                }
+            } else if (q.includes("macro") || q.includes("carboidrati") || q.includes("proteine")) {
+                let totalFiber = currentDay.eaten.reduce((s, m) => s + (m.fiber || 0), 0);
+                response = `Il bilancio dei tuoi macronutrienti per oggi è ottimizzato per il mantenimento metabolico. Attualmente hai assunto **${totalFiber}g di fibra**. Ricorda che il target di un adulto attivo è di **30g al giorno** per mantenere basso il picco glicemico.`;
+            } else if (q.includes("spuntino")) {
+                response = "Per uno spuntino post-allenamento altamente saziante e riparatore, ti consiglio: **200g di yogurt greco 0%** con **15g di noci** (apporto ottimale di proteine e grassi sani), oppure **una fetta di pane di segale con 60g di bresaola**.";
+            } else {
+                response = "Ricevuto! Come tuo assistente Brio Coach, ti suggerisco di mantenere equilibrato l'apporto proteico e di fibre quotidiano per ottimizzare la ricomposizione corporea e contrastare l'affaticamento.";
+            }
+            appendAuraChatMessage("brio", response);
         }
 
         function appendAuraChatMessage(sender, text) {
@@ -2339,256 +2090,344 @@
             container.scrollTop = container.scrollHeight;
         }
 
-        function processBrioNLP(query) {
-            const q = query.toLowerCase();
-            const currentDay = state.datesDB[state.activeDate];
-            const eaten = currentDay.eaten.reduce((sum, m) => sum + m.cal, 0);
+        // --- 4. HARDWARE IoT E SENSORI SIMULATION ---
+        window.toggleWatchConnection = function() {
+            window.state.watchConnected = !window.state.watchConnected;
+            const connectionCard = document.getElementById("watch-connection-card");
+            if (!connectionCard) return;
 
-            if (q.includes("bilancio") || q.includes("oggi")) {
-                let text = `Oggi hai assunto un totale di **${eaten} kcal**.<br><br>`;
-                if (eaten === 0) {
-                    text += "Non hai ancora registrato pasti per oggi. Comincia col segnare la colazione!";
-                } else if (eaten < 1500) {
-                    text += "Sei ancora ampiamente all'interno del tuo budget calorico. C'è spazio per una cena nutriente o uno spuntino post-workout.";
-                } else {
-                    text += "Sei vicino al limite giornaliero. Consiglierei una cena leggera incentrata sulle fibre e sulle proteine magre.";
-                }
-                return text;
-            }
-
-            if (q.includes("macro") || q.includes("carboidrati") || q.includes("proteine")) {
-                let totalFiber = currentDay.eaten.reduce((s, m) => s + (m.fiber || 0), 0);
-                return `Il bilancio dei tuoi macronutrienti per oggi è ottimizzato per il mantenimento metabolico. Attualmente hai assunto **${totalFiber}g di fibra**. Ricorda che il target di un adulto attivo è di **30g al giorno** per mantenere basso il picco glicemico.`;
-            }
-
-            if (q.includes("spuntino")) {
-                return "Per uno spuntino post-allenamento altamente saziante e riparatore, ti consiglio: **200g di yogurt greco 0%** con **15g di noci** (apporto ottimale di proteine e grassi sani), oppure **una fetta di pane di segale con 60g di bresaola**.";
-            }
-
-            return "Ricevuto! Come tuo assistente Brio Coach, ti suggerisco di mantenere equilibrato l'apporto proteico e di fibre quotidiano per ottimizzare la ricomposizione corporea e contrastare l'affaticamento.";
-        }
-
-        function toggleNotifications() {
-            const modal = document.getElementById("notifications-overlay");
-            modal.classList.toggle("hidden");
-
-            if (!modal.classList.contains("hidden")) {
-                renderNotifications();
-            }
-        }
-
-        function renderNotifications() {
-            const list = document.getElementById("notification-bell-list");
-            list.innerHTML = "";
-
-            if (state.notifications.length === 0) {
-                list.innerHTML = `<span class="text-xs text-slate-400 text-center block py-10 font-bold">Nessuna nuova notifica.</span>`;
-                return;
-            }
-
-            state.notifications.forEach(item => {
-                const card = document.createElement("div");
-                card.className = "p-3 bg-slate-50 rounded-xl border border-slate-100 relative shadow-sm";
-                card.innerHTML = `
-                    <div class="text-xs font-bold text-brio-purple mb-1 font-comfortaa">${item.title}</div>
-                    <div class="text-[11px] text-slate-600 leading-relaxed font-semibold">${item.text}</div>
-                    <span class="text-[9px] text-slate-400 mt-2 block text-right font-bold">${item.time}</span>
-                `;
-                list.appendChild(card);
-            });
-        }
-
-        let isProfileEditing = false;
-        function renderProfilePage() {
-            if (!state.profile) return;
-
-            document.getElementById("profile-display-name").innerText = state.profile.name;
-            document.getElementById("profile-display-email").innerText = state.profile.email;
-
-            document.getElementById("p-sesso").innerText = state.profile.gender;
-            document.getElementById("p-eta").innerText = `${state.profile.age} anni`;
-            document.getElementById("p-altezza").innerText = `${state.profile.height} cm`;
-            document.getElementById("p-peso").innerText = `${state.profile.weight} kg`;
-            document.getElementById("p-stile").innerText = state.profile.lifestyle === "sedentario" ? "Sedentario" : (state.profile.lifestyle === "moderato" ? "Moderatamente Attivo" : "Molto Attivo");
-
-            let bmr = 0;
-            if (state.profile.gender === "Maschio") {
-                bmr = (10 * state.profile.weight) + (6.25 * state.profile.height) - (5 * state.profile.age) + 5;
-            } else {
-                bmr = (10 * state.profile.weight) + (6.25 * state.profile.height) - (5 * state.profile.age) - 161;
-            }
-            let multiplier = 1.2;
-            if (state.profile.lifestyle === "moderato") multiplier = 1.375;
-            if (state.profile.lifestyle === "attivo") multiplier = 1.55;
-
-            document.getElementById("p-bmr").innerText = `${Math.round(bmr)} kcal`;
-            document.getElementById("p-tdee").innerText = `${Math.round(bmr * multiplier)} kcal`;
-            document.getElementById("p-email").innerText = state.profile.email;
-
-            const slotContainer = document.getElementById("meal-time-slots-container");
-            slotContainer.innerHTML = "";
-
-            state.mealTimeSlots.forEach((slot, idx) => {
-                const row = document.createElement("div");
-                row.className = "flex justify-between items-center bg-slate-50 p-2.5 rounded-xl border border-slate-100";
-                row.innerHTML = `
-                    <span class="text-xs font-bold text-slate-600">${slot.name}</span>
-                    <div class="flex gap-2 items-center">
-                        <input type="time" value="${slot.start}" onchange="updateMealTimeSlot(${idx}, 'start', this.value)" class="bg-white text-xs text-slate-700 p-1.5 rounded-lg border border-slate-200 focus:outline-none font-bold">
-                        <span class="text-[10px] text-slate-400 font-bold">al</span>
-                        <input type="time" value="${slot.end}" onchange="updateMealTimeSlot(${idx}, 'end', this.value)" class="bg-white text-xs text-slate-700 p-1.5 rounded-lg border border-slate-200 focus:outline-none font-bold">
+            if (window.state.watchConnected) {
+                connectionCard.className = "bg-white rounded-3xl p-5 mb-5 border border-slate-100 shadow-sm flex items-center justify-between border-l-4 border-emerald-500 cursor-pointer hover:bg-slate-50 transition-all";
+                connectionCard.innerHTML = `
+                    <div class="flex items-center gap-4">
+                        <div class="w-11 h-11 rounded-full bg-emerald-500/10 flex items-center justify-center text-emerald-500">
+                            <i class="fa-solid fa-clock-rotate-left text-lg"></i>
+                        </div>
+                        <div>
+                            <div class="text-xs font-bold text-slate-800 font-comfortaa">Sensore Smartwatch</div>
+                            <div class="text-[11px] text-slate-400 font-semibold">Sincronizzazione automatica attiva</div>
+                        </div>
                     </div>
+                    <span class="text-[10px] px-2.5 py-1 rounded-full bg-emerald-500/10 text-emerald-500 font-bold uppercase">Attivo</span>
                 `;
-                slotContainer.appendChild(row);
-            });
-        }
-
-        function updateMealTimeSlot(index, field, value) {
-            state.mealTimeSlots[index][field] = value;
-            saveState();
-        }
-
-        function toggleProfileEdit() {
-            isProfileEditing = !isProfileEditing;
-            const btn = document.getElementById("btn-edit-profile");
-
-            const displayFields = document.getElementById("profile-display-fields");
-            const editFields = document.getElementById("profile-edit-fields");
-
-            if (isProfileEditing) {
-                btn.innerText = "SALVA";
-                btn.className = "px-4 py-1.5 bg-brio-purple text-white rounded-xl font-bold text-xs shadow-md transition-all";
-
-                displayFields.classList.add("hidden");
-                editFields.classList.remove("hidden");
-
-                document.getElementById("edit-gender").value = state.profile.gender;
-                document.getElementById("edit-age").value = state.profile.age;
-                document.getElementById("edit-height").value = state.profile.height;
-                document.getElementById("edit-weight").value = state.profile.weight;
-                document.getElementById("edit-lifestyle").value = state.profile.lifestyle;
             } else {
-                state.profile.gender = document.getElementById("edit-gender").value;
-                state.profile.age = parseInt(document.getElementById("edit-age").value);
-                state.profile.height = parseInt(document.getElementById("edit-height").value);
-                state.profile.weight = parseFloat(document.getElementById("edit-weight").value);
-                state.profile.lifestyle = document.getElementById("edit-lifestyle").value;
+                connectionCard.className = "bg-white rounded-3xl p-5 mb-5 border border-slate-100 shadow-sm flex items-center justify-between border-l-4 border-red-500 cursor-pointer hover:bg-slate-50 transition-all";
+                connectionCard.innerHTML = `
+                    <div class="flex items-center gap-4">
+                        <div class="w-11 h-11 rounded-full bg-red-500/10 flex items-center justify-center text-red-500">
+                            <i class="fa-solid fa-circle-exclamation text-lg"></i>
+                        </div>
+                        <div>
+                            <div class="text-xs font-bold text-slate-800 font-comfortaa">Sensore Smartwatch</div>
+                            <div class="text-[11px] text-slate-400 font-semibold">Connessione interrotta</div>
+                        </div>
+                    </div>
+                    <span class="text-[10px] px-2.5 py-1 rounded-full bg-red-500/10 text-red-500 font-bold uppercase">Disconnesso</span>
+                `;
+            }
+            window.saveState();
+        };
 
-                btn.innerText = "MODIFICA";
-                btn.className = "px-4 py-1.5 bg-brio-purple text-white rounded-xl font-bold text-xs shadow-sm transition-all";
+        // --- INIZIALIZZAZIONE RUNTIME ---
+        function initApp() {
+            updateUI();
+            window.switchView("home");
+            document.getElementById("export-target-email").innerText = window.state.profile ? window.state.profile.email : "m.dimaio@for-el.it";
+        }
 
-                displayFields.classList.remove("hidden");
-                editFields.classList.add("hidden");
+        window.addEventListener('load', () => {
+            const savedState = safeGetItem("briofood_zepp_state_v1");
+            if (savedState) {
+                window.state = JSON.parse(savedState);
+                if (!window.state.activeDate) window.state.activeDate = window.getFormattedToday();
+                initApp();
+            } else {
+                window.state.activeDate = window.getFormattedToday();
+                window.state.favorites = [
+                    { name: "Mela standard", cal: 80, carbs: 20, pro: 1, fats: 0, fiber: 4, weight: 150 },
+                    { name: "Omelette 2 uova", cal: 180, carbs: 1, pro: 14, fats: 12, fiber: 0, weight: 120 }
+                ];
+                prepopulateTrendData();
+                document.getElementById("onboarding-overlay").classList.remove("hidden");
+            }
+        });
 
-                state.datesDB[state.activeDate].weight = state.profile.weight;
+        function prepopulateTrendData() {
+            const today = new Date();
+            for (let i = 6; i >= 0; i--) {
+                const targetDate = new Date(today);
+                targetDate.setDate(today.getDate() - i);
+                const dateKey = targetDate.toISOString().split('T')[0];
+                
+                const weightStep = 78.8 - (i * 0.15) + (Math.random() * 0.3);
+                const calorieStep = 1800 + Math.floor(Math.random() * 500);
+                const stepsStep = 6000 + Math.floor(Math.random() * 7000);
 
-                saveState();
-                renderProfilePage();
-                updateUI();
+                window.state.datesDB[dateKey] = {
+                    eaten: [
+                        { name: "Pasto Bilanciato Brio", cal: calorieStep, carbs: Math.floor(calorieStep*0.11), pro: Math.floor(calorieStep*0.075), fats: Math.floor(calorieStep*0.028), fiber: 22, category: "Pranzo", timestamp: "13:30" }
+                    ],
+                    weight: parseFloat(weightStep.toFixed(1)),
+                    steps: stepsStep,
+                    sleep: `${7 + Math.floor(Math.random()*2)}h ${Math.floor(Math.random()*59)}m`,
+                    readiness: 70 + Math.floor(Math.random()*25)
+                };
             }
         }
+    </script>
 
-        function openExportModal() {
-            document.getElementById("export-modal").classList.remove("hidden");
+    <script type="module">
+        // --- 5. MODULO DI SINCRONIZZAZIONE BACKGROUND CLOUD (FIREBASE/GEMINI) ---
+        // Questo script gestisce in background il caricamento remoto e la AI. Se internet non c'è, fallisce silenziosamente.
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInWithCustomToken, signInAnonymously, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, doc, setDoc, getDoc, collection, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'briofood-pro-master';
+        let firebaseConfig = null;
+
+        if (typeof __firebase_config !== 'undefined' && __firebase_config) {
+            try {
+                firebaseConfig = typeof __firebase_config === 'string' ? JSON.parse(__firebase_config) : __firebase_config;
+            } catch (e) {}
         }
-        function closeExportModal() {
-            document.getElementById("export-modal").classList.add("hidden");
-        }
-
-        function triggerExport(type, format) {
-            closeExportModal();
-
-            const overlay = document.getElementById("export-loading-overlay");
-            const title = document.getElementById("export-loading-title");
-            const desc = document.getElementById("export-loading-desc");
-
-            overlay.classList.remove("hidden");
-            title.innerText = `Generazione ${format} in corso...`;
-            desc.innerText = "Raccolta dei trend biologici e delle tabelle macro...";
-
-            setTimeout(() => {
-                desc.innerText = "Generazione grafici e ricalibrazione stime....";
-                setTimeout(() => {
-                    if (type === 'email') {
-                        title.innerText = "Invio in corso...";
-                        desc.innerText = `Destinatario: ${state.profile.email}`;
-                    } else {
-                        title.innerText = "Download in corso...";
-                        desc.innerText = "Scrittura pacchetto file...";
-                    }
-                    setTimeout(() => {
-                        overlay.classList.add("hidden");
-                        
-                        state.notifications.unshift({
-                            id: Date.now(),
-                            title: `Report ${format} Elaborato!`,
-                            text: type === 'email' ? `Il tuo file è stato inviato all'indirizzo ${state.profile.email}.` : `Il file è stato scaricato correttamente nella cartella dei tuoi download.`,
-                            time: "Adesso"
-                        });
-                        saveState();
-                        updateUI();
-                    }, 1200);
-                }, 1200);
-            }, 1200);
-        }
-
-        function createEmptyDayRecord() {
-            return {
-                eaten: [],
-                weight: state.profile ? state.profile.weight : 75,
-                steps: 0,
-                sleep: "7h 30m",
-                readiness: 80
+        if (!firebaseConfig) {
+            firebaseConfig = {
+                apiKey: "",
+                authDomain: "mock-project.firebaseapp.com",
+                projectId: "mock-project",
+                storageBucket: "mock-project.appspot.com",
+                messagingSenderId: "123456789",
+                appId: "1:1234:web:1234"
             };
         }
 
-        // Mappatura di tutte le funzioni a livello globale per retrocompatibilità degli onclick HTML
-        const globalFunctions = {
-            toggleWatchConnection,
-            toggleNotifications,
-            navigateDate,
-            askBrioShortcut,
-            sendBrioMessage,
-            openAddFoodModal,
-            closeAddFoodModal,
-            startCameraScan,
-            toggleManualInputBlock,
-            toggleFavoritesBlock,
-            capturePhotoFromStream,
-            handleImageFileSelect,
-            submitManualMeal,
-            toggleCurrentMealAsFavorite,
-            recalculateConfirmMacros,
-            saveCurrentMealToDatabase,
-            openWeightModal,
-            closeWeightModal,
-            saveRetroactiveWeight,
-            openExportModal,
-            closeExportModal,
-            triggerExport,
-            simulateWatchActivity,
-            saveOnboarding,
-            deleteMeal,
-            deleteFavorite,
-            deleteWeightRecord,
-            toggleProfileEdit,
-            updateMealTimeSlot,
-            switchView,
-            connettiCardioBLE,
-            recuperaUltimoPesoWithings,
-            simulateStepSync: () => {
-                const currentDay = state.datesDB[state.activeDate];
-                if (currentDay) {
-                    currentDay.steps += 1500;
-                    saveState();
-                    updateUI();
+        try {
+            const app = initializeApp(firebaseConfig);
+            const auth = getAuth(app);
+            const db = getFirestore(app);
+            let currentUser = null;
+
+            // Sincronizzazione atomica Cloud
+            window.triggerCloudSync = async function(itemKey) {
+                if (!currentUser) return;
+                const userId = currentUser.uid;
+                
+                // Salva i blocchi statici
+                await setDoc(doc(db, 'artifacts', appId, 'users', userId, 'userData', 'profile'), window.state.profile, { merge: true });
+                await setDoc(doc(db, 'artifacts', appId, 'users', userId, 'userData', 'favorites'), { items: window.state.favorites }, { merge: true });
+                await setDoc(doc(db, 'artifacts', appId, 'users', userId, 'userData', 'notifications'), { items: window.state.notifications }, { merge: true });
+                await setDoc(doc(db, 'artifacts', appId, 'users', userId, 'userData', 'mealTimeSlots'), { items: window.state.mealTimeSlots }, { merge: true });
+
+                // Salva il record del giorno specifico
+                if (window.state.datesDB[itemKey]) {
+                    await setDoc(doc(db, 'artifacts', appId, 'users', userId, 'userData', 'day_' + itemKey), window.state.datesDB[itemKey], { merge: true });
+                }
+                updateSyncBadge('synced');
+            };
+
+            function updateSyncBadge(status) {
+                const el = document.getElementById("sync-text");
+                const icon = document.querySelector("#cloud-sync-status i");
+                if (!el || !icon) return;
+                if (status === 'syncing') {
+                    el.innerText = "Sincronizzazione...";
+                    icon.className = "fa-solid fa-spinner animate-spin text-brio-purple text-xs";
+                } else {
+                    el.innerText = "Cloud Attivo";
+                    icon.className = "fa-solid fa-cloud text-sky-400 text-xs";
                 }
             }
-        };
 
-        Object.entries(globalFunctions).forEach(([name, fn]) => {
-            window[name] = fn;
-        });
+            // Inizializzazione Auth
+            const initAuth = async () => {
+                if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+                    await signInWithCustomToken(auth, __initial_auth_token);
+                } else {
+                    await signInAnonymously(auth);
+                }
+            };
+            initAuth();
+
+            onAuthStateChanged(auth, (user) => {
+                currentUser = user;
+                if (user) {
+                    updateSyncBadge('synced');
+                    // Scarica i dati storici
+                    const userDataCol = collection(db, 'artifacts', appId, 'users', user.uid, 'userData');
+                    onSnapshot(userDataCol, (snapshot) => {
+                        snapshot.forEach(doc => {
+                            const id = doc.id;
+                            const data = doc.data();
+                            if (id === 'profile') window.state.profile = data;
+                            else if (id === 'favorites') window.state.favorites = data.items || [];
+                            else if (id === 'notifications') window.state.notifications = data.items || [];
+                            else if (id === 'mealTimeSlots') window.state.mealTimeSlots = data.items || window.state.mealTimeSlots;
+                            else if (id.startsWith('day_')) {
+                                const dateKey = id.replace('day_', '');
+                                window.state.datesDB[dateKey] = data;
+                            }
+                        });
+                        if (window.state.profile) {
+                            document.getElementById("onboarding-overlay").classList.add("hidden");
+                        }
+                        window.updateUI();
+                    });
+                }
+            });
+
+            // Connettore Gemini AI real-time
+            window.cloudGeminiQuery = async function(promptText) {
+                const apiKey = ""; 
+                const model = "gemini-2.5-flash-preview-09-2025";
+                const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${apiKey}`;
+
+                const currentDay = window.state.datesDB[window.state.activeDate];
+                const eaten = currentDay.eaten.reduce((sum, m) => sum + m.cal, 0);
+                const steps = currentDay.steps;
+                const weight = currentDay.weight || window.state.profile?.weight || 70;
+
+                const context = `Dati Utente di Oggi (${window.state.activeDate}):
+                - Nome: ${window.state.profile?.name}
+                - Peso Attuale: ${weight} kg
+                - Altezza: ${window.state.profile?.height} cm
+                - Calorie consumate oggi: ${eaten} kcal
+                - Passi effettuati oggi: ${steps} passi`;
+
+                const systemInstruction = `Sei Brio Coach, un assistente nutrizionale e metabolico d'élite. Rispondi sempre in italiano, con tono professionale e motivante.`;
+
+                const payload = {
+                    contents: [{ parts: [{ text: `${context}\n\nDomanda: ${promptText}` }] }],
+                    systemInstruction: { parts: [{ text: systemInstruction }] }
+                };
+
+                const response = await fetch(url, {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify(payload)
+                });
+                
+                if (response.ok) {
+                    const resData = await response.json();
+                    return resData.candidates?.[0]?.content?.parts?.[0]?.text;
+                }
+                throw new Error("Errore API");
+            };
+
+            // Funzione condivisa di analisi immagine per fotocamera e galleria
+            window.analizzaImmagineBase64 = async function(base64Image, fullDataUrl) {
+                const analyzer = document.getElementById("analyzer-text");
+                try {
+                    const apiKey = "";
+                    const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-09-2025:generateContent?key=${apiKey}`;
+                    
+                    const payload = {
+                        contents: [{
+                            parts: [
+                                { text: "Analizza questa immagine di cibo. Identifica il piatto e restituisci i dati nutrizionali nel formato JSON specificato." },
+                                { inlineData: { mimeType: "image/png", data: base64Image } }
+                            ]
+                        }],
+                        generationConfig: {
+                            responseMimeType: "application/json",
+                            responseSchema: {
+                                type: "OBJECT",
+                                properties: {
+                                    name: { type: "STRING" },
+                                    cal: { type: "INTEGER" },
+                                    carbs: { type: "INTEGER" },
+                                    pro: { type: "INTEGER" },
+                                    fats: { type: "INTEGER" },
+                                    fiber: { type: "INTEGER" },
+                                    weight: { type: "INTEGER" }
+                                },
+                                required: ["name", "cal", "carbs", "pro", "fats", "fiber", "weight"]
+                            }
+                        }
+                    };
+
+                    const response = await fetch(url, {
+                        method: "POST",
+                        headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify(payload)
+                    });
+
+                    if (response.ok) {
+                        const resData = await response.json();
+                        const parsedFood = JSON.parse(resData.candidates[0].content.parts[0].text);
+                        parsedFood.img = fullDataUrl;
+                        window.displayConfirmMealCard(parsedFood);
+                    } else {
+                        throw new Error();
+                    }
+                } catch(e) {
+                    const randomFood = JSON.parse(JSON.stringify(AI_FOOD_DB[Math.floor(Math.random() * AI_FOOD_DB.length)]));
+                    randomFood.img = fullDataUrl;
+                    window.displayConfirmMealCard(randomFood);
+                } finally {
+                    analyzer.classList.add("hidden");
+                }
+            };
+
+            // Cattura foto da stream video fotocamera
+            window.capturePhotoFromStream = async function() {
+                if (!activeStream) return;
+                const videoElement = document.getElementById("webcam-video");
+                const analyzer = document.getElementById("analyzer-text");
+                analyzer.classList.remove("hidden");
+                analyzer.innerText = "Catturo fotogramma...";
+
+                const canvas = document.createElement("canvas");
+                canvas.width = videoElement.videoWidth || videoElement.clientWidth || 640;
+                canvas.height = videoElement.videoHeight || videoElement.clientHeight || 480;
+                
+                const ctx = canvas.getContext("2d");
+                ctx.drawImage(videoElement, 0, 0, canvas.width, canvas.height);
+                const fullDataUrl = canvas.toDataURL("image/png");
+                const base64Image = fullDataUrl.split(",")[1];
+                window.stopCameraStream();
+
+                analyzer.innerText = "Analisi computer vision Gemini AI...";
+                await window.analizzaImmagineBase64(base64Image, fullDataUrl);
+            };
+
+            // Connessione Hardware reale Cardiofrequenzimetro BLE (Web Bluetooth GATT)
+            window.connettiCardioBLE = async function() {
+                const statusEl = document.getElementById("watch-connection-card");
+                const realBpmEl = document.getElementById("real-bpm");
+                try {
+                    const device = await navigator.bluetooth.requestDevice({
+                        filters: [{ services: ['heart_rate'] }]
+                    });
+                    statusEl.innerHTML = `
+                        <div class="flex items-center gap-4">
+                            <div class="w-11 h-11 rounded-full bg-red-500/10 flex items-center justify-center text-red-500 animate-pulse">
+                                <i class="fa-solid fa-heart-pulse text-xl"></i>
+                            </div>
+                            <div>
+                                <div class="text-xs font-bold text-slate-800 font-comfortaa">Wearable BLE Connesso</div>
+                                <div class="text-[11px] text-emerald-500">${device.name}</div>
+                            </div>
+                        </div>
+                        <span class="text-[10px] px-2.5 py-1 rounded-full bg-emerald-500/10 text-emerald-500 font-bold uppercase">LIVE</span>
+                    `;
+                    const server = await device.gatt.connect();
+                    const service = await server.getPrimaryService('heart_rate');
+                    const characteristic = await service.getCharacteristic('heart_rate_measurement');
+                    await characteristic.startNotifications();
+                    characteristic.addEventListener('characteristicvaluechanged', (e) => {
+                        const bpm = e.target.value.getUint8(1);
+                        realBpmEl.innerHTML = `${bpm} <span class="text-xs font-bold text-red-500">BPM</span>`;
+                    });
+                    window.alertModal("Sensore Connesso", `Smartwatch con frequenza cardiaca a ${device.name} accoppiato.`);
+                } catch(e) {
+                    window.alertModal("Errore Bluetooth", "La sincronizzazione Bluetooth è stata interrotta o non è supportata su questo browser.");
+                }
+            };
+
+        } catch(e) {
+            console.warn("Modulo cloud disattivato, esecuzione locale attiva.", e);
+        }
     </script>
 </body>
 </html>
